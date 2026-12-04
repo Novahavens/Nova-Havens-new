@@ -28,6 +28,8 @@ export interface BlogPost {
   title: string;
   date: string;
   dateISO: string;
+  /** YYYY-MM-DD of the last material edit. Drives dateModified and sitemap lastmod; defaults to dateISO. */
+  updatedISO?: string;
   excerpt: string;
   keywords: string[];
   /** Optional override for the social image. Defaults to the generated /blog/<slug>/opengraph-image. */

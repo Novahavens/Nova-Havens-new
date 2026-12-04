@@ -1,4 +1,5 @@
 ---
+slug: what-to-do-first-72-hours-after-a-house-fire
 title: What to Do in the First 72 Hours After a House Fire
 category: For Displaced Families
 date: 2026-10-16

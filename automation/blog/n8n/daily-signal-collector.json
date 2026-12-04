@@ -1,7 +1,7 @@
 {
   "name": "Blog · Daily Signal Collector",
   "id": "NGZCzdK4xZ8ISYhu",
-  "description": "Daily 07:00 UTC: collects Google Trends, NWS alerts, FEMA declarations, Brave searches (furnished housing, guides, Furnished Finder blog) and optional Search Console queries; classifies, scores and upserts into the Signals tab of the Blog Automation sheet",
+  "description": "Daily 07:00 UTC: collects Google Trends, NWS alerts, FEMA declarations, Brave searches (furnished housing, guides, Furnished Finder blog), keyless Google News RSS fallbacks for the same three query sets, and optional Search Console queries; classifies, scores and upserts into the Signals tab of the Blog Automation sheet. A run where any source errors or returns 0 items is logged as 'degraded' and fails loudly so the Error alert workflow emails ops.",
   "nodes": [
     {
       "id": "5dcfd55f-2e9d-48e2-8fa5-3e4620512bcd",
@@ -49,6 +49,12 @@
               "id": "c2",
               "name": "workflowName",
               "value": "Blog · Daily Signal Collector",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "opsEmail",
+              "value": "fazal@novahavens.com",
               "type": "string"
             }
           ]
@@ -143,7 +149,7 @@
       ],
       "parameters": {
         "mode": "append",
-        "numberInputs": 7
+        "numberInputs": 10
       }
     },
     {
@@ -608,7 +614,7 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "const rows = $('Classify, score, dedupe').all();\nconst bySource = {}; const byCat = {};\nfor (const { json } of rows) { bySource[json.source] = (bySource[json.source] || 0) + 1; byCat[json.category] = (byCat[json.category] || 0) + 1; }\nreturn [{ json: { run_at: new Date().toISOString(), workflow: $('Config').first().json.workflowName, status: rows.length ? 'ok' : 'empty', items: rows.length, notes: 'by source ' + JSON.stringify(bySource) + ' · by category ' + JSON.stringify(byCat) } }];"
+        "jsCode": "const rows = $('Classify, score, dedupe').all();\nconst bySource = {}; const byCat = {};\nfor (const { json } of rows) { bySource[json.source] = (bySource[json.source] || 0) + 1; byCat[json.category] = (byCat[json.category] || 0) + 1; }\nconst safe = (n) => { try { return $(n).all(); } catch (e) { return null; } };\nconst msg = (e) => String(typeof e === 'string' ? e : (e && (e.message || e.description || e.error)) || JSON.stringify(e)).replace(/\\s+/g, ' ').slice(0, 160);\n// [label, fetch node, normalise node]. Search Console is disabled/optional and not checked.\nconst checks = [\n  ['Google Trends RSS (US)', 'Google Trends RSS (US)', 'Normalise Trends'],\n  ['NWS active alerts', 'NWS active alerts', 'Normalise NWS'],\n  ['FEMA disaster declarations', 'FEMA disaster declarations', 'Normalise FEMA'],\n  ['Brave · trends', 'Brave · trends', 'Normalise Brave trends'],\n  ['Brave · guides', 'Brave · guides', 'Normalise Brave guides'],\n  ['Brave · Furnished Finder blog', 'Brave · Furnished Finder blog', 'Normalise Furnished Finder'],\n  ['Google News · trends', 'Google News · trends', 'Normalise Google News trends'],\n  ['Google News · guides', 'Google News · guides', 'Normalise Google News guides'],\n  ['Google News · Furnished Finder', 'Google News · Furnished Finder', 'Normalise Google News Furnished Finder'],\n];\nconst failed = []; const perNode = {};\nfor (const [label, rawNode, normNode] of checks) {\n  const raw = safe(rawNode); const norm = safe(normNode);\n  const n = norm ? norm.length : 0; perNode[label] = n;\n  const errs = raw ? raw.filter(i => i.json && i.json.error) : [];\n  if (errs.length) failed.push(label + ': ERROR on ' + errs.length + ' of ' + raw.length + ' call(s) (' + n + ' items kept): ' + msg(errs[0].json.error));\n  else if (raw === null) failed.push(label + ': did not run (no input items; check the queries in Config)');\n  else if (n === 0) failed.push(label + ': 0 items');\n}\nconst status = failed.length ? 'degraded' : (rows.length ? 'ok' : 'empty');\nconst notes = 'by source ' + JSON.stringify(bySource) + ' · by category ' + JSON.stringify(byCat) + (failed.length ? ' · FAILED SOURCES: ' + failed.join(' | ') : '');\nreturn [{ json: { run_at: new Date().toISOString(), workflow: $('Config').first().json.workflowName, status, items: rows.length, notes, failed_summary: failed.length ? failed.join(' | ') : (rows.length ? '' : 'no signals collected') } }];"
       },
       "executeOnce": true
     },
@@ -661,9 +667,143 @@
         480
       ],
       "parameters": {
-        "content": "## Blog · Daily Signal Collector\nRuns every day at 07:00 UTC. Reads the Config tab, pulls free public feeds (Google Trends, NWS alerts, FEMA declarations, Brave searches for furnished-housing topics and the Furnished Finder blog, optionally Search Console), classifies and scores every item, and upserts it into the **Signals** tab keyed by signal_id. The Friday Synthesizer reads the last 7 days from that tab.\n\nSearch queries and keyword rules live in the Config tab — no workflow edit needed to tune them. Enable the Search Console node once a Google OAuth credential with webmasters.readonly exists.\n\nSee docs/BLOGGING.md and docs/blog-automation/PLAN.md in the site repo.",
+        "content": "## Blog · Daily Signal Collector\nRuns every day at 07:00 UTC. Reads the Config tab, pulls free public feeds (Google Trends, NWS alerts, FEMA declarations, Brave searches for furnished-housing topics and the Furnished Finder blog, keyless Google News RSS fallbacks for those same three query sets, optionally Search Console), classifies and scores every item, and upserts it into the **Signals** tab keyed by signal_id. The Friday Synthesizer reads the last 7 days from that tab.\n\nSearch queries and keyword rules live in the Config tab — no workflow edit needed to tune them. Enable the Search Console node once a Google OAuth credential with webmasters.readonly exists.\n\n**Health check:** after logging, the run is marked `degraded` (instead of `ok`) if any source errors or returns 0 items; the *Alert: degraded run* node then fails the execution on purpose so the Blog · Error alert workflow emails fazal@novahavens.com with the failed source names. The `Runs` tab `notes` column has the detail.\n\nSee docs/BLOGGING.md and docs/blog-automation/PLAN.md in the site repo.",
         "width": 880,
         "height": 352
+      }
+    },
+    {
+      "id": "cfadc448-52f6-48f3-80a6-e2da55d28eb8",
+      "name": "Google News · trends",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        1472
+      ],
+      "parameters": {
+        "url": "={{ 'https://news.google.com/rss/search?q=' + encodeURIComponent($json.query + ' when:7d') + '&hl=en-US&gl=US&ceid=US:en' }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d2daf59d-8987-4139-8ab5-f06ebc1f9a9b",
+      "name": "Normalise Google News trends",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        1472
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const category = 'furnished_housing_trends'; const base = 0.4; const perQuery = 8; const globalCap = 30;\nconst out = []; const seen = new Set(); const counts = {};\nfor (const it of $input.all()) {\n  const json = it.json;\n  if (!json || json.error || !json.title) continue;\n  const link = json.link || json.guid || '';\n  if (!link || seen.has(link)) continue;\n  const p = it.pairedItem; const k = p === undefined ? 'all' : String(Array.isArray(p) ? (p[0] && p[0].item) : (typeof p === 'object' ? p.item : p));\n  const lim = k === 'all' ? globalCap : perQuery;\n  if ((counts[k] || 0) >= lim) continue; counts[k] = (counts[k] || 0) + 1; seen.add(link);\n  out.push({ json: { source: 'google_news', category, title: String(json.title).replace(/<[^>]+>/g, '').trim(), url: link, summary: String(json.contentSnippet || '').replace(/<[^>]+>/g, '').slice(0, 300), region: 'US', published: json.isoDate || json.pubDate || '', weight: base } });\n}\nreturn out.slice(0, globalCap);"
+      }
+    },
+    {
+      "id": "f8c72bcf-154f-431e-ac45-7b2f5e1a86b6",
+      "name": "Google News · guides",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        1568
+      ],
+      "parameters": {
+        "url": "={{ 'https://news.google.com/rss/search?q=' + encodeURIComponent($json.query + ' when:7d') + '&hl=en-US&gl=US&ceid=US:en' }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a2772edd-2cfe-4b24-ad2e-ab7f949a563f",
+      "name": "Normalise Google News guides",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        1568
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const category = 'furnished_housing_guides'; const base = 0.4; const perQuery = 8; const globalCap = 30;\nconst out = []; const seen = new Set(); const counts = {};\nfor (const it of $input.all()) {\n  const json = it.json;\n  if (!json || json.error || !json.title) continue;\n  const link = json.link || json.guid || '';\n  if (!link || seen.has(link)) continue;\n  const p = it.pairedItem; const k = p === undefined ? 'all' : String(Array.isArray(p) ? (p[0] && p[0].item) : (typeof p === 'object' ? p.item : p));\n  const lim = k === 'all' ? globalCap : perQuery;\n  if ((counts[k] || 0) >= lim) continue; counts[k] = (counts[k] || 0) + 1; seen.add(link);\n  out.push({ json: { source: 'google_news', category, title: String(json.title).replace(/<[^>]+>/g, '').trim(), url: link, summary: String(json.contentSnippet || '').replace(/<[^>]+>/g, '').slice(0, 300), region: 'US', published: json.isoDate || json.pubDate || '', weight: base } });\n}\nreturn out.slice(0, globalCap);"
+      }
+    },
+    {
+      "id": "1de7843a-ea31-46b0-a796-38b788df9bd7",
+      "name": "Google News · Furnished Finder",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        1664
+      ],
+      "parameters": {
+        "url": "={{ 'https://news.google.com/rss/search?q=' + encodeURIComponent($json.query + ' when:7d') + '&hl=en-US&gl=US&ceid=US:en' }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4ccc1d14-cbbd-40fd-a96a-3ee726dc5bdc",
+      "name": "Normalise Google News Furnished Finder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        1664
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const category = 'furnished_finder_weekly'; const base = 0.5; const perQuery = 12; const globalCap = 40;\nconst out = []; const seen = new Set(); const counts = {};\nfor (const it of $input.all()) {\n  const json = it.json;\n  if (!json || json.error || !json.title) continue;\n  const link = json.link || json.guid || '';\n  if (!link || seen.has(link)) continue;\n  const p = it.pairedItem; const k = p === undefined ? 'all' : String(Array.isArray(p) ? (p[0] && p[0].item) : (typeof p === 'object' ? p.item : p));\n  const lim = k === 'all' ? globalCap : perQuery;\n  if ((counts[k] || 0) >= lim) continue; counts[k] = (counts[k] || 0) + 1; seen.add(link);\n  out.push({ json: { source: 'google_news', category, title: String(json.title).replace(/<[^>]+>/g, '').trim(), url: link, summary: String(json.contentSnippet || '').replace(/<[^>]+>/g, '').slice(0, 300), region: 'US', published: json.isoDate || json.pubDate || '', weight: base } });\n}\nreturn out.slice(0, globalCap);"
+      }
+    },
+    {
+      "id": "7dce28e8-8964-4c56-b135-aa7d67bbc672",
+      "name": "Run degraded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2448,
+        784
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "d1aa86b5-8c2d-4e4e-8af3-dbd056f5b803",
+              "leftValue": "={{ $('Run summary').first().json.status !== 'ok' }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "ba66a55e-5796-4bf8-9854-562ed87ffb90",
+      "name": "Alert: degraded run",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2672,
+        784
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Signal collection ' + $('Run summary').first().json.status + ' (' + $('Run summary').first().json.items + ' items). ' + $('Run summary').first().json.failed_summary }}"
       }
     }
   ],
@@ -826,6 +966,11 @@
             "node": "Brave · trends",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Google News · trends",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -859,6 +1004,11 @@
             "node": "Brave · guides",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Google News · guides",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -890,6 +1040,11 @@
         [
           {
             "node": "Brave · Furnished Finder blog",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google News · Furnished Finder",
             "type": "main",
             "index": 0
           }
@@ -967,6 +1122,94 @@
         [
           {
             "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google News · trends": {
+      "main": [
+        [
+          {
+            "node": "Normalise Google News trends",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Google News trends": {
+      "main": [
+        [
+          {
+            "node": "All signals",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "Google News · guides": {
+      "main": [
+        [
+          {
+            "node": "Normalise Google News guides",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Google News guides": {
+      "main": [
+        [
+          {
+            "node": "All signals",
+            "type": "main",
+            "index": 8
+          }
+        ]
+      ]
+    },
+    "Google News · Furnished Finder": {
+      "main": [
+        [
+          {
+            "node": "Normalise Google News Furnished Finder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Google News Furnished Finder": {
+      "main": [
+        [
+          {
+            "node": "All signals",
+            "type": "main",
+            "index": 9
+          }
+        ]
+      ]
+    },
+    "Log run": {
+      "main": [
+        [
+          {
+            "node": "Run degraded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run degraded?": {
+      "main": [
+        [
+          {
+            "node": "Alert: degraded run",
             "type": "main",
             "index": 0
           }

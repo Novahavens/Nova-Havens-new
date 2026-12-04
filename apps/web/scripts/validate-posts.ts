@@ -45,9 +45,12 @@ function main(): void {
   const seen = new Map<string, string>();
   let failures = 0;
 
-  for (const file of files) {
-    const post = postInputFromMarkdown(file, readFileSync(join(POSTS_DIR, file), 'utf8'));
-    const result = validatePost(post, [...existingSlugs, ...seen.keys()]);
+  const parsed = files.map((file) => ({ file, post: postInputFromMarkdown(file, readFileSync(join(POSTS_DIR, file), 'utf8')) }));
+  // Every published or pending slug a post may link to (internal-linking rule).
+  const linkableSlugs = [...existingSlugs, ...parsed.map(({ post }) => post.slug)];
+
+  for (const { file, post } of parsed) {
+    const result = validatePost(post, [...existingSlugs, ...seen.keys()], linkableSlugs);
     const duplicate = seen.get(post.slug);
     if (duplicate) result.errors.push(`slug "${post.slug}" is also used by ${duplicate}`);
     seen.set(post.slug, file);

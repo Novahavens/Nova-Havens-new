@@ -67,7 +67,7 @@ Keep a short turnover checklist, and keep spare linens, batteries and filters on
 
 ## What should owners do next?
 
-Owners who want to make a furnished home available for displaced households can contact Nova Havens Temporary Housing at (629) 401-0054 or through novahavens.com/contact. Have the home's photographs and listing details ready.
+Owners who want to make a furnished home available for displaced households can contact Nova Havens Temporary Housing at (629) 401-0054 or through novahavens.com/contact. Have the home's photographs and listing details ready. To see how stays are defined and what families ask about, read novahavens.com/blog/what-is-a-mid-term-rental and novahavens.com/blog/what-to-bring-to-furnished-temporary-housing.
 
 ## Frequently Asked Questions
 

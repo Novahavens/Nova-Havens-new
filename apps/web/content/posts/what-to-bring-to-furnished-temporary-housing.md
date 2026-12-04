@@ -86,7 +86,7 @@ For household members with accessibility needs, bring mobility aids, medical equ
 
 ## What should you do next?
 
-Call Nova Havens Temporary Housing at (629) 401-0054 or use novahavens.com/contact to ask what a home includes and what the move-in steps are. For a comparison of hotel and furnished options, see novahavens.com/blog/hotel-or-furnished-home-what-to-expect.
+Call Nova Havens Temporary Housing at (629) 401-0054 or use novahavens.com/contact to ask what a home includes and what the move-in steps are. For a comparison of hotel and furnished options, see novahavens.com/blog/hotel-or-furnished-home-what-to-expect. If flooding is what displaced you, see novahavens.com/blog/displaced-by-florida-flooding-first-72-hours.
 
 ## Frequently Asked Questions
 

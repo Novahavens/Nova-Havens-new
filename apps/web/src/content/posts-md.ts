@@ -75,6 +75,10 @@ function parsePost(file: string, raw: string): Omit<BlogPost, 'id'> {
   if (!DATE_RE.test(dateISO) || Number.isNaN(Date.parse(`${dateISO}T00:00:00Z`))) {
     fail(file, 'front matter "date" must be YYYY-MM-DD');
   }
+  const updatedRaw = data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : optionalString(file, data, 'updated');
+  if (updatedRaw !== undefined && (!DATE_RE.test(updatedRaw) || updatedRaw < dateISO)) {
+    fail(file, 'front matter "updated" must be YYYY-MM-DD and not earlier than "date"');
+  }
   const motif = optionalString(file, data, 'motif');
   const body = content.trim();
   if (body === '') fail(file, 'post body is empty');
@@ -85,6 +89,7 @@ function parsePost(file: string, raw: string): Omit<BlogPost, 'id'> {
     category: requireOneOf<BlogCategory>(file, 'category', requireString(file, data, 'category'), BLOG_CATEGORIES),
     date: formatDate(dateISO),
     dateISO,
+    updatedISO: updatedRaw,
     excerpt: requireString(file, data, 'excerpt'),
     keywords: parseKeywords(file, data),
     motif: motif === undefined ? undefined : requireOneOf<BlogPostMotif>(file, 'motif', motif, BLOG_MOTIFS),
