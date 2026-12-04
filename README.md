@@ -209,7 +209,7 @@ Set by the December 2026 UX audit (see `docs/PRD-UX-AUDIT.md`):
 - **Touch targets:** interactive elements are at least 44px on touch. `Button` sizes (`default`, `lg`, `icon`) use `min-h-11 md:min-h-9`/`md:min-h-10` style classes; `IntakeCta` takes `sm | md | lg`.
 - **Mobile header:** a tap-to-call icon (`data-testid="link-mobile-call"`) sits beside the menu trigger below `lg`.
 - **Cards with one primary link** (blog list) use a stretched link (`after:absolute after:inset-0`); secondary actions need `relative z-10`.
-- **Noindex pages:** list the path in `NOINDEX_PATHS` (`src/lib/seo.ts`); `app/sitemap.ts` excludes it automatically. `/privacy-policy` is currently noindex until the owner approves the policy text and date.
+- **Noindex pages:** list the path in `NOINDEX_PATHS` (`src/lib/seo.ts`); `app/sitemap.ts` excludes it automatically. The list is currently empty; the Privacy Policy and Terms are published and dated (December 4, 2026) — update the date constant in each page when the text changes.
 - **Tests:** `tests/a11y-basics.spec.ts` checks h1 count, landmarks, skip link, alt text and horizontal overflow at 390px and 1440px on every main route. Run with `pnpm build` then `pnpm exec playwright test --trace off`.
 
 ## Common edits
