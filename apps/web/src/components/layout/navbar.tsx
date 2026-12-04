@@ -98,7 +98,7 @@ export function Navbar() {
                   form="property"
                   location="navbar_mobile"
                   variant="outline"
-                  size="sm"
+                  size="md"
                   className="w-full"
                   onClick={closeMenu}
                   data-testid="btn-mobile-submit-property"
@@ -108,7 +108,7 @@ export function Navbar() {
                 <IntakeCta
                   form="housing"
                   location="navbar_mobile"
-                  size="sm"
+                  size="md"
                   className="w-full"
                   onClick={closeMenu}
                   data-testid="btn-mobile-request-housing"
