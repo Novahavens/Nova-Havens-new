@@ -1,6 +1,60 @@
+import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 
-/** Inline renderer: **bold** and *italic* markers. */
+import { CONTACT } from '@/config/site';
+import { headingId } from '@/lib/post-meta';
+
+const LINK_CLASS =
+  'text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary transition-colors';
+
+/**
+ * Plain-text references become real links, so posts (and the n8n writer) keep
+ * the simple "no Markdown links" format while readers and crawlers get
+ * internal links, a tap-to-call number and citations to primary sources:
+ *   novahavens.com/blog/<slug>, novahavens.com/contact, the phone number, and
+ *   the allow-listed public-agency domains (fema.gov, weather.gov, ...).
+ */
+const LINKABLE =
+  /(novahavens\.com\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*|novahavens\.com\/contact|\(629\) 401-0054|(?:www\.)?(?:weather|fema|ready|hud|census)\.gov(?:\/[A-Za-z0-9\-_./]*[A-Za-z0-9\-_/])?|(?:www\.)?redcross\.org(?:\/[A-Za-z0-9\-_./]*[A-Za-z0-9\-_/])?)/g;
+
+function Linkified({ text }: { text: string }) {
+  const parts = text.split(LINKABLE);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
+        if (part.startsWith('novahavens.com/blog/')) {
+          return (
+            <Link key={i} href={`/blog/${part.slice('novahavens.com/blog/'.length)}`} className={LINK_CLASS}>
+              {part}
+            </Link>
+          );
+        }
+        if (part === 'novahavens.com/contact') {
+          return (
+            <Link key={i} href="/contact" className={LINK_CLASS}>
+              {part}
+            </Link>
+          );
+        }
+        if (part === CONTACT.phone.display) {
+          return (
+            <a key={i} href={CONTACT.phone.href} className={LINK_CLASS}>
+              {part}
+            </a>
+          );
+        }
+        return (
+          <a key={i} href={`https://${part}`} className={LINK_CLASS} rel="noopener" target="_blank">
+            {part}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+/** Inline renderer: **bold** and *italic* markers, plus plain-text auto-links. */
 function InlineText({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return (
@@ -9,16 +63,16 @@ function InlineText({ text }: { text: string }) {
         if (part.startsWith('**') && part.endsWith('**'))
           return (
             <strong key={i} className="text-foreground font-semibold">
-              {part.slice(2, -2)}
+              <Linkified text={part.slice(2, -2)} />
             </strong>
           );
         if (part.startsWith('*') && part.endsWith('*'))
           return (
             <em key={i} className="italic">
-              {part.slice(1, -1)}
+              <Linkified text={part.slice(1, -1)} />
             </em>
           );
-        return <Fragment key={i}>{part}</Fragment>;
+        return <Linkified key={i} text={part} />;
       })}
     </>
   );
@@ -37,7 +91,7 @@ export function PostBody({ content }: { content: string }) {
 
     if (lines.length === 1 && block.startsWith('## ')) {
       return (
-        <h2 key={blockIdx} className="text-xl font-bold text-foreground mt-10 mb-3">
+        <h2 key={blockIdx} id={headingId(block.slice(3))} className="text-xl font-bold text-foreground mt-10 mb-3 scroll-mt-24">
           {block.slice(3)}
         </h2>
       );

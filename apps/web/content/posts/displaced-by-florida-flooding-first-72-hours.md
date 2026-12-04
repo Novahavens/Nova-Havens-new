@@ -78,7 +78,7 @@ Most families use the first option on night one and move to the third once they 
 
 Furnished temporary housing is arranged from a short list of household details, so the fastest thing you can do is have them ready before you call. The details that decide the match are: your preferred city and county, bedrooms and bathrooms needed, how many adults and children, every pet with type, breed and weight, any accessibility requirement, the date you need to move in, and your best estimate of how long you will be out.
 
-With those details, Nova Havens searches for homes that fit and brings the options to you, so you do not have to trawl listings from a shelter. Call (629) 401-0054 or use the form at novahavens.com/contact. A partial list is fine. Be honest about duration: a home arranged for one month and a home arranged for six are different homes. A longer guide to what speeds up a match is at novahavens.com/blog/details-that-speed-up-housing-placement.
+With those details, Nova Havens searches for homes that fit and brings the options to you, so you do not have to trawl listings from a shelter. Call (629) 401-0054 or use the form at novahavens.com/contact. A partial list is fine. Be honest about duration: a home arranged for one month and a home arranged for six are different homes. A longer guide to what speeds up a match is at novahavens.com/blog/details-that-speed-up-housing-placement, and a packing checklist is at novahavens.com/blog/what-to-bring-to-furnished-temporary-housing.
 
 ## What should you plan for in the first two weeks while displaced?
 

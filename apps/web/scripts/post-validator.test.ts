@@ -57,3 +57,20 @@ test('a malformed post reports every broken rule', () => {
     assert.match(report, expected);
   }
 });
+
+test('internal-linking rule: needs two other posts and every reference must resolve', () => {
+  const post = fixture('valid-post.md');
+  const linkable = ['older-post-one', 'older-post-two', 'older-post-three'];
+
+  const none = validatePost(post, [], linkable);
+  assert.match(none.errors.join('\n'), /references 0 other posts/);
+
+  const linked = {
+    ...post,
+    content: `${post.content}\n\nSee novahavens.com/blog/older-post-one and novahavens.com/blog/older-post-two.`,
+  };
+  assert.deepEqual(validatePost(linked, [], linkable).errors.filter((e) => /referenc/.test(e)), []);
+
+  const broken = { ...post, content: `${linked.content} Also novahavens.com/blog/does-not-exist.` };
+  assert.match(validatePost(broken, [], linkable).errors.join('\n'), /does not match any post/);
+});

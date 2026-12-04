@@ -13,6 +13,7 @@ import { HOME_FAQS, type Faq } from '@/content/faqs';
 import { HOW_IT_WORKS_TRACKS } from '@/content/how-it-works';
 import type { TeamMember } from '@/content/team';
 import { parseFaqsFromContent } from './faq-parser';
+import { categorySlug, readingMinutes, wordCount } from './post-meta';
 import { absoluteUrl } from './utils';
 
 export const BUSINESS_ID = `${SITE_URL}/#organization`;
@@ -120,29 +121,66 @@ export const HOME_SCHEMA = graph(
   faqPageSchema(HOME_FAQS),
 );
 
+const BLOG_DESCRIPTION =
+  'Guides for displaced families and property owners on furnished temporary housing: what to do first, what to bring, how stays are arranged and how to prepare a home.';
+
+function postItemList(name: string, url: string, posts: BlogPost[]): JsonLd {
+  return {
+    '@type': 'ItemList',
+    name,
+    url,
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      name: post.title,
+    })),
+  };
+}
+
 export function blogIndexSchema(posts: BlogPost[]): JsonLd {
   return graph(
     {
-      '@type': 'ItemList',
+      '@type': ['CollectionPage', 'Blog'],
+      '@id': `${SITE_URL}/blog#blog`,
       name: 'Nova Havens Blog & Resources',
-      description:
-        'Guides and resources for insurance professionals and displaced families on temporary housing, ALE coverage, and claims coordination.',
+      description: BLOG_DESCRIPTION,
       url: `${SITE_URL}/blog`,
-      itemListElement: posts.map((post, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        url: `${SITE_URL}/blog/${post.slug}`,
-        name: post.title,
-        description: post.excerpt,
-      })),
+      inLanguage: 'en-US',
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': BUSINESS_ID },
+      mainEntity: postItemList('Nova Havens articles', `${SITE_URL}/blog`, posts),
     },
-    faqPageSchema(posts.flatMap((post) => parseFaqsFromContent(post.content).slice(0, 2)).slice(0, 10)),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Blog', path: '/blog' },
     ]),
   );
 }
+
+export function blogCategorySchema(category: string, description: string, posts: BlogPost[]): JsonLd {
+  const path = `/blog/category/${categorySlug(category)}`;
+  return graph(
+    {
+      '@type': 'CollectionPage',
+      name: `${category}: Nova Havens articles`,
+      description,
+      url: `${SITE_URL}${path}`,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${SITE_URL}/blog#blog` },
+      publisher: { '@id': BUSINESS_ID },
+      mainEntity: postItemList(`${category} articles`, `${SITE_URL}${path}`, posts),
+    },
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: category, path },
+    ]),
+  );
+}
+
+export { BLOG_DESCRIPTION };
 
 export function blogPostImage(post: BlogPost): string {
   return post.image ?? `${SITE_URL}/blog/${post.slug}/opengraph-image`;
@@ -158,7 +196,11 @@ export function blogPostSchema(post: BlogPost): JsonLd {
       description: post.excerpt,
       image: blogPostImage(post),
       datePublished: post.dateISO,
-      dateModified: post.dateISO,
+      dateModified: post.updatedISO ?? post.dateISO,
+      inLanguage: 'en-US',
+      wordCount: wordCount(post.content),
+      timeRequired: `PT${readingMinutes(post.content)}M`,
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['[data-testid="box-quick-summary"]'] },
       url,
       author: post.author
         ? { '@type': 'Person', name: post.author.name, jobTitle: post.author.role, worksFor: { '@id': BUSINESS_ID } }
@@ -166,6 +208,7 @@ export function blogPostSchema(post: BlogPost): JsonLd {
       publisher: { '@id': BUSINESS_ID },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       articleSection: post.category,
+      about: post.keywords.slice(0, 3).map((name) => ({ '@type': 'Thing', name })),
       keywords: post.keywords.join(', '),
       isPartOf: { '@id': WEBSITE_ID },
     },

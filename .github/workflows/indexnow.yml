@@ -1,0 +1,40 @@
+name: IndexNow
+
+# After a blog post is merged, tell IndexNow search engines (Bing and the AI
+# search products built on it) about the new or changed URLs. Google does not
+# use IndexNow: submit those in Search Console (docs/BLOGGING.md).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/content/posts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Collect changed post URLs
+        id: urls
+        run: |
+          files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'apps/web/content/posts/*.md' | grep -vi readme || true)
+          list='[]'
+          for f in $files; do
+            slug=$(basename "$f" .md)
+            list=$(echo "$list" | jq -c --arg u "https://novahavens.com/blog/$slug" '. + [$u]')
+          done
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Wait for the Vercel deploy, then submit
+        if: steps.urls.outputs.list != '[]'
+        env:
+          URL_LIST: ${{ steps.urls.outputs.list }}
+        run: |
+          sleep 300
+          jq -n --argjson urls "$URL_LIST" \
+            '{host:"novahavens.com", key:"43b0f085254623ba5f6205126e2c511a", keyLocation:"https://novahavens.com/43b0f085254623ba5f6205126e2c511a.txt", urlList:($urls + ["https://novahavens.com/blog"])}' \
+            | curl -fsS -X POST https://api.indexnow.org/IndexNow -H 'Content-Type: application/json; charset=utf-8' -d @-

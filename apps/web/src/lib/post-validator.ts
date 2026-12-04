@@ -69,7 +69,37 @@ function hostAllowed(url: string): boolean {
   return ALLOWED_LINK_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`));
 }
 
-export function validatePost(post: PostInput, existingSlugs: readonly string[] = []): ValidationResult {
+const KEYWORD_STOP = new Set(['the', 'and', 'for', 'your', 'you', 'with', 'what', 'how', 'when', 'are']);
+
+function significantWords(phrase: string): string[] {
+  return phrase
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length > 3 && !KEYWORD_STOP.has(word));
+}
+
+/** Share of the phrase's significant words found in `haystack` (0 to 1). */
+function keywordCoverage(phrase: string, haystack: string): number {
+  const words = significantWords(phrase);
+  if (words.length === 0) return 1;
+  const text = haystack.toLowerCase();
+  return words.filter((word) => text.includes(word)).length / words.length;
+}
+
+const BLOG_REF_RE = /novahavens\.com\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)/gi;
+
+/**
+ * `existingSlugs` are slugs already taken (duplicate check). `linkableSlugs`
+ * are every published or pending slug a post may reference; when supplied the
+ * post must reference at least two OTHER posts as plain-text
+ * `novahavens.com/blog/<slug>` (the site renders them as links) and every
+ * reference must resolve.
+ */
+export function validatePost(
+  post: PostInput,
+  existingSlugs: readonly string[] = [],
+  linkableSlugs: readonly string[] = [],
+): ValidationResult {
   const errors: string[] = [];
   const content = (post.content ?? '').trim();
   const title = post.title ?? '';
@@ -92,6 +122,21 @@ export function validatePost(post: PostInput, existingSlugs: readonly string[] =
   }
   if (!(VALIDATOR_CTAS as readonly string[]).includes(post.cta)) {
     errors.push(`cta "${post.cta}" is not one of: ${VALIDATOR_CTAS.join(', ')}`);
+  }
+
+  // Primary keyword (first in `keywords`) must appear in the title, excerpt, slug and opening summary.
+  const primary = keywords[0];
+  if (primary) {
+    const summary = content.split(/\n\n+/)[0] ?? '';
+    const spots: [string, string][] = [
+      ['title', title],
+      ['excerpt', excerpt],
+      ['slug', (post.slug ?? '').replace(/-/g, ' ')],
+      ['quick summary', summary],
+    ];
+    for (const [where, text] of spots) {
+      if (keywordCoverage(primary, text) < 0.6) errors.push(`primary keyword "${primary}" is missing from the ${where}`);
+    }
   }
 
   if (!content.startsWith('> ')) errors.push('content must start with a "> " quick-summary block');
@@ -119,6 +164,19 @@ export function validatePost(post: PostInput, existingSlugs: readonly string[] =
   if (mentions < 2) errors.push(`"Nova Havens" appears ${mentions} times (need at least 2)`);
   if (!content.includes('(629) 401-0054') && !content.includes('/contact')) {
     errors.push('content must include "(629) 401-0054" or a "/contact" link');
+  }
+
+  if (linkableSlugs.length > 0) {
+    const refs = new Set<string>();
+    for (const m of content.matchAll(BLOG_REF_RE)) refs.add((m[1] ?? '').toLowerCase());
+    for (const ref of refs) {
+      if (ref !== post.slug && !linkableSlugs.includes(ref)) errors.push(`internal reference "novahavens.com/blog/${ref}" does not match any post`);
+    }
+    const valid = [...refs].filter((ref) => ref !== post.slug && linkableSlugs.includes(ref));
+    const needed = Math.min(2, linkableSlugs.filter((slug) => slug !== post.slug).length);
+    if (valid.length < needed) {
+      errors.push(`post references ${valid.length} other posts as "novahavens.com/blog/<slug>" (need at least ${needed})`);
+    }
   }
 
   const text = `${title}\n${excerpt}\n${content}`;

@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_PAGES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
 import { getAllPosts } from '@/content/source';
+import { categorySlug } from '@/lib/post-meta';
 import { NOINDEX_PATHS } from '@/lib/seo';
 
 /**
@@ -35,10 +36,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: post.dateISO,
+    lastModified: post.updatedISO ?? post.dateISO,
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  // Category hubs: lastmod is the newest post in that category.
+  const hubs = new Map<string, string>();
+  for (const post of posts) {
+    const key = categorySlug(post.category);
+    const stamp = post.updatedISO ?? post.dateISO;
+    if ((hubs.get(key) ?? '') < stamp) hubs.set(key, stamp);
+  }
+  const categoryRoutes: MetadataRoute.Sitemap = [...hubs].map(([slug, lastModified]) => ({
+    url: `${SITE_URL}/blog/category/${slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...postRoutes];
 }
