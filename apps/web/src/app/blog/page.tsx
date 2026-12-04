@@ -18,14 +18,14 @@ export default async function BlogPage() {
     <div className="w-full">
       <JsonLd data={blogIndexSchema(posts)} />
       <section className="bg-background pt-24 pb-16 px-4 md:px-8 border-b border-white/10">
-        <div className="mx-auto max-w-site w-full text-center">
+        <div className="mx-auto max-w-site w-full">
           <h1
             className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground mb-6"
             data-testid="heading-blog-hero"
           >
             Insights &amp; Resources
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
             Industry knowledge for insurance professionals and displaced families.
           </p>
         </div>

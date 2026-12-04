@@ -14,7 +14,7 @@ export function HowItWorksTabs({ tracks }: { tracks: HowItWorksTrack[] }) {
           <TabsTrigger
             key={track.id}
             value={track.id}
-            className="rounded-full px-6 py-3 text-sm sm:text-base data-[state=active]:bg-primary data-[state=active]:text-primary-foreground w-full sm:w-auto"
+            className="min-h-11 rounded-full px-6 py-3 text-sm sm:text-base data-[state=active]:bg-primary data-[state=active]:text-primary-foreground w-full sm:w-auto"
             data-testid={`tab-${track.id}`}
           >
             {track.tabLabel}

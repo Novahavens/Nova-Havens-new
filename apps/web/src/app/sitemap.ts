@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_PAGES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
 import { getAllPosts } from '@/content/source';
+import { NOINDEX_PATHS } from '@/lib/seo';
 
 /**
  * /sitemap.xml — generated at build time from the route registry
@@ -18,7 +19,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .sort()
     .at(-1);
 
-  const staticRoutes: MetadataRoute.Sitemap = SITE_PAGES.map((page) => ({
+  // noindex pages (pending owner/legal approval) must not be advertised in the sitemap.
+  const indexablePages = SITE_PAGES.filter((page) => !NOINDEX_PATHS.includes(page.path));
+
+  const staticRoutes: MetadataRoute.Sitemap = indexablePages.map((page) => ({
     url: page.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${page.path}`,
     // Pages that list posts move whenever a post is published.
     lastModified:

@@ -12,14 +12,15 @@ interactivity.
 
 ## Documentation
 
-| Document                                 | What it covers                                                                                                                         |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploying to Vercel (and Replit/Docker), environment variables, domains, the daily data sync                                           |
-| [docs/SEO.md](docs/SEO.md)               | Google Search Console setup, the sitemap, submitting URLs for indexing, and launching the new site **without losing existing traffic** |
-| [docs/CMS.md](docs/CMS.md)               | How content is modelled today and how to plug in a CMS later                                                                           |
-| [docs/BLOGGING.md](docs/BLOGGING.md)     | The weekly blog automation: William's Friday checklist, editing a post in the PR, operating n8n and the Google Sheet, troubleshooting   |
-| [docs/BRAND.md](docs/BRAND.md)           | Brand asset inventory, specs, and the placeholders to replace                                                                          |
-| [docs/COMPANY.md](docs/COMPANY.md)       | Every company fact published on the site, and where it is defined in code                                                              |
+| Document                                     | What it covers                                                                                                                         |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)     | Deploying to Vercel (and Replit/Docker), environment variables, domains, the daily data sync                                           |
+| [docs/SEO.md](docs/SEO.md)                   | Google Search Console setup, the sitemap, submitting URLs for indexing, and launching the new site **without losing existing traffic** |
+| [docs/CMS.md](docs/CMS.md)                   | How content is modelled today and how to plug in a CMS later                                                                           |
+| [docs/BLOGGING.md](docs/BLOGGING.md)         | The weekly blog automation: William's Friday checklist, editing a post in the PR, operating n8n and the Google Sheet, troubleshooting  |
+| [docs/BRAND.md](docs/BRAND.md)               | Brand asset inventory, specs, and the placeholders to replace                                                                          |
+| [docs/COMPANY.md](docs/COMPANY.md)           | Every company fact published on the site, and where it is defined in code                                                              |
+| [docs/PRD-UX-AUDIT.md](docs/PRD-UX-AUDIT.md) | December 2026 UI/UX audit: findings, work packages, and what is still open for the owner                                               |
 
 ## Quick start
 
@@ -200,17 +201,28 @@ brand; light mode is kept as an accessible counterpart). There is exactly one
 gold, `--primary` (`#D4A24C`). ESLint fails the build if a raw hex colour
 appears in a component — use `bg-primary`, `text-foreground`, etc.
 
+### Accessibility and interaction conventions
+
+Set by the December 2026 UX audit (see `docs/PRD-UX-AUDIT.md`):
+
+- **Focus:** a global `:focus-visible` ring (2px `--ring`, 2px offset) lives in `src/styles/globals.css`. Do not add `outline-none` without a replacement ring.
+- **Touch targets:** interactive elements are at least 44px on touch. `Button` sizes (`default`, `lg`, `icon`) use `min-h-11 md:min-h-9`/`md:min-h-10` style classes; `IntakeCta` takes `sm | md | lg`.
+- **Mobile header:** a tap-to-call icon (`data-testid="link-mobile-call"`) sits beside the menu trigger below `lg`.
+- **Cards with one primary link** (blog list) use a stretched link (`after:absolute after:inset-0`); secondary actions need `relative z-10`.
+- **Noindex pages:** list the path in `NOINDEX_PATHS` (`src/lib/seo.ts`); `app/sitemap.ts` excludes it automatically. `/privacy-policy` is currently noindex until the owner approves the policy text and date.
+- **Tests:** `tests/a11y-basics.spec.ts` checks h1 count, landmarks, skip link, alt text and horizontal overflow at 390px and 1440px on every main route. Run with `pnpm build` then `pnpm exec playwright test --trace off`.
+
 ## Common edits
 
-| I want to…                                                   | Edit                                                                                                                                                                                                               |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Change a phone number, email, address, social link, form URL | `apps/web/src/config/site.ts`                                                                                                                                                                                      |
-| Add or edit a blog post                                      | `apps/web/src/content/blog.ts` (follow the body conventions in the file header); the sitemap, OG image and `/blog` list update automatically. Add the slug to `content/llms.ts` if it should appear in `llms.txt`. |
-| Edit the FAQ                                                 | `apps/web/src/content/faqs.ts` (feeds the page, the About page and FAQ schema)                                                                                                                                     |
-| Add a team member                                            | They submit the Google Form → next daily sync. For an immediate fallback, add to `apps/web/src/content/team.ts`. Roles live in `scripts/sync-team.mjs`.                                                            |
-| Update "families assisted" / "days to place"                 | `PUBLIC_STATS` in `site.ts`                                                                                                                                                                                        |
-| Replace the logo / favicon / social image                    | Drop files into `apps/web/public/brand` and `public/` (see `docs/BRAND.md`)                                                                                                                                        |
-| Add a page                                                   | Create `apps/web/src/app/<route>/page.tsx`, export `metadata` via `pageMetadata()`, add it to `app/sitemap.ts` and (if navigational) `NAV_LINKS` in `site.ts`                                                      |
+| I want to…                                                   | Edit                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Change a phone number, email, address, social link, form URL | `apps/web/src/config/site.ts`                                                                                                                                                                                                                                                 |
+| Add or edit a blog post                                      | `apps/web/src/content/blog.ts` (follow the body conventions in the file header); the sitemap, OG image and `/blog` list update automatically. Add the slug to `content/llms.ts` if it should appear in `llms.txt`.                                                            |
+| Edit the FAQ                                                 | `apps/web/src/content/faqs.ts` (feeds the page, the About page and FAQ schema)                                                                                                                                                                                                |
+| Add a team member                                            | They submit the Google Form → next daily sync. For an immediate fallback, add to `apps/web/src/content/team.ts` (`role` and `profile` are optional; members without a profile render as a non-clickable card with an initials avatar). Roles live in `scripts/sync-team.mjs`. |
+| Update "families assisted" / "days to place"                 | `PUBLIC_STATS` in `site.ts`                                                                                                                                                                                                                                                   |
+| Replace the logo / favicon / social image                    | Drop files into `apps/web/public/brand` and `public/` (see `docs/BRAND.md`)                                                                                                                                                                                                   |
+| Add a page                                                   | Create `apps/web/src/app/<route>/page.tsx`, export `metadata` via `pageMetadata()`, add it to `app/sitemap.ts` and (if navigational) `NAV_LINKS` in `site.ts`                                                                                                                 |
 
 ## Growing the content
 

@@ -138,7 +138,7 @@ export default function AboutPage() {
             </div>
             <Link
               href="/meet-the-team"
-              className="inline-flex items-center gap-2 mt-8 text-primary font-bold hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 mt-4 min-h-11 text-primary font-bold hover:gap-3 transition-all"
               data-testid="link-about-team"
             >
               Meet the people behind the work

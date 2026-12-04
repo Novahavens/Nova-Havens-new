@@ -203,7 +203,7 @@ export default function HomePage() {
 
       {/* 1. Hero */}
       <section
-        className="relative min-h-[100dvh] flex items-center justify-center flex-col px-4 pt-16"
+        className="relative min-h-[calc(100dvh-4rem)] md:min-h-[100dvh] flex items-center justify-center flex-col px-4 pt-16"
         style={{
           background: 'radial-gradient(ellipse 800px 400px at 50% 50%, hsl(var(--primary)/0.06) 0%, transparent 70%)',
         }}
@@ -294,10 +294,10 @@ export default function HomePage() {
                   <span className="block text-4xl font-extrabold tracking-tight text-foreground">
                     {PUBLIC_STATS.familiesAssisted.value}
                   </span>
-                  <span className="mt-2 block text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <span className="mt-2 block text-sm font-medium uppercase tracking-wider text-muted-foreground">
                     Families assisted this year
                   </span>
-                  <span className="mt-2 block text-xs leading-relaxed text-tertiary">
+                  <span className="mt-2 block text-sm leading-relaxed text-tertiary">
                     Nova Havens has assisted {PUBLIC_STATS.familiesAssisted.value} families displaced by property damage
                     in {PUBLIC_STATS.familiesAssisted.year}, placing each into a verified furnished home.
                   </span>
@@ -314,10 +314,10 @@ export default function HomePage() {
                   <span className="block text-4xl font-extrabold tracking-tight text-foreground">
                     {PUBLIC_STATS.averageDaysToPlace.value}
                   </span>
-                  <span className="mt-2 block text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <span className="mt-2 block text-sm font-medium uppercase tracking-wider text-muted-foreground">
                     Average days to place
                   </span>
-                  <span className="mt-2 block text-xs leading-relaxed text-tertiary">
+                  <span className="mt-2 block text-sm leading-relaxed text-tertiary">
                     Nova Havens achieves an average placement time of under 5 days from first contact to move-in, as of{' '}
                     {PUBLIC_STATS.averageDaysToPlace.year}.
                   </span>
@@ -438,7 +438,7 @@ export default function HomePage() {
             <div className="text-sm uppercase tracking-wider text-muted-foreground font-medium mb-2">
               Verified Network Property Records
             </div>
-            <div className="text-xs text-tertiary leading-relaxed">
+            <div className="text-sm text-tertiary leading-relaxed">
               Furnished homes in the network across {SERVICE_AREA.usName}.
             </div>
           </div>
@@ -447,7 +447,7 @@ export default function HomePage() {
             <div className="text-sm uppercase tracking-wider text-muted-foreground font-medium mb-2">
               States Covered
             </div>
-            <div className="text-xs text-tertiary leading-relaxed">
+            <div className="text-sm text-tertiary leading-relaxed">
               Distinct states with at least one approved property in the live database.
             </div>
           </div>
@@ -456,7 +456,7 @@ export default function HomePage() {
             <div className="text-sm uppercase tracking-wider text-muted-foreground font-medium mb-2">
               Average Days to Place
             </div>
-            <div className="text-xs text-tertiary leading-relaxed">
+            <div className="text-sm text-tertiary leading-relaxed">
               Nova Havens&apos; average time from first contact to family move-in is under 5 days, as of{' '}
               {PUBLIC_STATS.averageDaysToPlace.year}.
             </div>

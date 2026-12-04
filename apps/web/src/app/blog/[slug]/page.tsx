@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <div className="mx-auto max-w-prose w-full">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
+            className="inline-flex items-center gap-2 min-h-11 text-sm text-muted-foreground hover:text-primary transition-colors mb-4"
             data-testid="link-back-to-blog"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                     href={CONTACT.phone.href}
                     event="contact_link_click"
                     data={{ method: 'phone', location: 'blog_post_cta' }}
-                    className="px-7 py-3 rounded-full border border-primary text-primary font-bold text-sm hover:bg-primary/10 transition-all"
+                    className="inline-flex items-center min-h-11 px-7 py-3 rounded-full border border-primary text-primary font-bold text-sm hover:bg-primary/10 transition-all"
                   >
                     {CONTACT.phone.display}
                   </TrackedAnchor>
@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           ) : null}
 
           <div className="mt-8 text-center">
-            <Link href="/blog" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
+            <Link href="/blog" className="inline-flex items-center gap-2 min-h-11 text-primary font-semibold hover:underline">
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               More articles
             </Link>

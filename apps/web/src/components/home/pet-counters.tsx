@@ -63,14 +63,14 @@ export function PetCounters() {
                 suffix="+"
                 className="block text-3xl font-extrabold tracking-tight text-foreground md:text-4xl"
               />
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground md:text-xs">
+              <span className="block text-xs font-medium uppercase tracking-wider text-muted-foreground md:text-sm">
                 {label}
               </span>
             </div>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-tertiary">
+      <p className="mt-3 text-sm leading-relaxed text-tertiary">
         <span className="font-semibold text-muted-foreground">{total.toLocaleString('en-US')}+ pets</span> have moved
         into a Nova Havens home alongside their families. Share your pet details on the first call and we match you to a
         compatible home.
