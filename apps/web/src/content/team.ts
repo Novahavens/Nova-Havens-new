@@ -124,12 +124,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
   },
   {
-    name: 'William',
+    name: 'William Dotson',
     role: 'Owner / Operator',
-    initials: 'W',
+    initials: 'WD',
   },
   {
     name: 'Sam Sawi',
+    role: 'Operations Support Specialist',
     initials: 'SS',
   },
   {
@@ -145,19 +146,20 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'AV',
   },
   {
-    name: 'Marie',
-    initials: 'M',
+    name: 'Marie Evans',
+    initials: 'ME',
   },
   {
-    name: 'Maria Antonia',
-    initials: 'MA',
+    name: 'Maria Maiguashca',
+    initials: 'MM',
   },
   {
-    name: 'Keti',
-    initials: 'K',
+    name: 'Keti Barkalaia',
+    initials: 'KB',
   },
   {
-    name: 'Dian',
-    initials: 'D',
+    name: 'Dian Kühn',
+    role: 'Jr National Account Manager',
+    initials: 'DK',
   },
 ];
