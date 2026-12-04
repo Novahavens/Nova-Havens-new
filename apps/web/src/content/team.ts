@@ -125,6 +125,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'William',
+    role: 'Owner / Operator',
     initials: 'W',
   },
   {

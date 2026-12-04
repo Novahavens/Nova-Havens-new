@@ -16,7 +16,7 @@ export default function TermsOfServicePage() {
     <LegalPage
       title="Terms of Service"
       path="/terms-of-service"
-      dateLine="Effective date: 2026"
+      dateLine="Effective date: December 4, 2026"
       testId="heading-terms"
       contactEmail={CONTACT.email}
     >
@@ -36,7 +36,7 @@ export default function TermsOfServicePage() {
         confirmed placements; comply with all applicable local laws, regulations, and zoning ordinances; and notify Nova
         Havens promptly of any property issues that could affect the occupant&apos;s safety or comfort.
       </p>
-      <h2>4. Limitations of Liability</h2>
+      <h2>4. No Insurance Advice</h2>
       <p>
         Nova Havens does not provide insurance advice, adjust claims, or interpret policy coverage. Families should
         consult with their insurance provider regarding coverage determinations, limits, and policy interpretations.

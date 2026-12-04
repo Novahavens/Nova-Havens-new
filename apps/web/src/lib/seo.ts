@@ -198,10 +198,11 @@ export function teamSchema(members: TeamMember[]): JsonLd {
 }
 
 /**
- * Paths held out of search until the owner/legal approves them. Pages here set
- * `noIndex` and are excluded from sitemap.xml.
+ * Paths held out of search (e.g. a page awaiting approval). Pages listed here must
+ * also pass `noIndex: true` to `pageMetadata`; they are excluded from sitemap.xml.
+ * Currently empty.
  */
-export const NOINDEX_PATHS: readonly string[] = ['/privacy-policy'];
+export const NOINDEX_PATHS: readonly string[] = [];
 
 /** Per-route metadata helper so every page carries canonical + OG + Twitter tags. */
 export function pageMetadata(opts: {

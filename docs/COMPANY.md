@@ -29,7 +29,7 @@ Items marked **TBC** are not yet confirmed and are intentionally not published.
 | General email               | info@novahavens.com                                                      |                                                                                 | `CONTACT.email`           |
 | Housing requests (bulk)     | claims@novahavens.com                                                    | Published in llms.txt                                                           | `CONTACT.claimsEmail`     |
 | Property submissions (bulk) | properties@novahavens.com                                                | Published in llms.txt                                                           | `CONTACT.propertiesEmail` |
-| Contact-form fallback       | william@novahavens.com                                                   | Shown only if the embedded form fails to load; also on the Privacy Policy draft | `CONTACT.fallbackEmail`   |
+| Contact-form fallback       | william@novahavens.com                                                   | Shown only if the embedded form fails to load | `CONTACT.fallbackEmail`   |
 | Headquarters                | Nashville, Tennessee, United States                                      | Street address and ZIP **TBC** — add to `CONTACT.address` to publish            | `CONTACT.address`         |
 | Hours                       | Urgent requests 24/7; general enquiries answered within one business day |                                                                                 | `COMPANY.hoursNote`       |
 

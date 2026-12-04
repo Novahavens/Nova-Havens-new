@@ -42,10 +42,14 @@ test.describe('Accessibility basics', () => {
     }
   }
 
-  test('privacy policy is noindex and absent from the sitemap', async ({ page, request }) => {
-    await page.goto('/privacy-policy');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  test('legal pages are published: indexable, dated, no draft text, in the sitemap', async ({ page, request }) => {
     const xml = await (await request.get('/sitemap.xml')).text();
-    expect(xml).not.toContain('/privacy-policy');
+    for (const path of ['/privacy-policy', '/terms-of-service']) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/);
+      await expect(page.getByText(/draft|not for publication/i)).toHaveCount(0);
+      await expect(page.getByText(/(Last updated|Effective date): December 4, 2026/)).toBeVisible();
+      expect(xml).toContain(path);
+    }
   });
 });

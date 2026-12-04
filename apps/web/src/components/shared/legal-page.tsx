@@ -14,10 +14,7 @@ interface LegalPageProps {
 }
 
 /**
- * Shared shell for Privacy Policy and Terms of Service. Both documents are
- * still drafts pending legal review, hence the banner; `noindex` is NOT set
- * so the URLs keep their place in the index, but the banner stays until a
- * lawyer signs off and the draft flag is removed here.
+ * Shared shell for the Privacy Policy and Terms of Service pages.
  */
 export function LegalPage({ title, path, dateLine, testId, contactEmail, children }: LegalPageProps) {
   return (
@@ -31,16 +28,6 @@ export function LegalPage({ title, path, dateLine, testId, contactEmail, childre
           ]),
         )}
       />
-      <div
-        className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-6 mb-12"
-        role="note"
-        data-testid="banner-draft"
-      >
-        <p className="text-amber-500 font-medium text-sm leading-relaxed">
-          <strong>DRAFT</strong> — This document is a working draft for internal review only. It has not been reviewed
-          by an attorney and must not be published or distributed until legal review is complete.
-        </p>
-      </div>
       <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4" data-testid={testId}>
         {title}
       </h1>
