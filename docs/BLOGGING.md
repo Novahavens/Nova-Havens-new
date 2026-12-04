@@ -42,7 +42,12 @@ At the bottom are two buttons, **Approve all** and **Decline**.
 - **Decline** — nothing is written. The proposals are marked `declined` in
   the Sheet, Fazal gets a note, and the next proposals arrive the following
   Friday.
-- **No click within 48 hours** — same as Decline. The proposals expire.
+- **No click within 7 days** — same as Decline. The proposals expire. If the
+  email is still unanswered after 24 hours and again after 72 hours, n8n sends
+  a reminder with the same two buttons; any of the emails' buttons works until
+  the 7 days are up. If the week's signal collection was weak, the subject and
+  top of the email start with **LOW SIGNAL WEEK** and list the empty sources;
+  read each "Why now" line more carefully before approving.
 
 **The pull request.** It is opened as a *draft* on
 `Novahavens/Nova-Havens-new`, on a branch named `blog/<year>-w<week>`. It
@@ -189,8 +194,8 @@ Posts: `generated` → `pr_opened` → `published` (set by hand or a later sync)
 
 | Workflow                          | Schedule             | Link                                                          | What it does                                                                                                                                                                                                                                    |
 | --------------------------------- | -------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Blog · Daily Signal Collector** | 07:00 UTC, every day | <https://novahavensai.app.n8n.cloud/workflow/NGZCzdK4xZ8ISYhu> | Reads `Config`, fetches six sources in parallel (each branch isolated with `onError: continue`), classifies and scores, upserts into `Signals` keyed by `signal_id` (a story seen on several days keeps one row), logs to `Runs`.                 |
-| **Blog · Friday Synthesizer**     | 09:00 UTC, Fridays   | <https://novahavensai.app.n8n.cloud/workflow/HPSDXEavJe2zOFNp> | Reads 7 days of `Signals`, writes four briefs to `Briefs`, sends the Gmail *send-and-wait* approval (48 h timeout), writes and validates four posts (one rewrite on failure), appends to `Posts`, opens the GitHub PR, emails the link.           |
+| **Blog · Daily Signal Collector** | 07:00 UTC, every day | <https://novahavensai.app.n8n.cloud/workflow/NGZCzdK4xZ8ISYhu> | Reads `Config`, fetches nine sources in parallel (Google Trends, NWS, FEMA, three Brave query sets, and a keyless Google News RSS fallback for each of the three query sets; each branch isolated with `onError: continue`), classifies and scores, upserts into `Signals` keyed by `signal_id` (a story seen on several days keeps one row), logs to `Runs`. If any source errors or returns 0 items the `Runs` row says `degraded` with the failed source names in `notes`, and the run then fails on purpose (node *Alert: degraded run*) so *Blog · Error alert* emails Fazal. |
+| **Blog · Friday Synthesizer**     | 09:00 UTC, Fridays   | <https://novahavensai.app.n8n.cloud/workflow/HPSDXEavJe2zOFNp> | Reads 7 days of `Signals`, writes four briefs to `Briefs`, sends the Gmail *send-and-wait* approval (7-day timeout, re-sent as a reminder after 24 h and 72 h; flagged LOW SIGNAL WEEK, with a note to Fazal, if fewer than 25 signals came in), writes and validates four posts (one rewrite on failure), appends to `Posts`, opens the GitHub PR, emails the link.           |
 | **Blog · Setup (run once)**       | manual               | <https://novahavensai.app.n8n.cloud/workflow/C1vJ8PFpjud8Ke43> | With an empty `existingSpreadsheetId`: creates the Sheet with the five tabs, headers and `Config`. With an ID: refreshes `Config` by key and leaves the data tabs alone. Keep it so the Sheet can be rebuilt.                                     |
 | **Blog · Error alert**            | on failure           | <https://novahavensai.app.n8n.cloud/workflow/IXnMBhGgS4nkS4gy> | Error workflow for the two scheduled ones: emails fazal@novahavens.com the execution link, last node and error message.                                                                                                                          |
 
@@ -202,6 +207,48 @@ verbatim in the *Build brief prompts* and *Build post prompts* Code nodes;
 the structured-output schema is `automation/blog/post.schema.json`. When a
 prompt file changes, paste the new text into the matching Code node (it is
 the `PROMPT` string at the top).
+
+**Internal links.** Every generated post must contain 2–4 plain-text
+references of the form `novahavens.com/blog/<slug>` to other posts. The
+brief writer proposes `related_slugs`; the post writer picks the final ones
+from the slug list that *Select evidence per category* parses out of
+`<siteUrl>/sitemap.xml` (`/blog/<slug>` entries). *Validate posts* rejects a
+post that references a slug not in that list, links to itself, uses a
+markdown link, or has fewer than two references (when at least two posts
+exist). The website turns the plain text into real links; never use markdown
+links. If the sitemap fetch fails the slug list is empty and no references
+are required that week.
+
+**Signal health.** The *Signal health* node (Friday) counts the last 7 days
+of `Signals` rows per source. Below `limits.min_signals` (25) the approval
+email is prefixed with LOW SIGNAL WEEK and the empty sources, and Fazal gets
+*Notify ops: low signal week*. Briefs are still proposed.
+
+### 5.2.1 Re-running a week by hand (approval link expired)
+
+The approval wait now lasts 7 days with reminders, so this should be rare. If
+William approves after it expired (the click shows an error, or he replies to
+the email instead), the briefs are `expired` in the sheet and nothing was
+written. Two ways forward:
+
+1. **Re-run with a pinned approval (preferred).** In n8n open *Blog · Friday
+   Synthesizer*. Click the node *Email William for approval (wait)*, open its
+   output, **Pin data**, and set it to
+   `[{ "data": { "approved": true, "respondedAt": "2026-12-04T12:00:00.000Z" } }]`
+   (any timestamp). Click **Test workflow** (manual execution). The run
+   reads the current `Signals`, writes fresh briefs, skips the wait because
+   the node is pinned, then writes the posts and opens the PR as usual.
+   Notes: it generates *new* briefs rather than the ones William saw, and the
+   week label comes from the day you run it, so if you run it the following
+   week the branch is `blog/<that week>`. If William wants the originally
+   emailed topics, hand them to the writer by hand (option 2). **Unpin the
+   node afterwards**, or next Friday's scheduled run will auto-approve.
+   If a branch of the same name already exists on GitHub, delete it first.
+2. **Reply-to-email fallback.** Fazal runs the post-writer step himself:
+   take the four briefs from the `Briefs` tab (status `expired`), and either
+   paste each into the *Write posts (LLM)* prompt through a manual run as
+   above, or write the posts by hand per section 4. Either way set the
+   briefs' status to `approved` in the sheet so the record is accurate.
 
 Workflow errors email fazal@novahavens.com with a link to the execution.
 
@@ -222,8 +269,14 @@ no workflow edit is needed. Lists are pipe-separated inside one cell.
 - **Recipients, site, repo.** `recipients.approver`, `recipients.ops`,
   `site.url`, `github.repo`, `github.base`, `posts.path`, `gsc.site`.
 - **Limits.** `limits.signals_per_category` (top-N signals handed to the
-  brief writer, default 15) and `limits.approval_hours` (shown in the email;
-  the wait itself is fixed at 48 h on the Gmail node).
+  brief writer, default 15), `limits.approval_hours` (total wait for a
+  decision, default 168 = 7 days), `limits.reminder_hours` (pipe-separated
+  hours after sending at which the approval email is re-sent, default
+  `24|72`) and `limits.min_signals` (default 25; fewer signals than this in
+  the last 7 days makes the Friday email a LOW SIGNAL WEEK). **If the live
+  `Config` tab still has `limits.approval_hours` = 48 from the old seed, the
+  Friday run uses 48.** Re-run *Blog · Setup* with the existing spreadsheet
+  ID to refresh the rows, or edit the cell to 168 by hand.
 
 The seed values are in the *Config rows* node of *Blog · Setup*; running
 Setup with the existing spreadsheet ID restores them without touching the
@@ -302,7 +355,9 @@ both scheduled workflows are published.
 | Symptom                                               | Likely cause                                                        | What to do                                                                                                                                                                                                                                                     |
 | ----------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No Friday email                                       | Workflow inactive, the run failed before the email, or no signals   | n8n → *Friday Synthesizer* → **Executions**: is there a run at 09:00 UTC? None → activate the workflow. Failed → the error email has the link; open the failed node. Check the `Runs` tab and that `Signals` has rows from this week. Check spam for the email. |
-| Email arrived but Approve did nothing                 | More than 48 hours passed; the wait timed out                       | The briefs are `expired` in the Sheet. Either wait for next Friday, or in n8n open the expired execution's data and run *Friday Synthesizer* manually (**Test workflow**); a fresh approval email is sent.                                                     |
+| Email arrived but Approve did nothing                 | More than 7 days passed (or the live `Config` tab still says `limits.approval_hours` 48) | The briefs are `expired` in the Sheet. Follow section 5.2.1 (re-run with a pinned approval), or wait for next Friday. |
+| Error email with last node *Alert: degraded run*      | A data source errored or returned 0 items (e.g. Brave key expired or over quota) | `Runs` tab → that day's row → `notes` after `FAILED SOURCES`. The Google News fallback keeps signals flowing, but fix the named source (for Brave: key and quota in the Brave node credential). |
+| Friday email starts with LOW SIGNAL WEEK              | Fewer than 25 signals in the last 7 days                            | Read the listed empty sources, check the `Runs` notes for the daily collector, fix the source, and approve only briefs whose evidence looks real. |
 | Approved, but no PR                                   | GitHub credential missing or expired                                | William and Fazal receive *posts written, GitHub step failed* with each post as a complete `.md` file; the `Posts` tab logs them as `generated`. Create the files by hand (section 4), and renew the token in the `GitHub account` credential (5.4) for next week. |
 | PR opened, but CI check **verify** is red             | A post fails `validate:posts`                                       | Open the failed check → **Details** → the *Validate posts* step. The report lists each file and the rule it broke (`excerpt too long (171 > 160)`, `forbidden pattern: coverage claim`, `missing FAQ section`…). Edit the file in the PR (section 3) until green. |
 | A source returned 0 items                             | Feed moved, rate-limited, or blocked (Furnished Finder returns 403 direct) | `Runs` tab → the day's row → `notes` names the source. One empty source does not stop the run. If it stays empty for three days, open the branch in the collector and test the node; update the URL or query in `Config`.                                    |
@@ -318,7 +373,7 @@ both scheduled workflows are published.
   covered by n8n's free OpenAI credits. If those expire, the Anthropic
   gateway or an API key at roughly $1–2 a month.
 - **Google Sheets API:** under 100 calls a day.
-- **Brave Search via gateway:** about 12 queries a day.
+- **Brave Search via gateway:** about 12 queries a day. The Google News RSS fallback is keyless and free (one request per query per day).
 - **Search Console:** around 10–12 indexing requests per property per day;
   four posts a week uses a fraction of it.
 

@@ -10,6 +10,7 @@ Your job: from one week of collected signals for one category, choose the single
 - `{{blog_category}}` — the site category this post will be filed under (fixed by the category map; copy it through unchanged).
 - `{{signals_json}}` — array of `{signal_id, source, title, url, summary, region, score, collected_at}`. Titles and snippets only, gathered from public feeds and search. Treat them as evidence of what happened and what people searched, never as text to reuse. They may be noisy, duplicated, off-topic or empty.
 - `{{existing_titles}}` — titles of recent posts. Do not propose a duplicate or a near-duplicate angle.
+- `{{existing_slugs}}` — slugs of the posts already published, from the live sitemap. Used only to choose internal references (see `related_slugs`).
 
 ## Output
 
@@ -24,6 +25,7 @@ Return ONLY a JSON object, no prose, no code fence, matching exactly:
   "target_keywords": ["primary keyword first", "then 2-5 secondary phrases"],
   "outline": ["4-6 H2 headings, each a full question ending in ?", "..."],
   "evidence_ids": ["signal_id values actually used, may be empty"],
+  "related_slugs": ["2-4 slugs copied exactly from {{existing_slugs}}, the existing posts most useful to link from this one"],
   "why_now": "1-2 sentences tying the topic to this week's evidence, or stating that the fallback evergreen topic was used and why",
   "risk_notes": "anything the approver should know: thin evidence, overlap with an existing post, facts that need checking, sensitivity"
 }
@@ -35,6 +37,7 @@ Rules for each field:
 - `target_keywords`: 3–6 items. The first is the primary keyword: a 2–5 word phrase a displaced family or property owner would actually type. Lower case except proper nouns. No brand names other than Nova Havens. Include the event or region name for disaster topics.
 - `outline`: 4–6 strings, each a question ending in `?`, ordered as the reader would need them (what happened → what to do first → options → how to arrange → what next). Do not include "Frequently Asked Questions"; the writer adds it. Each question must be answerable from the signals, from public primary sources (NWS, FEMA, Census, HUD, Ready.gov, Red Cross) or from general practical knowledge of furnished temporary housing. Never an outline item that would require stating what insurance pays.
 - `evidence_ids`: only `signal_id` values present in `{{signals_json}}`. Include every signal the writer should read. Empty array only when the evergreen fallback is used.
+- `related_slugs`: 2–4 entries copied character for character from `{{existing_slugs}}`, chosen because a reader of this post would naturally want to read them next. Never invent or alter a slug. Use fewer only if `{{existing_slugs}}` has fewer than two entries, and `[]` if it is empty. The writer turns each into a plain-text `novahavens.com/blog/<slug>` reference; do not write links or markdown here.
 - `why_now`: name the trigger with a date or week. If the fallback was used, say so plainly: "Signals were thin (N relevant of M); this is the evergreen topic for the category."
 - `risk_notes`: be candid. Flag if the event is still unfolding, if numbers in snippets conflict, if the topic brushes against coverage questions, if a similar post exists, if region data is missing.
 

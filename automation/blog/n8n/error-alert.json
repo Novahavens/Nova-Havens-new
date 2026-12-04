@@ -30,7 +30,7 @@
         "sendTo": "fazal@novahavens.com",
         "subject": "=n8n error · {{ $json.workflow.name }}",
         "emailType": "text",
-        "message": "=The workflow \"{{ $json.workflow.name }}\" failed.\n\nExecution: {{ $json.execution.url }}\nLast node: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error && $json.execution.error.message }}\n\nSee docs/BLOGGING.md section 6 (Troubleshooting) in the site repo.",
+        "message": "=The workflow \"{{ $json.workflow.name }}\" failed.\n\nExecution: {{ $json.execution.url }}\nLast node: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error && $json.execution.error.message }}\n\nIf the last node is \"Alert: degraded run\", the run finished but a data source was empty or failing; the Error line lists which. Details are in the Runs tab notes.\n\nSee docs/BLOGGING.md section 6 (Troubleshooting) in the site repo.",
         "options": {
           "appendAttribution": false
         }
