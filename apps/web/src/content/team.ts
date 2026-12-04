@@ -123,4 +123,40 @@ export const TEAM_MEMBERS: TeamMember[] = [
       spareTime: 'Reading, racing my Mini Cooper JCW, and writing code.',
     },
   },
+  {
+    name: 'William',
+    initials: 'W',
+  },
+  {
+    name: 'Sam Sawi',
+    initials: 'SS',
+  },
+  {
+    name: 'Alex Licea',
+    initials: 'AL',
+  },
+  {
+    name: 'Gabriela Sidoli',
+    initials: 'GS',
+  },
+  {
+    name: 'Alejandra Valdivia',
+    initials: 'AV',
+  },
+  {
+    name: 'Marie',
+    initials: 'M',
+  },
+  {
+    name: 'Maria Antonia',
+    initials: 'MA',
+  },
+  {
+    name: 'Keti',
+    initials: 'K',
+  },
+  {
+    name: 'Dian',
+    initials: 'D',
+  },
 ];
