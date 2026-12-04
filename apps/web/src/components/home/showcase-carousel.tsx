@@ -216,7 +216,7 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
             key={slide.title}
             type="button"
             onClick={() => goToSlide(index)}
-            className={`group flex flex-col gap-2 text-left transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${index === currentIndex ? 'opacity-100' : 'opacity-50 hover:opacity-80'}`}
+            className={`group flex min-h-11 flex-col justify-center gap-2 py-2 text-left transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${index === currentIndex ? 'opacity-100' : 'opacity-70 hover:opacity-100'}`}
             aria-label={`Go to slide ${index + 1}: ${slide.title}`}
             aria-current={index === currentIndex ? 'true' : undefined}
           >
@@ -226,7 +226,7 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
                 style={{ width: index === currentIndex ? `${progress}%` : index < currentIndex ? '100%' : '0%' }}
               />
             </span>
-            <span className="hidden truncate text-[11px] font-medium text-muted-foreground md:block">
+            <span className="hidden truncate text-xs font-medium text-muted-foreground md:block">
               {slide.title}
             </span>
           </button>

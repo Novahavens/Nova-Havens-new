@@ -9,12 +9,15 @@ export const metadata: Metadata = pageMetadata({
   description:
     'Nova Havens privacy policy — how we collect, use, and protect your information when you use our temporary housing coordination services.',
   path: '/privacy-policy',
+  // Held out of the index until the owner confirms the real date and legal approves the text.
+  noIndex: true,
 });
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
+      path="/privacy-policy"
       dateLine="Last updated: [Draft — Not for publication]"
       testId="heading-privacy"
       contactEmail={CONTACT.fallbackEmail}

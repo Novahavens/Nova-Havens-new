@@ -53,7 +53,7 @@ export function UsCoverageMap({ variant = 'detailed', className = '', priority =
         className={`relative block h-auto w-full ${detailed ? 'p-4 md:p-8' : 'p-4 pt-10 md:p-6 md:pt-12'}`}
       />
 
-      <figcaption className="relative border-t border-white/5 px-4 py-3 text-xs text-muted-foreground md:px-6">
+      <figcaption className="relative border-t border-white/5 px-4 py-3 text-sm text-muted-foreground md:px-6">
         <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${detailed ? '' : 'justify-end'}`}>
           <span className="inline-flex items-center gap-2">
             <span className="h-3 w-3 rounded-sm border border-primary/50 bg-primary/30" aria-hidden="true" />

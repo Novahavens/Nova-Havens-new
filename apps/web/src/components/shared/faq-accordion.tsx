@@ -37,7 +37,7 @@ export function FaqAccordion({ groups, location, testIdPrefix = 'faq' }: FaqAcco
                       if (event.currentTarget.open) trackEvent('faq_expanded', { question: item.question, location });
                     }}
                   >
-                    <summary className="w-full flex items-center justify-between p-6 text-left gap-4 cursor-pointer hover:bg-white/[0.02] transition-colors">
+                    <summary className="w-full min-h-11 flex items-center justify-between p-6 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 text-left gap-4 cursor-pointer hover:bg-white/[0.02] transition-colors">
                       <span className="font-semibold text-foreground text-base leading-snug">{item.question}</span>
                       <ChevronDown
                         className="faq-chevron w-5 h-5 text-primary flex-shrink-0 transition-transform duration-200"

@@ -15,6 +15,7 @@ export default function TermsOfServicePage() {
   return (
     <LegalPage
       title="Terms of Service"
+      path="/terms-of-service"
       dateLine="Effective date: 2026"
       testId="heading-terms"
       contactEmail={CONTACT.email}

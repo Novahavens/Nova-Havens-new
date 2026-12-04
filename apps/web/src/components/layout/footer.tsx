@@ -27,12 +27,12 @@ export function Footer() {
           </div>
 
           <nav className="flex flex-col gap-3" aria-label="Footer">
-            <h3 className="font-semibold text-foreground mb-2">{COMPANY.name}</h3>
+            <p className="font-semibold text-foreground mb-2">{COMPANY.name}</p>
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors text-sm w-fit"
+                className="text-muted-foreground hover:text-primary transition-colors text-sm w-fit inline-flex min-h-11 items-center md:min-h-0"
               >
                 {link.label}
               </Link>
@@ -40,12 +40,12 @@ export function Footer() {
           </nav>
 
           <div className="flex flex-col gap-3">
-            <h3 className="font-semibold text-foreground mb-2">Contact</h3>
+            <p className="font-semibold text-foreground mb-2">Contact</p>
             <TrackedAnchor
               href={CONTACT.phone.href}
               event="contact_link_click"
               data={{ method: 'phone', location: 'footer' }}
-              className="text-muted-foreground hover:text-primary transition-colors text-sm w-fit"
+              className="text-muted-foreground hover:text-primary transition-colors text-sm w-fit inline-flex min-h-11 items-center md:min-h-0"
               data-testid="link-footer-phone"
             >
               {CONTACT.phone.display}
@@ -54,7 +54,7 @@ export function Footer() {
               href={`mailto:${CONTACT.email}`}
               event="contact_link_click"
               data={{ method: 'email', location: 'footer' }}
-              className="text-muted-foreground hover:text-primary transition-colors text-sm w-fit"
+              className="text-muted-foreground hover:text-primary transition-colors text-sm w-fit inline-flex min-h-11 items-center md:min-h-0"
               data-testid="link-footer-email"
             >
               {CONTACT.email}
@@ -65,8 +65,8 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h3 className="font-semibold text-foreground mb-2">Follow us on social media</h3>
-            <div className="flex items-center gap-4">
+            <p className="font-semibold text-foreground mb-2">Follow us on social media</p>
+            <div className="flex items-center gap-1 -ml-2.5">
               {SOCIAL_LINKS.map(({ platform, href, label, Icon }) => (
                 <TrackedAnchor
                   key={platform}
@@ -76,7 +76,7 @@ export function Footer() {
                   aria-label={label}
                   event="social_link_click"
                   data={{ platform }}
-                  className="text-muted-foreground hover:text-primary opacity-70 hover:opacity-100 transition-all duration-150 ease-out"
+                  className="inline-flex items-center justify-center p-2.5 text-muted-foreground hover:text-primary transition-colors duration-150 ease-out"
                   data-testid={`link-footer-${platform}`}
                 >
                   <Icon className="w-6 h-6" />

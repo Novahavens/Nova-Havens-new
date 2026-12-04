@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 
+import { JsonLd } from '@/components/shared/json-ld';
 import { CONTACT } from '@/config/site';
+import { breadcrumbSchema, graph, webPageSchema } from '@/lib/seo';
 
 interface LegalPageProps {
   title: string;
+  path: string;
   dateLine: string;
   testId: string;
   contactEmail: string;
@@ -16,9 +19,18 @@ interface LegalPageProps {
  * so the URLs keep their place in the index, but the banner stays until a
  * lawyer signs off and the draft flag is removed here.
  */
-export function LegalPage({ title, dateLine, testId, contactEmail, children }: LegalPageProps) {
+export function LegalPage({ title, path, dateLine, testId, contactEmail, children }: LegalPageProps) {
   return (
     <div className="mx-auto max-w-prose-wide w-full px-4 md:px-8 py-20 pb-32">
+      <JsonLd
+        data={graph(
+          webPageSchema({ path, name: title, description: `${title} for Nova Havens.` }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: title, path },
+          ]),
+        )}
+      />
       <div
         className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-6 mb-12"
         role="note"

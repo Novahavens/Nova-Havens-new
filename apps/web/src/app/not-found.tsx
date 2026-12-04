@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Home, Phone } from 'lucide-react';
 
+import { IntakeCta } from '@/components/shared/cta-button';
 import { TrackedAnchor } from '@/components/shared/tracked-link';
 import { CONTACT } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
-  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
@@ -19,10 +19,13 @@ export default function NotFound() {
         <p className="text-muted-foreground mb-8">
           The link may be out of date. If you need housing tonight, call us — someone answers 24/7.
         </p>
+        <IntakeCta form="housing" location="not_found" size="md" className="w-full sm:w-auto mb-4">
+          Request Housing Now
+        </IntakeCta>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:brightness-105 transition-all"
+            className="inline-flex items-center gap-2 px-7 py-3 min-h-11 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:brightness-105 transition-all"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             Back to home
@@ -31,7 +34,7 @@ export default function NotFound() {
             href={CONTACT.phone.href}
             event="contact_link_click"
             data={{ method: 'phone', location: 'not_found' }}
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-primary text-primary font-bold text-sm hover:bg-primary/10 transition-all"
+            className="inline-flex items-center gap-2 px-7 py-3 min-h-11 rounded-full border border-primary text-primary font-bold text-sm hover:bg-primary/10 transition-all"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             Call {CONTACT.phone.display}

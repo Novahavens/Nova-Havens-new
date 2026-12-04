@@ -123,13 +123,13 @@ export default function ContactPage() {
                 <h3 className="text-sm font-semibold text-muted-foreground mb-1">Phone — 24/7 for emergency claims</h3>
                 <PhoneLink
                   location="contact_info"
-                  className="text-lg font-bold text-foreground hover:text-primary transition-colors block"
+                  className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center min-h-11"
                 />
                 <h3 className="text-sm font-semibold text-muted-foreground mt-3 mb-1">After Hours Specialty Line</h3>
                 <PhoneLink
                   which="afterHoursPhone"
                   location="contact_info"
-                  className="text-lg font-bold text-foreground hover:text-primary transition-colors block"
+                  className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center min-h-11"
                 />
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function ContactPage() {
                   href={`mailto:${CONTACT.email}`}
                   event="contact_link_click"
                   data={{ method: 'email', location: 'contact_info' }}
-                  className="text-lg font-bold text-foreground hover:text-primary transition-colors block"
+                  className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center min-h-11 break-all"
                 >
                   {CONTACT.email}
                 </TrackedAnchor>

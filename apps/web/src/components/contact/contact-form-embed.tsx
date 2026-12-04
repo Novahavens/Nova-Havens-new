@@ -29,7 +29,7 @@ export function ContactFormEmbed() {
   if (status === 'error') {
     return (
       <div
-        className="bg-background border border-white/10 rounded-lg min-h-[var(--min-h-contact-embed)] flex flex-col items-center justify-center gap-3 text-center p-8"
+        className="bg-background border border-white/10 rounded-lg min-h-[56rem] md:min-h-[var(--min-h-contact-embed)] flex flex-col items-center justify-center gap-3 text-center p-8"
         data-testid="message-embed-error"
       >
         <p className="text-muted-foreground">The contact form couldn&apos;t load.</p>
@@ -37,7 +37,7 @@ export function ContactFormEmbed() {
           href={`mailto:${CONTACT.fallbackEmail}`}
           event="contact_link_click"
           data={{ method: 'email', location: 'contact_embed_fallback' }}
-          className="text-primary font-semibold hover:brightness-110 transition-colors"
+          className="inline-flex items-center min-h-11 text-primary font-semibold hover:brightness-110 transition-colors"
           data-testid="link-embed-fallback-email"
         >
           Email {CONTACT.fallbackEmail}
@@ -47,7 +47,7 @@ export function ContactFormEmbed() {
   }
 
   return (
-    <div className="relative min-h-[var(--min-h-contact-embed)]">
+    <div className="relative min-h-[56rem] md:min-h-[var(--min-h-contact-embed)]">
       {status === 'loading' ? (
         <div
           className="absolute inset-0 bg-card border border-white/10 rounded-lg animate-pulse"
@@ -59,7 +59,7 @@ export function ContactFormEmbed() {
         src={INTAKE_FORMS.contact}
         title="Contact Nova Havens"
         loading="lazy"
-        className={`relative w-full min-h-[var(--min-h-contact-embed)] rounded-lg border-0 transition-opacity duration-300 ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+        className={`relative w-full min-h-[56rem] md:min-h-[var(--min-h-contact-embed)] rounded-lg border-0 transition-opacity duration-300 ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
         onLoad={() => setStatus('loaded')}
         onError={() => setStatus('error')}
         data-testid="iframe-contact-form"

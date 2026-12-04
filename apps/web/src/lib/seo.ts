@@ -197,6 +197,12 @@ export function teamSchema(members: TeamMember[]): JsonLd {
   );
 }
 
+/**
+ * Paths held out of search until the owner/legal approves them. Pages here set
+ * `noIndex` and are excluded from sitemap.xml.
+ */
+export const NOINDEX_PATHS: readonly string[] = ['/privacy-policy'];
+
 /** Per-route metadata helper so every page carries canonical + OG + Twitter tags. */
 export function pageMetadata(opts: {
   title: string;

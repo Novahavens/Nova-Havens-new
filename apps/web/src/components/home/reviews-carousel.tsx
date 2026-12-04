@@ -24,7 +24,7 @@ export function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         variant="outline"
         size="icon"
         onClick={scrollPrev}
-        className="rounded-full border-white/20 hover:bg-white/5 text-foreground hover:text-primary border bg-transparent"
+        className="h-11 w-11 rounded-full border-white/20 hover:bg-white/5 text-foreground hover:text-primary border bg-transparent"
         data-testid="btn-carousel-prev"
       >
         <MoveRight className="w-4 h-4 rotate-180" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         variant="outline"
         size="icon"
         onClick={scrollNext}
-        className="rounded-full border-white/20 hover:bg-white/5 text-foreground hover:text-primary border bg-transparent"
+        className="h-11 w-11 rounded-full border-white/20 hover:bg-white/5 text-foreground hover:text-primary border bg-transparent"
         data-testid="btn-carousel-next"
       >
         <MoveRight className="w-4 h-4" aria-hidden="true" />
