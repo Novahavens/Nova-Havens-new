@@ -1,0 +1,1 @@
+2026-12-04T20:55:11.801Z | blog seo, n8n blog automation, nova havens, internal linking, pr 11, w49 posts | Goal: ship Nova Havens site UX/legal/team fixes, get weekly blog automation actually publishing, raise blog SEO/linking/ | 2026-12-04/handoff-2026-12-04T20-55-11-801Z.md
