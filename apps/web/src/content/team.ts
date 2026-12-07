@@ -57,7 +57,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'Alishia Isaac',
-    role: 'Housing Coordination',
+    role: 'Senior National Account Manager',
     initials: 'AI',
     profile: {
       help: "I am the dedicated partner to our Housing Specialists, managing the relocation journey from the initial client inquiry through to the policyholder's move-in day. I serve as a seamless extension of the team, handling the heavy lifting to ensure our clients are genuinely supported. I take pride in making the relocation process clear, effortless, and stress-free for both our insurance partners and the families we serve.",
@@ -125,7 +125,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'William Dotson',
-    role: 'Owner / Operator',
+    role: 'President / Founder',
     initials: 'WD',
   },
   {
@@ -135,31 +135,52 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'Alex Licea',
+    role: 'Senior National Account Manager',
     initials: 'AL',
   },
   {
     name: 'Gabriela Sidoli',
+    role: 'Operations Manager',
     initials: 'GS',
   },
   {
     name: 'Alejandra Valdivia',
+    role: 'Property Coordinator',
     initials: 'AV',
   },
   {
     name: 'Marie Evans',
+    role: 'Senior National Account Manager',
     initials: 'ME',
   },
   {
     name: 'Maria Maiguashca',
+    role: 'Property Coordinator',
     initials: 'MM',
   },
   {
     name: 'Keti Barkalaia',
+    role: 'Account Manager',
     initials: 'KB',
   },
   {
     name: 'Dian Kühn',
     role: 'Jr National Account Manager',
     initials: 'DK',
+  },
+  {
+    name: 'Mel Smith',
+    role: 'Senior National Account Manager',
+    initials: 'MS',
+  },
+  {
+    name: 'Dani Burdick',
+    role: 'Director of Housing Operations',
+    initials: 'DB',
+  },
+  {
+    name: 'Naya Concepcion',
+    role: 'Property Coordinator',
+    initials: 'NC',
   },
 ];
