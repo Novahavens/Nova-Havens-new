@@ -28,3 +28,6 @@ Thumbs.db
 .cache/
 .local/
 .upm/
+
+# Session marker written by the context-handoff plugin
+.handoff/.injected

@@ -11,12 +11,12 @@ export interface LlmsSection {
   content: string;
 }
 
-export const LLMS_TXT_PAGE_TITLE = 'llms.txt — AI & Machine-Readable Site Index';
+export const LLMS_TXT_PAGE_TITLE = 'llms.txt: AI & Machine-Readable Site Index';
 
 export const LLMS_TXT_PAGE_INTRO =
   'Nova Havens publishes an llms.txt file to help AI assistants, chatbots, and large language models accurately understand our company, services, and how to reference us. The sections below reflect the full contents of that file.';
 
-const LLMS_TXT_DESCRIPTION = `> Nova Havens is a furnished temporary housing coordinator that places families displaced by fire, water, or mold damage into verified homes within 24–48 hours. We operate across all ${SERVICE_AREA.usName} and maintain a network of over 60,000 verified properties. Families pay nothing out of pocket—billing is handled through insurance coverage. Nova Havens does not underwrite policies, make coverage determinations, or provide insurance advice.`;
+const LLMS_TXT_DESCRIPTION = `> Nova Havens is a furnished temporary housing coordinator that places families displaced by fire, water, or mold damage into verified homes within 24 to 48 hours. We operate across all ${SERVICE_AREA.usName} and maintain a network of over 60,000 verified properties. Families pay nothing out of pocket. Billing is handled through insurance coverage. Nova Havens does not underwrite policies, make coverage determinations, or provide insurance advice.`;
 
 /**
  * Hand-written descriptions for the original posts. Every other post is
@@ -30,11 +30,13 @@ const LLMS_BLOG_POSTS: { slug: string; description: string }[] = [
   },
   {
     slug: 'hotel-or-furnished-home-adjusters-guide',
-    description: 'Comparison of hotels vs. furnished homes for temporary housing: cost, comfort, utilities, cooking, and family routines.',
+    description:
+      'Comparison of hotels vs. furnished homes for temporary housing: cost, comfort, utilities, cooking, and family routines.',
   },
   {
     slug: 'hotel-or-furnished-home-what-to-expect',
-    description: 'What to expect from a hotel stay or furnished home when displaced: amenities, utilities, daily costs, and family needs.',
+    description:
+      'What to expect from a hotel stay or furnished home when displaced: amenities, utilities, daily costs, and family needs.',
   },
 ];
 
@@ -47,21 +49,24 @@ const CURATED_DESCRIPTIONS = new Map(LLMS_BLOG_POSTS.map(({ slug, description })
  */
 const BLOG_ARTICLE_LINKS = [...BLOG_POSTS, ...getMarkdownPosts()]
   .sort((a, b) => (a.dateISO < b.dateISO ? 1 : -1))
-  .map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}) — ${CURATED_DESCRIPTIONS.get(post.slug) ?? post.excerpt}`)
+  .map(
+    (post) =>
+      `- [${post.title}](${SITE_URL}/blog/${post.slug}): ${CURATED_DESCRIPTIONS.get(post.slug) ?? post.excerpt}`,
+  )
   .join('\n');
 
 export const LLMS_TXT_SECTIONS: LlmsSection[] = [
   {
     heading: 'Core pages',
-    content: `- [Homepage](${SITE_URL}/) — Nova Havens' mission, services, verified property statistics, family reviews, and how to request housing or submit a property.
-- [About Nova Havens](${SITE_URL}/about-us) — Company overview, mission, principles, and the problems Nova Havens solves for displaced families.
-- [Meet the team](${SITE_URL}/meet-the-team) — Meet the coordinators and family advocates who manage placements and provide 24/7 support.
-- [Contact](${SITE_URL}/contact) — Phone, email, forms for housing requests and property submissions, and general inquiries.`,
+    content: `- [Homepage](${SITE_URL}/): Nova Havens' mission, services, verified property statistics, family reviews, and how to request housing or submit a property.
+- [About Nova Havens](${SITE_URL}/about-us): Company overview, mission, principles, and the problems Nova Havens solves for displaced families.
+- [Meet the team](${SITE_URL}/meet-the-team): Meet the coordinators and family advocates who manage placements and provide 24/7 support.
+- [Contact](${SITE_URL}/contact): Phone, email, forms for housing requests and property submissions, and general inquiries.`,
   },
   {
     heading: 'Get started',
-    content: `- [Housing request form](${INTAKE_FORMS.housing}) — Submit a temporary housing request for a displaced family.
-- [Property submission form](${INTAKE_FORMS.property}) — The form property owners and managers use to submit a property for the network.
+    content: `- [Housing request form](${INTAKE_FORMS.housing}): Submit a temporary housing request for a displaced family.
+- [Property submission form](${INTAKE_FORMS.property}): The form property owners and managers use to submit a property for the network.
 
 Phone: ${CONTACT.phone.display}, available 24/7 for urgent housing needs.
 

@@ -9,7 +9,7 @@ import { HOME_FAQ_GROUPS, HOME_FAQS } from '@/content/faqs';
 import { faqPageSchema, graph, pageMetadata, webPageSchema } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Nova Havens coordinates furnished temporary housing for insurance-displaced families — placing them in verified homes within 24–48 hours.';
+  'Nova Havens coordinates furnished temporary housing for insurance-displaced families and places them in verified homes within 24 to 48 hours.';
 
 export const metadata: Metadata = pageMetadata({ title: 'About Us', description: DESCRIPTION, path: '/about-us' });
 
@@ -17,12 +17,12 @@ const PRINCIPLES = [
   {
     icon: Heart,
     title: 'Human before housing',
-    text: 'A temporary home is more than an address. Nova Havens listens for the details that make a place feel steady, familiar, and safe — school districts, pet needs, accessibility, and routines.',
+    text: 'A temporary home is more than an address. Nova Havens listens for the details that make a place feel steady, familiar, and safe: school districts, pet needs, accessibility, and routines.',
   },
   {
     icon: ShieldCheck,
     title: 'Built for the insurance claim',
-    text: "Nova Havens' coordination is designed around the pace, documentation, and accountability insurance teams need — so claims keep moving and families aren't waiting on paperwork.",
+    text: "Nova Havens' coordination is designed around the pace, documentation, and accountability insurance teams need, so claims keep moving and families aren't waiting on paperwork.",
   },
   {
     icon: Home,
@@ -32,7 +32,7 @@ const PRINCIPLES = [
   {
     icon: Users,
     title: 'One connected team',
-    text: 'Families and property owners get one responsive Nova Havens partner from the first call through move-out — never a phone tree or ticket queue.',
+    text: 'Families and property owners get one responsive Nova Havens partner from the first call through move-out, never a phone tree or ticket queue.',
   },
 ];
 
@@ -76,13 +76,13 @@ export default function AboutPage() {
               <p>
                 <strong className="text-foreground font-semibold">Compassionate Care for Every Family.</strong> At Nova
                 Havens, we specialize in providing prompt and compassionate relocation services for families in need. We
-                understand the stress that comes with displacement, and it&apos;s our priority to ensure a seamless
-                experience.
+                understand the stress that comes with displacement, so we handle the housing search and move-in
+                coordination for you.
               </p>
               <p>
-                Whether navigating water, fire, or mold damage, our team is here to ensure your relocation experience is
-                seamless and as stress-free as possible. Our nationwide portfolio accommodates families, traveling
-                professionals, and corporate employees in need of premium housing.
+                After water, fire, or mold damage, our team works to make your relocation as stress-free as possible.
+                Our nationwide portfolio accommodates families, traveling professionals, and corporate employees in need
+                of premium housing.
               </p>
               <p>
                 Every home in our network is carefully selected based on the needs and preferences of the households we
@@ -132,7 +132,7 @@ export default function AboutPage() {
               </p>
               <p>
                 Nova Havens was built to support displaced families through property loss. The team connects displaced
-                households with inspected, fully furnished homes — then stays close to every detail until the placement
+                households with inspected, fully furnished homes, then stays close to every detail until the placement
                 is complete, the stay is extended, or the family returns home.
               </p>
             </div>
@@ -173,7 +173,7 @@ export default function AboutPage() {
               What Principles Guide Every Nova Havens Placement?
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Nova Havens applies the same standard to every household and property in its network — regardless of claim
+              Nova Havens applies the same standard to every household and property in its network, regardless of claim
               size or market.
             </p>
           </div>
@@ -209,7 +209,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
               Whether you are coordinating an insurance claim, a displaced family searching for a furnished home, or a
-              property owner ready to join the Nova Havens network — contact us to get started.
+              property owner ready to join the Nova Havens network, contact us to get started.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

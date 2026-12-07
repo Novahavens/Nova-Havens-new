@@ -17,7 +17,7 @@ export default function NotFound() {
         <p className="text-xs font-bold tracking-widest uppercase text-primary mb-4">404</p>
         <h1 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">We couldn&apos;t find that page</h1>
         <p className="text-muted-foreground mb-8">
-          The link may be out of date. If you need housing tonight, call us — someone answers 24/7.
+          The link may be out of date. If you need housing tonight, call us. Someone answers 24/7.
         </p>
         <IntakeCta form="housing" location="not_found" size="md" className="w-full sm:w-auto mb-4">
           Request Housing Now

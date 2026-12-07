@@ -28,17 +28,17 @@ const VALUES = [
   {
     icon: HeartHandshake,
     title: 'Families first',
-    text: 'Every placement decision at Nova Havens starts with the household — their needs, their pets, their routines, and the specific details that make a temporary place feel like home.',
+    text: 'Every placement decision at Nova Havens starts with the household: their needs, their pets, their routines, and the details that make a temporary place feel like home.',
   },
   {
     icon: Clock,
     title: 'Around the clock',
-    text: `Disasters don’t keep business hours. Nova Havens coordinates emergency placements 24/7 — the team is reachable at ${CONTACT.phone.display} at any hour for urgent claims.`,
+    text: `Disasters don't keep business hours. Nova Havens coordinates emergency placements 24/7. The team is reachable at ${CONTACT.phone.display} at any hour for urgent claims.`,
   },
   {
     icon: ShieldCheck,
     title: 'Reliable documentation',
-    text: 'Nova Havens delivers clean documentation, transparent pricing, and proactive status updates on every placement — so families and property owners have clear information throughout the stay.',
+    text: 'Nova Havens delivers clean documentation, transparent pricing, and proactive status updates on every placement, so families and property owners have clear information throughout the stay.',
   },
 ];
 
@@ -59,10 +59,9 @@ export default function TeamPage() {
             Meet the Nova Havens Team
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Nova Havens was founded on the belief that displaced families deserve more than a transactional housing
-            placement — they deserve a coordinated, compassionate team that handles every detail from first call to
-            move-in. Below, meet the coordinators and family advocates you&apos;ll work with directly — the people who
-            bring that founding mission to life, 24 hours a day.
+            Nova Havens was founded on the belief that displaced families deserve a coordinated, compassionate team that
+            handles every detail from first call to move-in. Below, meet the coordinators and family advocates
+            you&apos;ll work with directly.
           </p>
         </div>
       </section>
@@ -123,7 +122,7 @@ export default function TeamPage() {
           >
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Talk to a real person, right now</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">
-              No phone trees, no ticket queues. Reach the Nova Havens coordination team directly — 24/7 for emergency
+              No phone trees, no ticket queues. Reach the Nova Havens coordination team directly, 24/7, for emergency
               housing claims.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
