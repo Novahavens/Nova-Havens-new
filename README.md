@@ -1,31 +1,101 @@
 # Nova Havens — novahavens.com
 
-The public website for **Nova Havens Temporary Housing**, an insurance
-relocation housing company headquartered in Nashville, Tennessee. The site is
-a statically generated Next.js application: every page is rendered to HTML at
-build time, served from a CDN, and hydrated only where a component needs
-interactivity.
+The public website for **Nova Havens Temporary Housing**, a furnished temporary
+housing company headquartered in Nashville, Tennessee, serving the 48
+contiguous US states. The site is a statically generated Next.js application:
+every page is rendered to HTML at build time, served from a CDN, and hydrated
+only where a component needs interactivity. A weekly n8n automation drafts blog
+posts that go live when a pull request is merged.
 
-- Production: https://novahavens.com
+- Production: https://novahavens.com (canonical host has **no** `www`)
 - Framework: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
-- Hosting: Vercel (recommended) — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Hosting: Vercel; every PR gets a preview deployment — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Repo: `Novahavens/Nova-Havens-new` (pnpm monorepo, one deployable app in `apps/web`)
 
-## Documentation
+## Contents
 
-| Document                                     | What it covers                                                                                                                         |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)     | Deploying to Vercel (and Replit/Docker), environment variables, domains, the daily data sync                                           |
-| [docs/SEO.md](docs/SEO.md)                   | Google Search Console setup, the sitemap, submitting URLs for indexing, and launching the new site **without losing existing traffic** |
-| [docs/CMS.md](docs/CMS.md)                   | How content is modelled today and how to plug in a CMS later                                                                           |
-| [docs/BLOGGING.md](docs/BLOGGING.md)         | The weekly blog automation: William's Friday checklist, editing a post in the PR, operating n8n and the Google Sheet, troubleshooting  |
-| [docs/BRAND.md](docs/BRAND.md)               | Brand asset inventory, specs, and the placeholders to replace                                                                          |
-| [docs/COMPANY.md](docs/COMPANY.md)           | Every company fact published on the site, and where it is defined in code                                                              |
-| [docs/PRD-UX-AUDIT.md](docs/PRD-UX-AUDIT.md) | December 2026 UI/UX audit: findings, work packages, and what is still open for the owner                                               |
+1. [Start here (for agents and new contributors)](#start-here-for-agents-and-new-contributors)
+2. [Rules that are easy to get wrong](#rules-that-are-easy-to-get-wrong)
+3. [Documentation index](#documentation-index)
+4. [Quick start](#quick-start)
+5. [Environment variables](#environment-variables)
+6. [Repository structure](#repository-structure)
+7. [Site map](#site-map)
+8. [How the site works](#how-the-site-works)
+9. [Common edits](#common-edits)
+10. [Growing the content](#growing-the-content)
+11. [Blog system](#blog-system)
+12. [Automation (n8n)](#automation-n8n)
+13. [CI/CD and workflows](#cicd-and-workflows)
+14. [Scripts](#scripts)
+15. [Git and pull request workflow](#git-and-pull-request-workflow)
+16. [Agent tooling: skills, memory, handoff](#agent-tooling-skills-memory-handoff)
+17. [Current status and open items](#current-status-and-open-items)
+18. [Deploying](#deploying)
+19. [Migration notes](#migration-notes-from-the-previous-codebase)
+
+## Start here (for agents and new contributors)
+
+Read in this order, then you can pick up any task:
+
+1. **This README** — layout, commands, rules.
+2. **`AGENTS.md` / `CLAUDE.md`** (root) — auto-maintained "Session Learnings" from the last handoff: implicit rules and key decisions. `apps/web/AGENTS.md` adds the Next.js warning (below).
+3. **`.handoff/handoff.md`** — the most recent session snapshot: what was done, what is open, what already failed. Resume from here.
+4. **The doc for your task** — see the [documentation index](#documentation-index).
+
+**Next.js 16 is not the Next.js you know.** APIs and conventions have changed.
+Before writing Next.js code, read the relevant guide in
+`apps/web/node_modules/next/dist/docs/` (it is a monorepo, so the package may not
+be visible from the repo root). `typedRoutes` is enabled, so links must be
+valid routes.
+
+**Common tasks, and where to start**
+
+| Task                              | Start with                                                                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Change a company fact (phone, HQ) | `apps/web/src/config/site.ts`; list of every published fact in [docs/COMPANY.md](docs/COMPANY.md)                             |
+| Edit the team page                | `apps/web/src/content/team.ts` (fallback roster; the live roster is synced from a Google Form)                                |
+| Write or edit a blog post         | `.claude/skills/nova-havens-blog/SKILL.md`, then `apps/web/content/posts/README.md`                                           |
+| Change blog rendering or SEO      | `apps/web/src/app/blog/`, `src/lib/seo.ts`, `src/lib/post-meta.ts`; audit in [docs/BLOG-SEO-AUDIT.md](docs/BLOG-SEO-AUDIT.md) |
+| Change the blog validator rules   | `apps/web/src/lib/post-validator.ts` (copied verbatim into an n8n node — see [Automation](#automation-n8n))                   |
+| Add a page                        | `apps/web/src/app/<route>/page.tsx` and register it in `apps/web/src/config/routes.ts`                                        |
+| Change colours or spacing         | `apps/web/design/tokens.json` → `src/styles/tokens.css` (a lint rule blocks hardcoded colours)                                |
+| Operate the blog automation       | [docs/BLOGGING.md](docs/BLOGGING.md) and `automation/blog/n8n/`                                                               |
+| SEO, Search Console, indexing     | [docs/SEO.md](docs/SEO.md)                                                                                                    |
+
+## Rules that are easy to get wrong
+
+- **`SITE_URL` is `https://novahavens.com`** (no `www`). Never hardcode the `www` host in code, workflows or posts.
+- **Blog posts are published by merging.** There is no draft state; the PR is the review step. Never merge a post PR yourself unless asked, and never write posts that skip William's approval flow.
+- **Blog content rules** (enforced by the validator, CI blocks merges): Markdown subset only; every H2 is a question; closing `## Frequently Asked Questions`; no insurance-coverage statements; no property or network counts; no placement-speed claims; only these URL domains: novahavens.com, weather.gov, fema.gov, census.gov, hud.gov, ready.gov, redcross.org.
+- **Reader focus:** the site is written for displaced families and property owners, not insurance carriers or adjusters.
+- **No individual phone numbers or emails on the team page.** Profile answers are the members' own words — use them exactly as written.
+- **Do not hardcode colours.** Use design tokens; lint enforces it.
+- **n8n JSON in the repo is not the live workflow.** Editing `automation/blog/n8n/*.json` changes nothing until someone re-imports it in n8n. See [Automation](#automation-n8n).
+- **Do not weaken the validator or skip tests to get CI green.**
+
+## Documentation index
+
+| Document                                                                                     | What it covers                                                                                                                        |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)                                                     | Deploying to Vercel (and Replit/Docker), environment variables, domains, the daily data sync                                          |
+| [docs/SEO.md](docs/SEO.md)                                                                   | Google Search Console setup, the sitemap, submitting URLs for indexing, launching without losing traffic                              |
+| [docs/CMS.md](docs/CMS.md)                                                                   | How content is modelled today and how to plug in a CMS later                                                                          |
+| [docs/BLOGGING.md](docs/BLOGGING.md)                                                         | The weekly blog automation: William's Friday checklist, editing a post in the PR, operating n8n and the Google Sheet, troubleshooting |
+| [docs/blog-automation/PLAN.md](docs/blog-automation/PLAN.md)                                 | Design of the blog automation                                                                                                         |
+| [docs/blog-automation/EDITORIAL-GUIDELINES.md](docs/blog-automation/EDITORIAL-GUIDELINES.md) | The full editorial, SEO and GEO guide for posts                                                                                       |
+| [docs/blog-automation/TOPIC-CLUSTERS.md](docs/blog-automation/TOPIC-CLUSTERS.md)             | Topic hubs, planned pillar posts, queued posts, internal-linking rules                                                                |
+| [docs/BLOG-SEO-AUDIT.md](docs/BLOG-SEO-AUDIT.md)                                             | Blog SEO audit: rubric, score (54 → 84 of 100), and what remains                                                                      |
+| [docs/BRAND.md](docs/BRAND.md)                                                               | Brand asset inventory, specs, voice, and the placeholders to replace                                                                  |
+| [docs/COMPANY.md](docs/COMPANY.md)                                                           | Every company fact published on the site, and where it is defined in code                                                             |
+| [docs/PRD-UX-AUDIT.md](docs/PRD-UX-AUDIT.md)                                                 | December 2026 UI/UX audit: findings, work packages, what is still open for the owner                                                  |
+| [apps/web/content/posts/README.md](apps/web/content/posts/README.md)                         | Post front-matter field reference                                                                                                     |
+| [automation/blog/examples/example-post.md](automation/blog/examples/example-post.md)         | A complete, validator-clean reference post                                                                                            |
 
 ## Quick start
 
-Prerequisites: Node.js 22+ and pnpm 10 (`corepack enable` installs the pinned
-version automatically).
+Prerequisites: Node.js 22.12+ (`.nvmrc` pins it) and pnpm 10 (`corepack enable`
+installs the pinned version automatically).
 
 ```bash
 pnpm install          # install dependencies
@@ -34,58 +104,78 @@ pnpm build            # production build (static HTML + assets)
 pnpm start            # serve the production build locally
 pnpm lint             # ESLint (Next.js rules + the design-token guard)
 pnpm typecheck        # TypeScript
-pnpm test:smoke       # Playwright smoke tests against the production build
+pnpm validate:posts   # check every Markdown blog post against the house rules
+pnpm test:smoke       # Playwright tests against the production build
 ```
 
-Copy `apps/web/.env.example` to `apps/web/.env.local` for optional settings
-(analytics, Search Console verification). Nothing is required to run locally.
+Before opening a PR run `pnpm lint`, `pnpm typecheck`, `pnpm validate:posts`
+and, for anything touching pages, `pnpm build` and `pnpm test:smoke`. Blog-only
+changes need only `pnpm validate:posts`.
+
+## Environment variables
+
+Copy `apps/web/.env.example` to `apps/web/.env.local`. Nothing is required to run locally.
+
+| Variable                                                                     | Purpose                                                           |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                                       | Canonical site URL (leave as `https://novahavens.com`)            |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL`               | Optional Umami analytics                                          |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`                                              | Optional GA4                                                      |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Search-engine ownership verification                              |
+| `MONDAY_API_TOKEN`, `MONDAY_PROPERTY_BOARD_ID`                               | Server-side only: `sync:property-stats`                           |
+| `NEXT_OUTPUT`, `TEAM_PHOTO_HOST`                                             | Deployment options (Docker/Replit standalone; remote team photos) |
 
 ## Repository structure
 
 ```
 .
-├── apps/web/                      The Next.js site (the only deployable)
-│   ├── src/app/                   Routes (App Router). One folder per URL.
-│   │   ├── layout.tsx             Root layout: fonts, metadata defaults, header/footer, analytics
-│   │   ├── page.tsx               /                 Home
-│   │   ├── about-us/page.tsx      /about-us
-│   │   ├── meet-the-team/page.tsx /meet-the-team
-│   │   ├── contact/page.tsx       /contact
-│   │   ├── blog/page.tsx          /blog
-│   │   ├── blog/[slug]/page.tsx   /blog/<slug>      pre-rendered for every post
-│   │   ├── blog/[slug]/opengraph-image.tsx          generated social card per post
-│   │   ├── privacy-policy/, terms-of-service/, llms-txt/
-│   │   ├── sitemap/page.tsx       /sitemap          human-readable site map
-│   │   ├── llms.txt/route.ts      /llms.txt         plain-text AI index
-│   │   ├── maps/coverage-*.svg/   /maps/coverage-{compact,detailed}.svg  US coverage maps built from Census geometry
-│   │   ├── sitemap.ts             /sitemap.xml
-│   │   ├── robots.ts              /robots.txt
-│   │   └── not-found.tsx          branded 404
-│   ├── src/components/
-│   │   ├── layout/                Navbar, Footer, Logo, analytics scripts
-│   │   ├── home/                  Home-page sections (carousels, map, tabs, marquee)
-│   │   ├── blog/                  Post renderer, filterable list
-│   │   ├── team/                  Team grid + profile dialog
-│   │   ├── contact/               Embedded Jotform
-│   │   ├── shared/                JSON-LD, tracked links, CTAs, FAQ, icons
-│   │   └── ui/                    Button, Sheet, Tabs, Card (shadcn-style primitives)
-│   ├── src/config/site.ts         ★ Single source of truth for company facts, URLs, brand
-│   ├── src/config/routes.ts       Page registry → sitemap.xml, /sitemap, tests
-│   ├── src/content/               ★ Site content: blog posts, FAQs, how-it-works, team, llms.txt
-│   │   └── source.ts              Content access layer — swap for a CMS here (docs/CMS.md)
-│   ├── src/lib/                   seo.ts (metadata + JSON-LD), property-stats, team loader, us-map (SVG maps), analytics
-│   ├── src/styles/                globals.css (Tailwind) + tokens.css (design tokens)
-│   ├── data/                      Synced data: property-stats.json, team.json (written by scripts)
-│   ├── scripts/                   sync-property-stats.ts (Monday.com), sync-team.mjs (Google Form)
-│   ├── public/                    Images, logos, favicon, og-image, brand/ placeholders
-│   ├── tests/smoke.spec.ts        Playwright smoke tests
-│   ├── design/tokens.json         Design tokens (DTCG) — the source for tokens.css
-│   └── next.config.ts             Headers, redirects, images, React Compiler
-├── docs/                          Operations documentation (see table above)
-├── .github/workflows/
-│   ├── ci.yml                     Lint, typecheck, build, smoke tests on every PR
-│   └── sync-data.yml              Daily data refresh → commit → redeploy
-└── .replit, replit.md             Optional Replit preview/deploy configuration
+├── apps/web/                          The Next.js site (the only deployable)
+│   ├── src/app/                       Routes (App Router). One folder per URL.
+│   │   ├── layout.tsx                 Root layout: fonts, metadata defaults, header/footer, analytics
+│   │   ├── page.tsx                   /                 Home
+│   │   ├── about-us/, contact/, meet-the-team/, privacy-policy/, terms-of-service/
+│   │   ├── blog/page.tsx              /blog             index with topic links and RSS link
+│   │   ├── blog/[slug]/page.tsx       /blog/<slug>      post (TOC, related posts, byline, JSON-LD)
+│   │   ├── blog/[slug]/opengraph-image.tsx              generated social card per post
+│   │   ├── blog/category/[category]/  /blog/category/<c> topic hub pages (CollectionPage schema)
+│   │   ├── blog/feed.xml/route.ts     /blog/feed.xml    RSS 2.0
+│   │   ├── sitemap/page.tsx           /sitemap          human-readable site map
+│   │   ├── llms.txt/route.ts, llms-txt/                 plain-text and readable AI index
+│   │   ├── maps/                      US coverage SVG maps built from Census geometry
+│   │   ├── sitemap.ts, robots.ts      /sitemap.xml, /robots.txt
+│   │   └── not-found.tsx              branded 404
+│   ├── src/components/                layout/ home/ blog/ team/ contact/ shared/ ui/
+│   │   └── blog/post-body.tsx         Markdown-subset renderer; auto-links plain-text internal refs
+│   ├── src/config/site.ts             ★ Single source of truth for company facts, URLs, brand
+│   ├── src/config/routes.ts           Page registry → sitemap.xml, /sitemap, tests
+│   ├── src/content/                   ★ Site content
+│   │   ├── blog.ts, posts-md.ts       The 3 original posts + loader for content/posts/*.md
+│   │   ├── categories.ts              Blog categories and the automation category map
+│   │   ├── team.ts                    Fallback team roster (merged with synced data)
+│   │   ├── faqs.ts, how-it-works.ts, ask-ai.ts, llms.ts
+│   │   └── source.ts                  Content access layer — swap for a CMS here (docs/CMS.md)
+│   ├── src/lib/                       seo.ts (metadata + JSON-LD), post-meta.ts (reading time, TOC, related posts),
+│   │                                  post-validator.ts (blog rules), property-stats, team loader, us-map, analytics
+│   ├── src/styles/                    globals.css (Tailwind) + tokens.css (design tokens)
+│   ├── content/posts/                 Markdown blog posts (one file each) + README.md field reference
+│   ├── data/                          Synced data: property-stats.json (team.json when synced)
+│   ├── scripts/                       validate-posts.ts, post-validator.test.ts, sync-property-stats.ts, sync-team.mjs
+│   ├── tests/                         smoke.spec.ts, a11y-basics.spec.ts, blog-seo.spec.ts (Playwright)
+│   ├── public/                        Images, logos, favicon, og-image, brand/, IndexNow key file
+│   ├── design/tokens.json             Design tokens (DTCG) — the source for tokens.css
+│   └── next.config.ts                 Headers, redirects, images, React Compiler
+├── automation/blog/                   Blog automation (n8n)
+│   ├── n8n/                           daily-signal-collector, friday-synthesizer, error-alert, setup-run-once (JSON)
+│   ├── prompts/                       brief-writer.md, post-writer.md (LLM prompts used by n8n)
+│   ├── examples/example-post.md       Reference post
+│   └── post.schema.json               Post front-matter schema
+├── docs/                              Operations documentation (see the documentation index)
+├── .github/workflows/                 ci.yml, sync-data.yml, indexnow.yml
+├── .claude/skills/nova-havens-blog/   Project skill: how to write a post
+├── .agents/                           skills/ (generic SEO/design skills) and memory/ (see Agent tooling)
+├── .handoff/                          Latest session handoff (handoff.md / handoff.json, archive in handoffs/)
+├── AGENTS.md, CLAUDE.md               Agent instructions + auto-maintained Session Learnings
+└── .replit, replit.md                 Optional Replit preview/deploy configuration
 ```
 
 ★ = the two places most edits happen.
@@ -103,15 +193,15 @@ flowchart TD
   H --> T["/meet-the-team"]
   H --> C["/contact"]
   H --> B["/blog"]
-  B --> P1["/blog/details-that-speed-up-housing-placement"]
-  B --> P2["/blog/hotel-or-furnished-home-adjusters-guide"]
-  B --> P3["/blog/hotel-or-furnished-home-what-to-expect"]
+  B --> P["/blog/&lt;slug&gt; (every post)"]
+  B --> K["/blog/category/&lt;topic&gt;"]
+  B -. RSS .-> R["/blog/feed.xml"]
   H --> S["/sitemap (HTML site map)"]
   H --> L["/llms-txt (readable)"]
   H --> PP["/privacy-policy"]
   H --> TS["/terms-of-service"]
   H -. machine-readable .-> X["/sitemap.xml · /robots.txt · /llms.txt"]
-  P1 -. og:image .-> O["/blog/&lt;slug&gt;/opengraph-image"]
+  P -. og:image .-> O["/blog/&lt;slug&gt;/opengraph-image"]
   C -. external .-> J["Jotform: housing request · property submission · contact form"]
 ```
 
@@ -121,8 +211,10 @@ flowchart TD
 | `/about-us`                                | Company definition and facts, principles, FAQ                                                                  | `app/about-us/page.tsx`                                    |
 | `/meet-the-team`                           | Team roster with profile dialogs, values                                                                       | `app/meet-the-team/page.tsx` + `data/team.json`            |
 | `/contact`                                 | Phone lines, email, HQ, embedded contact form, intake CTAs                                                     | `app/contact/page.tsx`                                     |
-| `/blog`                                    | Filterable article list                                                                                        | `app/blog/page.tsx` + `content/blog.ts`                    |
-| `/blog/<slug>`                             | Article with FAQ schema and generated social card                                                              | `app/blog/[slug]/page.tsx`                                 |
+| `/blog`                                    | Filterable article list with topic links                                                                       | `app/blog/page.tsx` + `content/blog.ts` + `content/posts/` |
+| `/blog/<slug>`                             | Article: TOC, related posts, FAQ schema, social card                                                           | `app/blog/[slug]/page.tsx`                                 |
+| `/blog/category/<topic>`                   | Topic hub listing posts in a category                                                                          | `app/blog/category/[category]/page.tsx`                    |
+| `/blog/feed.xml`                           | RSS feed                                                                                                       | `app/blog/feed.xml/route.ts`                               |
 | `/sitemap`                                 | Human-readable site map (this list)                                                                            | `app/sitemap/page.tsx` + `config/routes.ts`                |
 | `/llms-txt`                                | Readable version of `/llms.txt`                                                                                | `app/llms-txt/page.tsx` + `content/llms.ts`                |
 | `/privacy-policy`, `/terms-of-service`     | Legal drafts (banner until reviewed)                                                                           | `app/*/page.tsx`                                           |
@@ -356,25 +448,91 @@ How to extend it when writing new content:
 The fuller playbook, including Search Console and launch steps, is in
 [docs/SEO.md](docs/SEO.md).
 
-## Blogging
+## Blog system
 
-Four posts a week are drafted by an n8n automation from public signals
-(Google Trends, NWS, FEMA, news search, Furnished Finder), approved by email
-on Friday, and delivered as a draft pull request of markdown files in
-`apps/web/content/posts/`. Merging publishes; `validate:posts` enforces the
-house content rules in CI. Hand-written posts use the same folder and checks.
-The runbook is [docs/BLOGGING.md](docs/BLOGGING.md); the design is
-[docs/blog-automation/PLAN.md](docs/blog-automation/PLAN.md).
+Posts come from two places and are merged at build time:
+
+- **Markdown files** in `apps/web/content/posts/<slug>.md` — the current system, with front matter (`slug`, `title`, `category`, `date`, `updated`, `excerpt`, `keywords`, `motif`, `cta`, `sources`). Field reference: `apps/web/content/posts/README.md`.
+- **Three original posts** hard-coded in `apps/web/src/content/blog.ts` (legacy; do not add more there).
+
+How a post reaches the site:
+
+1. A draft is written by the n8n automation (weekly) or by hand (use the `nova-havens-blog` skill).
+2. A draft PR on branch `blog/<year>-wNN` (or `blog/<slug>`) adds the `.md` files.
+3. CI runs `pnpm validate:posts` (rules in `apps/web/src/lib/post-validator.ts`): structure, forbidden claims, allow-listed URLs, at least two valid internal references (`novahavens.com/blog/<slug>`, auto-linked by the renderer), and primary-keyword placement.
+4. **Merging publishes** (Vercel deploys `main`). Then `.github/workflows/indexnow.yml` notifies Bing-based search; submit the URLs to Google Search Console by hand (Google does not use IndexNow).
+
+Site features driven by posts: category hubs, RSS, related posts, table of contents (4+ H2s), `BlogPosting` JSON-LD with `dateModified`/`speakable`, `llms.txt` listing, and a `lastmod` in the sitemap from the `updated` field. Topic planning lives in `docs/blog-automation/TOPIC-CLUSTERS.md`.
+
+## Automation (n8n)
+
+| Workflow (file in `automation/blog/n8n/`) | Live n8n id        | What it does                                                                                                                               |
+| ----------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `daily-signal-collector.json`             | `NGZCzdK4xZ8ISYhu` | Daily 07:00 UTC: collects signals (Google Trends, NWS, FEMA, Brave search, Google News RSS, optional Search Console) into the Google Sheet |
+| `friday-synthesizer.json`                 | `HPSDXEavJe2zOFNp` | Friday: proposes 4 posts, emails William for approval; on approval writes posts and opens the draft PR                                     |
+| `error-alert.json`                        | `IXnMBhGgS4nkS4gy` | Error workflow: emails on failures and degraded runs                                                                                       |
+| `setup-run-once.json`                     | —                  | One-time seed of the Config tab                                                                                                            |
+
+The Google Sheet id is `1vpVWf9-Nv_ZElTa_v1T5HGx4NH5POhg8lClYB6SDCw4`. Prompts are in `automation/blog/prompts/`.
+
+Important caveats:
+
+- **The repo JSON is not what runs.** Live workflows change only when the JSON is re-imported in n8n. The December 2026 fixes (Google News fallback, degraded-run alert, 7-day approval window with reminders, low-signal gate, internal-link checks) are in the repo but **not deployed or tested**.
+- **The live Config tab overrides defaults.** It holds `limits.approval_hours = 48`; set it to `168` to match the repo default.
+- The validator `post-validator.ts` is embedded verbatim in an n8n Code node. When you change it, update the node too.
+- Operating details, approval flow and troubleshooting: [docs/BLOGGING.md](docs/BLOGGING.md).
+
+## CI/CD and workflows
+
+| Workflow                          | Trigger                                    | What it does                                                                                       |
+| --------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `.github/workflows/ci.yml`        | Every PR and push                          | `verify` job: install, lint, typecheck, validator tests, `validate:posts`, build, Playwright smoke |
+| `.github/workflows/sync-data.yml` | Daily 06:00 UTC and manual                 | Refreshes property stats (Monday.com) and the team roster, commits changes, Vercel redeploys       |
+| `.github/workflows/indexnow.yml`  | Push to `main` touching `content/posts/**` | Waits for the deploy, then submits new URLs to IndexNow (key file in `apps/web/public/`)           |
+
+The merge gate is the **Vercel preview** being Ready plus a passing `verify`. `verify` has been flaky when `next/font` fetches Google Fonts in CI (self-hosting the fonts would fix it); if it fails only on that, confirm the local build passes and `main` is green before deciding.
 
 ## Scripts
 
-| Command                        | Purpose                                                                                                                            |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev` / `build` / `start` | Develop, build, serve                                                                                                              |
-| `pnpm lint` / `typecheck`      | Static checks (also run in CI)                                                                                                     |
-| `pnpm test:smoke`              | Playwright: every route renders, metadata + JSON-LD present, no console errors, 404 works, sitemap/robots/llms.txt/OG image served |
-| `pnpm sync:property-stats`     | Pull the verified property count from Monday.com into `data/property-stats.json` (needs `MONDAY_API_TOKEN`)                        |
-| `pnpm sync:team`               | Pull the team roster + photos from the Google Form sheet into `data/team.json` and `public/team/`                                  |
+| Command                                         | Purpose                                                                                                     |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `pnpm dev` / `build` / `start`                  | Develop, build, serve                                                                                       |
+| `pnpm lint` / `typecheck`                       | Static checks (also run in CI)                                                                              |
+| `pnpm validate:posts`                           | Validate every Markdown post (CI blocks merges on failure)                                                  |
+| `pnpm --filter @nova-havens/web test:validator` | Unit tests for the post validator                                                                           |
+| `pnpm test:smoke`                               | Playwright: routes render, metadata and JSON-LD present, a11y basics, blog SEO (links, TOC, RSS, hubs), 404 |
+| `pnpm sync:property-stats`                      | Pull the verified property count from Monday.com into `data/property-stats.json` (needs `MONDAY_API_TOKEN`) |
+| `pnpm sync:team`                                | Pull the team roster and photos from the Google Form sheet into `data/team.json` and `public/team/`         |
+| `pnpm format` / `format:check`                  | Prettier                                                                                                    |
+
+## Git and pull request workflow
+
+- Work on a feature branch; never push straight to `main`. Branch names for automation: `claude/<topic>-<timestamp>`; for posts: `blog/<year>-wNN` or `blog/<slug>`.
+- GitHub access is through `gh api` (REST) only. Open a **draft PR**, mark it ready via `POST repos/Novahavens/Nova-Havens-new/pulls/<n>/ccr/ready_for_review`, then **squash-merge** (`PUT .../pulls/<n>/merge -f merge_method=squash`). Merge only when asked.
+- No force-push and no history rewrites. If a push is rejected, fetch and merge, or start a fresh branch.
+- Commit messages and PR descriptions end with the attribution lines from the session's instructions.
+- Do not commit `.handoff/.injected` (plugin marker) or any secret.
+
+## Agent tooling: skills, memory, handoff
+
+- **`.claude/skills/nova-havens-blog/`** — the project skill for writing posts (workflow, front matter, voice, hard rules, `scripts/new-post.sh`).
+- **`.agents/skills/`** — generic skills (seo-audit, copywriting, frontend-design, web-design-guidelines, …).
+- **`.agents/memory/`** — notes from an earlier Vite/Express codebase (Replit era). **Many entries are stale** (Vite cache, prerender, `routeContent.ts`, Postgres rate limits no longer exist). Treat them as history; trust this README and the code.
+- **`.handoff/`** — session handoffs written by the context-handoff plugin. `AGENTS.md` and `CLAUDE.md` carry an auto-managed "Session Learnings" block between `handoff:learnings` markers; do not hand-edit inside the markers.
+
+## Current status and open items
+
+As of the last handoff (December 2026):
+
+- **Shipped:** UX/UI audit fixes, team page full names and updated titles (President / Founder, Senior National Account Manager, Account Manager, Property Coordinator, Operations Manager, Director of Housing Operations), privacy policy and terms, the four W48 blog posts, blog SEO overhaul (category hubs, RSS, related posts, TOC, schema, validator rules, IndexNow). Blog SEO score is 84/100 ([audit](docs/BLOG-SEO-AUDIT.md)).
+- **Open — needs a person:**
+  - Re-import the four n8n JSON files; set Config `limits.approval_hours` to 168; test the reminder loop.
+  - Find why Brave signals stopped on Nov 15 (key or quota). Plan: HTTP Request node with status checks, Brave weekly not daily, Search Console as the primary signal (needs a Google OAuth credential with `webmasters.readonly`).
+  - William's approval for the W49 posts (link expired Dec 6, check the Friday email).
+  - Confirm W43–W47 approval status; no posts from those weeks exist.
+  - Confirm `llms.txt` claims ("over 60,000 verified properties", "within 24–48 hours") are still true; blog posts must not state them.
+  - Team: Mel Smith, Dani Burdick and Naya Concepcion have no profile yet; questionnaires have not been sent (name spellings to confirm: Alishia/Alicia, Keti Barkalaia/Barcalia, Sam Sawi/Sawy, Dian Kühn/Dion).
+- **Open — engineering:** self-host fonts to remove the CI font-fetch flake; pillar posts for the two topic hubs (need approval); Core Web Vitals and Search Console data.
 
 ## Deploying
 
