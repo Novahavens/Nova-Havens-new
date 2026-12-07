@@ -43,7 +43,7 @@ If the home had water damage, make sure it was dried and repaired properly and t
 
 ## What furnishings, supplies and accessibility items do displaced families need most?
 
-Families need the basics for living, not only for sleeping. A complete home has a bed for every guest with clean linens, towels, a stocked kitchen with cookware, dishes and utensils, and a working washer and dryer or a nearby alternative. Add cleaning supplies, trash bags, a first-aid kit and a small starter supply of toilet paper and soap.
+Families need the basics for daily living as well as for sleeping. A complete home has a bed for every guest with clean linens, towels, a stocked kitchen with cookware, dishes and utensils, and a working washer and dryer or a nearby alternative. Add cleaning supplies, trash bags, a first-aid kit and a small starter supply of toilet paper and soap.
 
 Think about the household's situation. Children may need a crib, a high chair or a safe play area. Pet owners may need a fenced yard or clear pet rules. Where a household member has a disability or limited mobility, features such as a step-free entrance, a first-floor bedroom, grab bars or a walk-in shower can be what decides the match. Check HUD's accessibility information and your local rules for what applies to your home.
 
