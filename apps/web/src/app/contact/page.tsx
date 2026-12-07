@@ -9,7 +9,7 @@ import { COMPANY, CONTACT, SERVICE_AREA } from '@/config/site';
 import { VERIFIED_PROPERTY_COUNT } from '@/lib/property-stats';
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo';
 
-const DESCRIPTION = `Reach Nova Havens at ${CONTACT.phone.display} — available 24/7 for emergency claims and placements. Request housing, submit a property, or ask a general question.`;
+const DESCRIPTION = `Reach Nova Havens at ${CONTACT.phone.display}, available 24/7 for emergency claims and placements. Request housing, submit a property, or ask a general question.`;
 
 export const metadata: Metadata = pageMetadata({ title: 'Contact Us', description: DESCRIPTION, path: '/contact' });
 
@@ -120,7 +120,7 @@ export default function ContactPage() {
                 <Phone className="w-5 h-5 text-primary" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-muted-foreground mb-1">Phone — 24/7 for emergency claims</h3>
+                <h3 className="text-sm font-semibold text-muted-foreground mb-1">Phone, 24/7 for emergency claims</h3>
                 <PhoneLink
                   location="contact_info"
                   className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center min-h-11"
@@ -142,7 +142,7 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-primary" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-muted-foreground mb-1">Email — general inquiries</h3>
+                <h3 className="text-sm font-semibold text-muted-foreground mb-1">Email for general inquiries</h3>
                 <TrackedAnchor
                   href={`mailto:${CONTACT.email}`}
                   event="contact_link_click"
@@ -177,7 +177,7 @@ export default function ContactPage() {
             </h2>
             <p className="text-sm text-muted-foreground mb-8">
               For urgent housing placements, call{' '}
-              <PhoneLink location="contact_form_side" className="text-primary font-semibold" /> directly — 24/7.
+              <PhoneLink location="contact_form_side" className="text-primary font-semibold" /> directly, 24/7.
             </p>
             <ContactFormEmbed />
           </div>

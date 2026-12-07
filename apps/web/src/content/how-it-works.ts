@@ -26,7 +26,7 @@ export const HOW_IT_WORKS_TRACKS: HowItWorksTrack[] = [
     steps: [
       {
         name: 'Receive Your Options',
-        text: 'Once your claim is processed, Nova Havens connects you with housing options — typically within 24–48 hours of coverage confirmation.',
+        text: 'Once your claim is processed, Nova Havens connects you with housing options, typically within 24 to 48 hours of coverage confirmation.',
       },
       {
         name: 'Choose Your Home',
@@ -34,7 +34,7 @@ export const HOW_IT_WORKS_TRACKS: HowItWorksTrack[] = [
       },
       {
         name: 'Move In',
-        text: 'Nova Havens coordinates move-in logistics with the property owner — you get the keys and a direct line to your coordinator.',
+        text: 'Nova Havens coordinates move-in logistics with the property owner. You get the keys and a direct line to your coordinator.',
       },
     ],
   },

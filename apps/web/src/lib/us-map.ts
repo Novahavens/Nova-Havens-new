@@ -201,7 +201,7 @@ export function buildCoverageMapSvg(variant: CoverageMapVariant): string {
     .map(
       (s) =>
         `<path d="${s.d}" fill="${fillFor(s.contiguous)}" stroke="${bg}" stroke-width="${detailed ? 1.4 : 1.1}" stroke-linejoin="round"><title>${esc(
-          `${s.name}${s.contiguous ? ' — served by Nova Havens' : ' — outside the contiguous service area'}`,
+          `${s.name}${s.contiguous ? ', served by Nova Havens' : ', outside the contiguous service area'}`,
         )}</title></path>`,
     )
     .join('');

@@ -21,7 +21,7 @@ export const HOME_FAQ_GROUPS: FaqGroup[] = [
       {
         question: 'How quickly can my family move into a furnished home?',
         answer:
-          'Once we have your location, household size, timing, and home requirements, our team starts matching you with available options. Many placements can be arranged within 24–48 hours, and urgent housing requests can be made 24/7 by calling (629) 401-0054.',
+          'Once we have your location, household size, timing, and home requirements, our team starts matching you with available options. Many placements can be arranged within 24 to 48 hours, and urgent housing requests can be made 24/7 by calling (629) 401-0054.',
       },
       {
         question: 'Who requests the home for my family?',
@@ -36,12 +36,12 @@ export const HOME_FAQ_GROUPS: FaqGroup[] = [
       {
         question: 'Can I bring my pets with me?',
         answer:
-          'Many homes welcome pets, but policies vary by property. Include each pet’s type, breed, number, and approximate weight in the request so we can match you with homes that can accommodate them.',
+          "Many homes welcome pets, but policies vary by property. Include each pet's type, breed, number, and approximate weight in the request so we can match you with homes that can accommodate them.",
       },
       {
         question: 'Can we stay near school, work, or medical care?',
         answer:
-          'Yes—tell us the school, workplace, hospital, or neighborhood that matters most before options are selected. We will take location and travel needs into account, although the final choices depend on availability and your carrier’s approval.',
+          "Yes. Tell us the school, workplace, hospital, or neighborhood that matters most before options are selected. We will take location and travel needs into account, although the final choices depend on availability and your carrier's approval.",
       },
       {
         question: 'How do I explain accessibility or medical needs?',

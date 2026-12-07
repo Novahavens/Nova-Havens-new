@@ -46,25 +46,25 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     title: 'Living Spaces',
     subtitle: 'Move-In Ready Comfort',
     description:
-      'Bright, open-plan living rooms with modern furnishings — every home is verified before a family ever sees it.',
+      'Bright, open-plan living rooms with modern furnishings. Every home is verified before a family sees it.',
     imageUrl: '/property-1.webp',
-    imageAlt: 'Bright furnished living room with modern sofa and open-plan kitchen — Nova Havens verified property',
+    imageAlt: 'Bright furnished living room with modern sofa and open-plan kitchen in a Nova Havens verified property',
   },
   {
     title: 'Walk in showers',
     subtitle: 'Rest, Restored',
     description:
-      'Spacious walk-in showers with easy, low-threshold entry — a practical comfort detail for families settling into a temporary home.',
+      'Spacious walk-in showers with a low-threshold entry, a practical detail for families settling into a temporary home.',
     imageUrl: '/walk-in-shower.webp',
-    imageAlt: 'Modern walk-in shower with frameless glass and tiled walls — Nova Havens furnished home',
+    imageAlt: 'Modern walk-in shower with frameless glass and tiled walls in a Nova Havens furnished home',
   },
   {
     title: 'Full Kitchens',
     subtitle: 'Everything Included',
-    description:
-      'Well-equipped kitchens with full appliances, cookware, and dishes — ready for the first meal on day one.',
+    description: 'Kitchens with full appliances, cookware, and dishes, ready for the first meal on day one.',
     imageUrl: '/property-3.webp',
-    imageAlt: 'Well-equipped kitchen with full appliances, ready for immediate move-in — Nova Havens network property',
+    imageAlt:
+      'Well-equipped kitchen with full appliances, ready for immediate move-in, in a Nova Havens network property',
   },
   {
     title: 'Guest Bedrooms',
@@ -84,9 +84,9 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     title: 'Home Exteriors',
     subtitle: 'Part of Our Verified Network',
-    description: `Comfortable, well-kept homes in real neighborhoods — nationwide coverage across ${SERVICE_AREA.usName}.`,
+    description: `Comfortable, well-kept homes in real neighborhoods across ${SERVICE_AREA.usName}.`,
     imageUrl: '/property-6.webp',
-    imageAlt: 'Comfortable furnished home exterior — part of the Nova Havens verified property network',
+    imageAlt: 'Comfortable furnished home exterior, part of the Nova Havens verified property network',
   },
   {
     title: 'Fenced-In Yards',
@@ -123,7 +123,7 @@ const REVIEWS: Review[] = [
   },
   {
     quote:
-      "After losing everything in a flood, Nova Havens gave us stability when we needed it most. The home felt welcoming from day one.",
+      'After losing everything in a flood, Nova Havens gave us stability when we needed it most. The home felt welcoming from day one.',
     name: 'Maria L.',
     role: 'Water Damage Displacement',
   },
@@ -144,12 +144,12 @@ const WHY_CARDS = [
   {
     icon: Zap,
     title: 'Rapid Placements',
-    text: 'Nova Havens uses automation and agentic technology to process claims with precision — surfacing matched housing options in minutes, not days, and completing most placements in under 5 days.',
+    text: 'Nova Havens uses automation and agentic technology to process claims and surface matched housing options in minutes, not days. Most placements are complete in under 5 days.',
   },
   {
     icon: Users,
     title: 'One Team, One Point of Contact',
-    text: 'Nova Havens handles every step in-house — from processing the claim to delivering housing options and managing the stay. Families always have a single dedicated contact.',
+    text: 'Nova Havens handles every step in-house: processing the claim, delivering housing options, and managing the stay. Families always have one dedicated contact.',
   },
   {
     icon: Globe,
@@ -158,8 +158,8 @@ const WHY_CARDS = [
   },
   {
     icon: Heart,
-    title: 'Care, Not Just Logistics',
-    text: 'Nova Havens treats every placement as a human moment. Families in crisis get compassion, clear communication, and a home that accounts for their pets, routines, and sense of normal — not just a place to sleep.',
+    title: 'Care Comes First',
+    text: 'Nova Havens treats every placement as a human moment. Families in crisis get compassion, clear communication, and a home that accounts for their pets, routines, and sense of normal.',
   },
 ];
 
@@ -167,7 +167,7 @@ const AMENITIES = [
   {
     icon: BedDouble,
     title: 'Cozy Bedding',
-    text: 'Every Nova Havens home is furnished with quality linens and bedding so families can rest from the first night — no shopping required.',
+    text: 'Every Nova Havens home is furnished with quality linens and bedding so families can rest from the first night. No shopping required.',
   },
   {
     icon: Tv,
@@ -176,8 +176,8 @@ const AMENITIES = [
   },
   {
     icon: MoveRight,
-    title: 'Seamless Transition',
-    text: 'Nova Havens coordinates move-in logistics seamlessly — so families can focus on recovery, not paperwork or scheduling.',
+    title: 'Coordinated Move-In',
+    text: 'Nova Havens coordinates move-in logistics with the property owner, so families can focus on recovery, not paperwork or scheduling.',
   },
   {
     icon: PawPrint,
@@ -227,8 +227,8 @@ export default function HomePage() {
             data-testid="text-hero-subtitle"
           >
             At Nova Havens, we specialize in providing prompt and compassionate relocation services for families in
-            need. We understand the stress that comes with displacement, and it&apos;s our priority to ensure a seamless
-            experience.
+            need. We understand the stress that comes with displacement, so we handle the housing search and move-in
+            coordination for you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <IntakeCta form="housing" location="home_hero" className="w-full sm:w-auto" data-testid="btn-hero-primary">
@@ -398,7 +398,7 @@ export default function HomePage() {
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-md">
               Nova Havens maintains a growing network of verified pet-friendly furnished homes across{' '}
-              {SERVICE_AREA.stateCount} states — so displaced families never have to choose between a safe place to stay
+              {SERVICE_AREA.stateCount} states, so displaced families never have to choose between a safe place to stay
               and bringing their pets along. Share your pet details on the first call and Nova Havens will match your
               family to a compatible home.
             </p>
@@ -484,7 +484,9 @@ export default function HomePage() {
             <h2 className="text-3xl font-extrabold mb-3" data-testid="heading-partners">
               Our trusted network.
             </h2>
-            <p className="text-muted-foreground">Nova Havens partners with leading housing companies and platforms nationwide.</p>
+            <p className="text-muted-foreground">
+              Nova Havens partners with leading housing companies and platforms nationwide.
+            </p>
           </div>
           <PartnersMarquee />
         </div>
@@ -539,7 +541,7 @@ export default function HomePage() {
             After Hours Specialty Line
           </p>
           <p className="text-base md:text-lg font-medium text-muted-foreground">
-            Displaced and need somewhere to stay tonight? Call Nova Havens — someone answers 24/7.
+            Displaced and need somewhere to stay tonight? Call Nova Havens. Someone answers 24/7.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <IntakeCta
