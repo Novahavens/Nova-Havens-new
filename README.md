@@ -517,7 +517,6 @@ The merge gate is the **Vercel preview** being Ready plus a passing `verify`. `v
 
 - **`.claude/skills/nova-havens-blog/`** — the project skill for writing posts (workflow, front matter, voice, hard rules, `scripts/new-post.sh`).
 - **`.agents/skills/`** — generic skills (seo-audit, copywriting, frontend-design, web-design-guidelines, …).
-- **`.agents/memory/`** — notes from an earlier Vite/Express codebase (Replit era). **Many entries are stale** (Vite cache, prerender, `routeContent.ts`, Postgres rate limits no longer exist). Treat them as history; trust this README and the code.
 - **`.handoff/`** — session handoffs written by the context-handoff plugin. `AGENTS.md` and `CLAUDE.md` carry an auto-managed "Session Learnings" block between `handoff:learnings` markers; do not hand-edit inside the markers.
 
 ## Current status and open items
