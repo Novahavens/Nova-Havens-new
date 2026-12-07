@@ -477,8 +477,9 @@ The Google Sheet id is `1vpVWf9-Nv_ZElTa_v1T5HGx4NH5POhg8lClYB6SDCw4`. Prompts a
 
 Important caveats:
 
-- **The repo JSON is not what runs.** Live workflows change only when the JSON is re-imported in n8n. The December 2026 fixes (Google News fallback, degraded-run alert, 7-day approval window with reminders, low-signal gate, internal-link checks) are in the repo but **not deployed or tested**.
-- **The live Config tab overrides defaults.** It holds `limits.approval_hours = 48`; set it to `168` to match the repo default.
+- **`friday-synthesizer.json` mirrors the live workflow** (exported 7 Dec 2026, including the 168-hour approval wait, which is set directly on the "Email William for approval (wait)" node). The richer, **untested** version with reminders at 24h and 72h, the low-signal gate and internal-link checks is `friday-synthesizer.proposed.json`. **Do not import the proposed file as is:** its "Validate posts" node uses `new URL()`, which the n8n code sandbox does not support, and it lacks the 30 Oct parse and allow-list fixes that are live. Port its changes onto the live workflow instead.
+- **The other three JSON files are not verified against live.** `daily-signal-collector.json` (Google News fallback, degraded-run alert), `error-alert.json` and `setup-run-once.json` carry December 2026 edits that are **not deployed or tested**. Compare with the live workflow before importing.
+- **Live n8n changes are made through the n8n MCP tools or the n8n editor**, not by merging a PR. After any live change, re-export the JSON into this folder.
 - The validator `post-validator.ts` is embedded verbatim in an n8n Code node. When you change it, update the node too.
 - Operating details, approval flow and troubleshooting: [docs/BLOGGING.md](docs/BLOGGING.md).
 
@@ -525,9 +526,9 @@ As of the last handoff (December 2026):
 
 - **Shipped:** UX/UI audit fixes, team page full names and updated titles (President / Founder, Senior National Account Manager, Account Manager, Property Coordinator, Operations Manager, Director of Housing Operations), privacy policy and terms, the four W48 blog posts, blog SEO overhaul (category hubs, RSS, related posts, TOC, schema, validator rules, IndexNow). Blog SEO score is 84/100 ([audit](docs/BLOG-SEO-AUDIT.md)).
 - **Open — needs a person:**
-  - Re-import the four n8n JSON files; set Config `limits.approval_hours` to 168; test the reminder loop.
+  - Port the reminder loop and low-signal gate from `friday-synthesizer.proposed.json` onto the live workflow and test them (the 168-hour approval wait is already live). Re-check the other three workflows against live before importing.
   - Find why Brave signals stopped on Nov 15 (key or quota). Plan: HTTP Request node with status checks, Brave weekly not daily, Search Console as the primary signal (needs a Google OAuth credential with `webmasters.readonly`).
-  - William's approval for the W49 posts (link expired Dec 6, check the Friday email).
+  - William's approval of the W50 briefs: a fresh Friday run was started on 7 Dec (execution 321272), so he should have a "Blog approval · 2026-W50" email, valid for 7 days. The W48 and W49 requests expired unanswered after 48 hours.
   - Confirm W43–W47 approval status; no posts from those weeks exist.
   - Confirm `llms.txt` claims ("over 60,000 verified properties", "within 24–48 hours") are still true; blog posts must not state them.
   - Team: Mel Smith, Dani Burdick and Naya Concepcion have no profile yet; questionnaires have not been sent (name spellings to confirm: Alishia/Alicia, Keti Barkalaia/Barcalia, Sam Sawi/Sawy, Dian Kühn/Dion).
