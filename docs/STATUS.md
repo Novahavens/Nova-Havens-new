@@ -1,6 +1,6 @@
 # Project status
 
-Last updated 7 December 2026. This file lists what has shipped and what is open. The newest session notes are in `.handoff/handoff.md`.
+Last updated 11 December 2026. This file lists what has shipped and what is open. The newest session notes are in `.handoff/handoff.md`.
 
 ## Shipped
 
@@ -10,17 +10,28 @@ Last updated 7 December 2026. This file lists what has shipped and what is open.
 - The four week 48 blog posts.
 - Blog SEO work: category hubs, RSS, related posts, table of contents, schema, validator rules and IndexNow. The audit scores the blog 84 out of 100 ([BLOG-SEO-AUDIT.md](BLOG-SEO-AUDIT.md)).
 - A 168-hour approval window on the live Friday workflow, set on 7 December 2026.
-- A copy pass on the main pages using the `unslop` writing rules.
+- A copy pass on the main pages and the published blog posts using the `unslop` writing rules.
+- Team profiles for Gabriela Sidoli and Mel Smith, from their questionnaire replies.
+- A rebuilt values block on the team page (`GiveValues`), which sets the four values beside the letters of GIVE.
+- The profile questionnaire, sent by Slack to the twelve team members without a profile on 11 December 2026.
 
 ## Open, needs a person
 
-- Approve the week 50 briefs. A Friday run was started by hand on 7 December (n8n execution 321272). The approver has 7 days. The week 48 and week 49 requests expired unanswered after 48 hours.
+- Review and merge the six week 50 posts in pull request 22. Merging publishes them. The approver agreed to the briefs outside n8n, so the posts were written by hand from both week 50 brief sets with the two duplicate topics merged.
+- Do not click Approve on the two waiting n8n approval emails (executions 321272 and 332272). A click would make n8n write the same posts again. They expire on 14 and 18 December.
+- Add the remaining ten questionnaire replies to `apps/web/src/content/team.ts` as they arrive, and the photos from Gabriela Sidoli and Mel Smith.
+- Confirm the four one-line value meanings in `apps/web/src/components/team/give-values.tsx` with the company.
+- Confirm Mel Smith's title. The reply said "Sr. Account Mgr."; the page says Senior National Account Manager.
+- Open the team profile Google Form to responders in the company and add a job title question. Then `scripts/sync-team.mjs` can read titles from the form.
+- Reauthorize the Gmail connector. It has refused every call since 7 December.
+- Decide which copy audit findings to apply. The audit of 11 December proposes rewrites for pages, components, shared content, blog posts and docs.
+- Decide whether the site URL has `www`. The live site serves and declares `www.novahavens.com`; the repo rule says no `www`.
+- Claim third-party profiles (Google Business Profile, Better Business Bureau, Crunchbase) and ask for reviews. The company appears in search only for its own name.
 - Port the reminder loop and the low-signal gate from `automation/blog/n8n/friday-synthesizer.proposed.json` onto the live workflow, then test them.
 - Compare the other three workflow files with the live workflows before importing any of them.
 - Find why Brave search signals stopped on 15 November. The likely cause is the API key or the quota.
 - Confirm whether the week 43 to week 47 briefs were approved. No posts from those weeks exist.
 - Confirm the two claims in `llms.txt`: "over 60,000 verified properties" and "within 24 to 48 hours". Blog posts must not state either.
-- Send the profile questionnaire to team members who have no profile yet.
 
 ## Open, engineering
 
@@ -28,4 +39,4 @@ Last updated 7 December 2026. This file lists what has shipped and what is open.
 - Write the pillar posts for the two topic hubs. They need approval first.
 - Collect Core Web Vitals and Search Console data.
 - Decide whether headings move to sentence case. The site uses title case today.
-- Apply the `unslop` rules to the published blog posts. That pass was left out because posts are approved content.
+- Publish an owner-trust page that answers "is Nova Havens legitimate?" for property owners, and add Organization and founder schema.

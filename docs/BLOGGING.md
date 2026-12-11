@@ -256,6 +256,16 @@ written. Two ways forward:
 
 Workflow errors email fazal@novahavens.com with a link to the execution.
 
+### 5.2.2 Approval given outside n8n
+
+If William approves by message or in person and never clicks the email, n8n
+records nothing and writes nothing. Write the posts by hand with the
+`nova-havens-blog` skill from the rows in the `Briefs` tab, open one pull
+request on a `blog/<year>-w<week>` branch, and tell William not to click the
+old email afterwards, because a late click makes n8n write the same posts
+again. Week 50 of 2026 was handled this way: two brief sets were waiting, and
+six posts were written from them with the two duplicate topics merged.
+
 ### 5.3 Changing what gets collected
 
 Everything tunable is a row in the `Config` tab (`key`, `value`, `notes`);

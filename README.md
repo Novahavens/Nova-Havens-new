@@ -91,6 +91,7 @@ A list of every public URL is at [novahavens.com/sitemap](https://novahavens.com
 | A phone number, email, address or form URL | `apps/web/src/config/site.ts`                                                        |
 | The FAQ                                    | `apps/web/src/content/faqs.ts`. It feeds the pages and the FAQ schema.               |
 | A team member                              | `apps/web/src/content/team.ts`. The daily sync also reads the team Google Form.      |
+| The values block on the team page          | `apps/web/src/components/team/give-values.tsx`                                       |
 | A blog post                                | A Markdown file in `apps/web/content/posts/`. See [Blog](#blog).                     |
 | Colors or spacing                          | `apps/web/design/tokens.json`, then `src/styles/tokens.css`                          |
 | The logo, favicon or social image          | Files in `apps/web/public/`. See [docs/BRAND.md](docs/BRAND.md).                     |
