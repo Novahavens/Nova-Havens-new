@@ -21,7 +21,7 @@ sources:
     accessed: 2026-12-11
 ---
 
-> To request accessible temporary housing, describe what the home must do for you, such as a step-free entrance, a bedroom on the ground floor or a roll-in shower, and give that list at the very start of the search. You do not need to share a diagnosis. Ready.gov's guidance for people with disabilities also suggests keeping a list of the style and serial number of your medical devices, which helps when checking whether a home can support them. Nova Havens Temporary Housing coordinates furnished temporary housing in the 48 contiguous US states and takes accessibility needs on the first call.
+> To request accessible temporary housing, describe what the home must do for you, such as a step-free entrance, a bedroom on the ground floor or a roll-in shower, and give that list at the very start of the search. The request can be made in functional terms, without a diagnosis. Ready.gov's guidance for people with disabilities also suggests keeping a list of the style and serial number of your medical devices, which helps when checking whether a home can support them. Nova Havens Temporary Housing coordinates furnished temporary housing in the 48 contiguous US states and takes accessibility needs on the first call.
 
 When your home is damaged, the features that made it work for you are often the hardest part to replace. This guide shows how to ask for them clearly, what to confirm before you move in, and what can be added quickly if a home is close but not quite right.
 
@@ -29,9 +29,9 @@ Nova Havens Temporary Housing coordinates furnished temporary housing and makes 
 
 ## Who can ask for accessible features in temporary housing?
 
-Anyone can describe functional needs when requesting a temporary home, and nobody has to prove anything to make the request. A parent who uses a wheelchair, a grandparent who cannot manage stairs and a child who is sensitive to noise are all reasons to ask.
+Anyone can describe functional needs when requesting a temporary home. A parent who uses a wheelchair, a grandparent who cannot manage stairs and a child who is sensitive to noise are all reasons to ask.
 
-A functional need is what the home has to do, such as "a step-free entrance". It is different from medical information, which is why you need it. A property owner or housing coordinator can act on the first and has no use for the second.
+A functional need is what the home has to do, such as "a step-free entrance". Medical information is the reason behind the need. A property owner or housing coordinator can act on the first without knowing the second.
 
 This article does not give legal advice and does not say what any law provides in your situation. If you have a fair housing question, HUD at hud.gov or a local fair housing agency is the place to ask.
 
@@ -42,7 +42,7 @@ List the needs that rule a home in or out first, because those decide which home
 - Getting in: a step-free entrance or a ramp, parking close to the door, a wide enough front door
 - Moving around: a single-level layout or a bedroom and full bathroom on the ground floor, doorway and hallway width for a wheelchair or walker
 - Bathroom: a roll-in or low-threshold shower, grab bars, room to turn, a raised toilet
-- Power and equipment: outlets beside the bed, space and floor strength for a hospital bed or lift, a refrigerator for medication
+- Power and equipment: outlets beside the bed, space for a hospital bed or lift, a refrigerator for medication
 - Senses and routine: a quiet street, good lighting, visual or vibrating alarms, a fenced yard for a service animal
 
 Mark each item "must have" or "would help". A would-help item can sometimes be met with equipment, which is covered below.
@@ -64,7 +64,7 @@ The wheelchair width in step 3 is only an example; measure your own. If you are 
 
 ## What supporting information and photos help an owner or coordinator say yes?
 
-Specific measurements and photos help most, because they let an owner check a home against your list without guessing. Listings often describe a home as "accessible" when it has a single feature, so confirm each must-have item separately.
+Specific measurements and photos help most, because they let an owner check a home against your list without guessing. The word "accessible" in a listing can mean a single feature, so confirm each must-have item separately.
 
 Ask the owner or your housing coordinator for:
 
@@ -96,7 +96,7 @@ Write your must-have list, measure your equipment, then call Nova Havens Tempora
 ## Frequently Asked Questions
 
 **Do you have to share a diagnosis to request accessible temporary housing?**
-No. Describe what the home must do, such as a step-free entrance or a roll-in shower, and leave medical details out. If you are asked a follow-up question, answer with the functional need.
+A housing request works from functional needs, so start there: describe what the home must do, such as a step-free entrance or a roll-in shower, and leave medical details out. If you are asked a follow-up question, answer with the functional need.
 
 **What accessibility features should you ask about first?**
 Start with the ones that rule a home in or out: a step-free entrance, a bedroom and full bathroom on the ground floor, door widths and the type of shower. Label each item "must have" or "would help" so the search knows which are fixed.

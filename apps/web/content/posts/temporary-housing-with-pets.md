@@ -34,7 +34,7 @@ Nova Havens Temporary Housing coordinates furnished temporary housing and makes 
 
 Keep your pets with you, contained and identifiable before you do anything else. Put dogs on a leash or harness, and cats and small animals in carriers, before you open a door or a car.
 
-Check that each collar and ID tag is on and readable. If your pet is microchipped, Ready.gov advises keeping your address and phone number up to date with the chip registry and adding an emergency contact outside your immediate area. Do this on day one.
+Check that each collar and ID tag is on and readable. If your pet is microchipped, Ready.gov advises keeping your address and phone number up to date with the chip registry and adding an emergency contact outside your immediate area.
 
 Take a photo of yourself with each pet. Ready.gov recommends a picture of the two of you together because it helps you document ownership and helps other people identify your pet if you are separated.
 
@@ -62,13 +62,12 @@ The rules for service animals and other assistance animals are different from th
 
 Gather records first and supplies second, in this order.
 
-1. Ask your veterinarian's office to email vaccination records and a list of current medications. The American Red Cross notes that many pet shelters require proof of current vaccinations and property owners often ask for the same.
+1. Ask your veterinarian's office to email vaccination records and a list of current medications. The American Red Cross notes that many pet shelters require proof of current vaccinations. Property owners may ask for it too.
 2. Save the microchip number and any license or registration on your phone. Ready.gov suggests keeping copies of registration documents in a waterproof container and electronically.
 3. Pack food and water. Ready.gov's kit list calls for several days' supply of each, with food in an airtight, waterproof container. Bring the food your pet already eats.
 4. Pack medicines with the dosing instructions. The Red Cross kit list adds feeding schedules, medical conditions and your veterinarian's name and number, in case someone else has to care for the animal.
 5. Pack a leash or harness with a spare, and a crate or sturdy carrier, ideally one for each pet, as Ready.gov recommends.
-6. Pack litter and a litter box, waste bags, paper towels and a cleaner for accidents.
-7. Pack a bed, a blanket and a favorite toy.
+6. Pack litter, waste bags, a bed and a favorite toy.
 
 Organizations such as the ASPCA and the American Veterinary Medical Association publish their own pet checklists. The packing list for the rest of the household is at novahavens.com/blog/what-to-bring-to-furnished-temporary-housing.
 
@@ -76,9 +75,7 @@ Organizations such as the ASPCA and the American Veterinary Medical Association 
 
 You reduce a pet's stress by keeping the routine the same and the new space small at first. Feed and walk at the usual times, with the usual food, from the first day.
 
-Set up one quiet room before you let the animal out of its carrier, with a bed, water, food and, for a cat, a litter box. Let the pet explore the rest of the home gradually over the first few days. Ready.gov notes that familiar items such as favorite toys, treats or bedding can help reduce stress for your pet.
-
-Ready.gov's carrier tips also work in a new home: leave the carrier open where your pet spends time, put treats near or inside it, and add a favorite blanket so it smells familiar.
+Set up one quiet room before you let the animal out of its carrier, with a bed, water, food and, for a cat, a litter box. Open up the rest of the home gradually. Ready.gov notes that familiar items such as favorite toys, treats or bedding can help reduce stress for your pet.
 
 Walk the home and the yard before you open an outside door. Look for gaps in the fence and gates that do not latch. Keep dogs on a leash outdoors for the first week, even in a fenced yard.
 
@@ -86,13 +83,11 @@ Expect some hiding, eating less or accidents indoors. The American Red Cross adv
 
 ## What should you plan for if your stay runs long or your pet needs medical care?
 
-Plan for both in the first week, before you need either. Repairs often run past the first estimate, so ask at move-in how an extension works and whether the pet terms stay the same if the stay is extended.
+Plan for both in the first week, before you need either. Repairs can run past the first estimate, so ask at move-in how an extension works and whether the pet terms stay the same if the stay is extended.
 
 Find two places near the temporary home: a veterinary clinic that is taking new patients, and the nearest emergency animal hospital with its hours. Save both numbers in your phone. Ask your regular veterinarian to send records to the new clinic and to refill prescriptions well before they run out.
 
 Keep receipts for pet costs with your other displacement receipts. Whether any of those costs belong in a claim is a question for your insurer.
-
-If the home turns out not to work for your animal, tell your housing coordinator early and say exactly what the problem is, such as a fence or stairs for an older dog.
 
 ## What should you do next?
 
