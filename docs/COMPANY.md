@@ -87,7 +87,7 @@ collect them.
 | Fazal Abed         | AI Engineer                     | Yes                 |
 | Gabriela Sidoli    | Operations Manager              | Yes                 |
 | Mel Smith          | Senior National Account Manager | Yes                 |
-| William Dotson     | President / Founder             | No                  |
+| William Dotson     | President & Founder             | Yes                 |
 | Sam Sawi           | Operations Support Specialist   | No                  |
 | Alex Licea         | Senior National Account Manager | No                  |
 | Alejandra Valdivia | Property Coordinator            | No                  |
