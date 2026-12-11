@@ -125,8 +125,16 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'William Dotson',
-    role: 'President / Founder',
+    role: 'President & Founder',
     initials: 'WD',
+    profile: {
+      help: 'I make sure every client has peace of mind, with one point of contact and always the right person on the job.',
+      favouritePart:
+        'Working with a team that gives a damn about people, about the process, and about our bigger goal of healing humanity.',
+      foods: 'Sushi and filet mignon.',
+      laugh: 'Practically anything my 5-year-old daughter does, plus sarcastic videos and corny dad jokes.',
+      spareTime: 'Biohacking, learning AI, and optimizing my schedule so every day ends the way I planned it.',
+    },
   },
   {
     name: 'Sam Sawi',
