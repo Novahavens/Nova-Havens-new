@@ -256,7 +256,6 @@ written. Two ways forward:
 
 Workflow errors email fazal@novahavens.com with a link to the execution.
 
-
 ### 5.2.2 Approval given outside n8n
 
 If William approves by message or in person and never clicks the email, n8n

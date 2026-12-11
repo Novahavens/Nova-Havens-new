@@ -22,16 +22,16 @@ Items marked **TBC** are not yet confirmed and are intentionally not published.
 
 ## Contact
 
-| Channel                     | Value                                                                    | Notes                                                                           | Defined in                |
-| --------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ------------------------- |
-| Main phone                  | (629) 401-0054 · `+16294010054`                                          | 24/7 for emergency claims and placements                                        | `CONTACT.phone`           |
-| After-hours specialty line  | (629) 206-2360 · `+16292062360`                                          | Shown on home emergency band and Contact page                                   | `CONTACT.afterHoursPhone` |
-| General email               | info@novahavens.com                                                      |                                                                                 | `CONTACT.email`           |
-| Housing requests (bulk)     | claims@novahavens.com                                                    | Published in llms.txt                                                           | `CONTACT.claimsEmail`     |
-| Property submissions (bulk) | properties@novahavens.com                                                | Published in llms.txt                                                           | `CONTACT.propertiesEmail` |
-| Contact-form fallback       | william@novahavens.com                                                   | Shown only if the embedded form fails to load | `CONTACT.fallbackEmail`   |
-| Headquarters                | Nashville, Tennessee, United States                                      | Street address and ZIP **TBC** — add to `CONTACT.address` to publish            | `CONTACT.address`         |
-| Hours                       | Urgent requests 24/7; general enquiries answered within one business day |                                                                                 | `COMPANY.hoursNote`       |
+| Channel                     | Value                                                                    | Notes                                                                | Defined in                |
+| --------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------- |
+| Main phone                  | (629) 401-0054 · `+16294010054`                                          | 24/7 for emergency claims and placements                             | `CONTACT.phone`           |
+| After-hours specialty line  | (629) 206-2360 · `+16292062360`                                          | Shown on home emergency band and Contact page                        | `CONTACT.afterHoursPhone` |
+| General email               | info@novahavens.com                                                      |                                                                      | `CONTACT.email`           |
+| Housing requests (bulk)     | claims@novahavens.com                                                    | Published in llms.txt                                                | `CONTACT.claimsEmail`     |
+| Property submissions (bulk) | properties@novahavens.com                                                | Published in llms.txt                                                | `CONTACT.propertiesEmail` |
+| Contact-form fallback       | william@novahavens.com                                                   | Shown only if the embedded form fails to load                        | `CONTACT.fallbackEmail`   |
+| Headquarters                | Nashville, Tennessee, United States                                      | Street address and ZIP **TBC** — add to `CONTACT.address` to publish | `CONTACT.address`         |
+| Hours                       | Urgent requests 24/7; general enquiries answered within one business day |                                                                      | `COMPANY.hoursNote`       |
 
 ## Intake forms (Jotform)
 
@@ -55,14 +55,14 @@ Defined in `SOCIAL`; emitted as `sameAs` in JSON-LD.
 
 ## Service area and public figures
 
-| Fact                      | Value                                                                                        | Source / rule                                                                                                                    | Defined in                         |
-| ------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Service area              | All 48 contiguous US states                                                                  | Authoritative claim; every surface derives from this                                                                             | `SERVICE_AREA`                     |
-| Verified property records | 60,000+ | `PUBLISHED_PROPERTY_COUNT` in `config/site.ts`. The Monday.com snapshot in `data/property-stats.json` is kept for reference but is no longer the published figure. | `lib/property-stats.ts`            |
-| Families assisted         | 531+ in 2025                                                                                 | Year-end figure; update annually                                                                                                 | `PUBLIC_STATS.familiesAssisted`    |
-| Average days to place     | < 5 days (2025)                                                                              |                                                                                                                                  | `PUBLIC_STATS.averageDaysToPlace`  |
-| Google rating             | 4.8 / 5                                                                                      | Shown on home page                                                                                                               | `PUBLIC_STATS.googleRating`        |
-| Pet placement counters    | 340+ dogs, 70+ cats, 13+ birds (baseline Sept 2026, +21/+7/+3 per month)                     | Illustrative marketing figures, not a live feed                                                                                  | `components/home/pet-counters.tsx` |
+| Fact                      | Value                                                                    | Source / rule                                                                                                                                                      | Defined in                         |
+| ------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| Service area              | All 48 contiguous US states                                              | Authoritative claim; every surface derives from this                                                                                                               | `SERVICE_AREA`                     |
+| Verified property records | 60,000+                                                                  | `PUBLISHED_PROPERTY_COUNT` in `config/site.ts`. The Monday.com snapshot in `data/property-stats.json` is kept for reference but is no longer the published figure. | `lib/property-stats.ts`            |
+| Families assisted         | 531+ in 2025                                                             | Year-end figure; update annually                                                                                                                                   | `PUBLIC_STATS.familiesAssisted`    |
+| Average days to place     | < 5 days (2025)                                                          |                                                                                                                                                                    | `PUBLIC_STATS.averageDaysToPlace`  |
+| Google rating             | 4.8 / 5                                                                  | Shown on home page                                                                                                                                                 | `PUBLIC_STATS.googleRating`        |
+| Pet placement counters    | 340+ dogs, 70+ cats, 13+ birds (baseline Sept 2026, +21/+7/+3 per month) | Illustrative marketing figures, not a live feed                                                                                                                    | `components/home/pet-counters.tsx` |
 
 ## Partners shown on the site
 
