@@ -11,7 +11,11 @@ import { graph, pageMetadata, webPageSchema } from '@/lib/seo';
 
 const DESCRIPTION = `Reach Nova Havens at ${CONTACT.phone.display}, available 24/7 for emergency claims and placements. Request housing, submit a property, or ask a general question.`;
 
-export const metadata: Metadata = pageMetadata({ title: 'Contact Us', description: DESCRIPTION, path: '/contact' });
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact for Emergency Temporary Housing',
+  description: DESCRIPTION,
+  path: '/contact',
+});
 
 function PhoneLink({
   location,

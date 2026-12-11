@@ -9,7 +9,7 @@
  * handlers, metadata generators and the sync scripts.
  */
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://novahavens.com').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.novahavens.com').replace(/\/+$/, '');
 
 export const COMPANY = {
   /** Short brand name used in titles and the logo. */
