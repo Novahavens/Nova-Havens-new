@@ -142,6 +142,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Gabriela Sidoli',
     role: 'Operations Manager',
     initials: 'GS',
+    profile: {
+      help: 'I make sure our team has the right systems and support to work efficiently and quickly, so our clients get the help they need without delays.',
+      favouritePart:
+        "The team. They're incredible, and they help people who have lost their homes, which is never an easy moment to be in.",
+      foods: 'Sushi 🍣',
+      laugh: 'Puppies getting into mischief 🐶',
+      spareTime: 'With my animals 🐾',
+    },
   },
   {
     name: 'Alejandra Valdivia',
