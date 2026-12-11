@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
   description:
-    'Nova Havens terms of service — the agreements governing use of our furnished housing coordination services for families and property owners.',
+    'The Nova Havens terms of service are the agreements governing use of our furnished housing coordination services for families and property owners.',
   path: '/terms-of-service',
 });
 
@@ -27,8 +27,8 @@ export default function TermsOfServicePage() {
       </p>
       <h2>2. Service Description</h2>
       <p>
-        Nova Havens coordinates temporary furnished housing placements for displaced families. We act as a facilitator to
-        connect housing providers with individuals and families in need of short-term accommodations.
+        Nova Havens coordinates temporary furnished housing placements for displaced families. We act as a facilitator
+        to connect housing providers with individuals and families in need of short-term accommodations.
       </p>
       <h2>3. Property Owner Obligations</h2>
       <p>

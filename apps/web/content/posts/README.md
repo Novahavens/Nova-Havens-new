@@ -1,8 +1,8 @@
 # Markdown blog posts
 
-Every `*.md` file in this folder is a published blog post: it is read at build time, merged with the posts in `src/content/blog.ts`, and goes live at `/blog/<slug>` as soon as the pull request that adds it is merged (Vercel deploys automatically). The n8n automation opens those pull requests; a person can add a file the same way.
+Every `*.md` file in this folder is a published blog post. The build reads it and merges it with the posts in `src/content/blog.ts`. The post is published at `/blog/<slug>` when the pull request that adds it merges and Vercel deploys. The n8n automation opens those pull requests; a person can add a file the same way.
 
-Each file starts with YAML front matter followed by the post body in the house Markdown format (opening `> ` quick summary, `## Question?` headings, closing `## Frequently Asked Questions` section of `**Question?**` blocks):
+Each file starts with YAML front matter. The post body follows in the house Markdown format: an opening `> ` quick summary, `## Question?` headings, and a closing `## Frequently Asked Questions` section of `**Question?**` blocks. The front matter looks like this:
 
 ```yaml
 ---

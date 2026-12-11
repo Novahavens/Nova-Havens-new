@@ -110,7 +110,7 @@ export const BRAND = {
 export const COMPANY_FACTS: { term: string; definition: string }[] = [
   {
     term: 'Who Nova Havens serves',
-    definition: 'Displaced families and property owners seeking temporary housing solutions.',
+    definition: 'Displaced families and property owners who need temporary housing.',
   },
   { term: 'Coverage area', definition: `Properties across all ${SERVICE_AREA.usName}.` },
   {

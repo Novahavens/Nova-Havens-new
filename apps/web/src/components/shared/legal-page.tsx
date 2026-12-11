@@ -35,7 +35,7 @@ export function LegalPage({ title, path, dateLine, testId, contactEmail, childre
       <div className="prose prose-invert prose-p:text-muted-foreground prose-p:leading-relaxed prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-12 prose-h2:mb-6 max-w-none">
         {children}
         <h2>Contact Us</h2>
-        <p>If you have any questions or concerns about this document, please contact us at:</p>
+        <p>Send questions about this document to:</p>
         <p>
           <a href={`mailto:${contactEmail}`} className="text-primary hover:underline">
             {contactEmail}

@@ -23,7 +23,7 @@ sources:
 
 > Bring clothes for about a week, medications, important documents, chargers and the few personal items that make a place feel like yours; a furnished temporary home normally supplies the furniture and kitchen basics. Ready.gov's kit guidance suggests keeping medications, copies of important papers and a phone charger in one bag you can grab, and that same bag is the start of your packing list. Nova Havens Temporary Housing coordinates furnished temporary housing in the 48 contiguous US states and can confirm what a specific home includes.
 
-Moving into a furnished home after a loss is a strange kind of move. You are packing in a hurry, often from a damaged house, with no clear date for going back. This article is a compact checklist and a short plan so you can settle in quickly and stop worrying about what you forgot.
+When you move into a furnished home after a loss, you pack in a hurry, often from a damaged house, with no clear date for going back. This article is a compact checklist and a short plan so you can settle in quickly and stop worrying about what you forgot.
 
 Nova Havens Temporary Housing coordinates furnished temporary housing and makes no coverage determinations. Whether your policy includes Additional Living Expense (ALE) coverage, and what it provides, are questions for your insurer, and this article does not answer them.
 
@@ -76,13 +76,13 @@ Handle sensitive records with care: keep originals in a bag you carry, use a pas
 
 Leave behind anything that is large, fragile, irreplaceable or already provided. Bulky furniture, big kitchen sets and heirlooms are better stored or left secured than carried through a temporary move.
 
-Do not bring items the home's rules do not allow, such as candles, space heaters or a grill if the rules prohibit them; ask first. Do not leave valuables in a damaged home that cannot be locked. Ask your insurer or a local official what to do about items you cannot safely store.
+Do not bring items the home's rules prohibit, which can include candles, space heaters or a grill. Ask first. Do not leave valuables in a damaged home that cannot be locked. Ask your insurer or a local official what to do about items you cannot safely store.
 
 ## What extra items should families with children, pets or accessibility needs bring?
 
-Bring whatever makes the home work for the people who live in it. For children, that means bedtime comforts, a few toys, school supplies and any car seat or travel crib. For pets, bring food, bowls, a bed, litter or waste bags, medications and records, and confirm the home accepts your animal before you arrive.
+Bring the items each child, pet or person with accessibility needs uses every day. For children, that means bedtime comforts, a few toys, school supplies and any car seat or travel crib. For pets, bring food, bowls, a bed, litter or waste bags, medications and records, and confirm the home accepts your animal before you arrive.
 
-For household members with accessibility needs, bring mobility aids, medical equipment, spare parts and chargers, and tell your housing coordinator in advance about step-free, single-level or bathroom needs. The detail you give at the start decides which homes are shown to you, so it is worth being specific. More on this is at novahavens.com/blog/details-that-speed-up-housing-placement.
+For household members with accessibility needs, bring mobility aids, medical equipment, spare parts and chargers, and tell your housing coordinator in advance about step-free, single-level or bathroom needs. The detail you give at the start decides which homes your coordinator shows you, so be specific. More on this is at novahavens.com/blog/details-that-speed-up-housing-placement.
 
 ## What should you do next?
 
@@ -91,7 +91,7 @@ Call Nova Havens Temporary Housing at (629) 401-0054 or use novahavens.com/conta
 ## Frequently Asked Questions
 
 **What is usually included in a furnished temporary home?**
-Usually furniture, a stocked kitchen, linens and utilities, but it varies by home. Ask your housing coordinator for the inventory of the specific home before you pack.
+A furnished temporary home usually includes furniture, a stocked kitchen, linens and utilities, but it varies by home. Ask your housing coordinator for the inventory of the specific home before you pack.
 
 **How many clothes should we bring?**
 About a week's worth per person, plus shoes and a coat for the season. Most furnished homes have laundry, so a week of clothes is enough to start.

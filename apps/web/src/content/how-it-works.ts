@@ -22,7 +22,7 @@ export const HOW_IT_WORKS_TRACKS: HowItWorksTrack[] = [
     heading: 'For Displaced Families',
     schemaName: 'How Displaced Families Get Placed with Nova Havens',
     schemaDescription:
-      'The step-by-step process for displaced families to move into temporary furnished housing through Nova Havens.',
+      'These steps show how a displaced family moves into temporary furnished housing through Nova Havens.',
     steps: [
       {
         name: 'Receive Your Options',

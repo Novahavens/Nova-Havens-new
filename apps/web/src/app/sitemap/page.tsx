@@ -8,7 +8,7 @@ import { COMPANY } from '@/config/site';
 import { getAllPosts } from '@/content/source';
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo';
 
-const DESCRIPTION = `A complete list of every page on ${COMPANY.name}'s website: housing coordination services, the team, the blog, contact routes, and machine-readable resources.`;
+const DESCRIPTION = `This page lists every page on the ${COMPANY.name} website: housing coordination services, the team, the blog, contact routes, and machine-readable resources.`;
 
 export const metadata: Metadata = pageMetadata({ title: 'Site Map', description: DESCRIPTION, path: '/sitemap' });
 

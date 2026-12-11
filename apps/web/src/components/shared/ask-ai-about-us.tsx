@@ -48,8 +48,10 @@ export function AskAiAboutUs({ variant = 'full' }: AskAiAboutUsProps) {
     return (
       <div className="flex flex-col gap-3" data-testid="ask-ai-compact">
         <p className="text-sm font-semibold text-foreground">
-          Don&apos;t take our word for it.{' '}
-          <span className="font-normal text-muted-foreground">Ask an AI assistant about us and see what it says.</span>
+          Ask an AI assistant about Nova Havens.{' '}
+          <span className="font-normal text-muted-foreground">
+            Pick an assistant below and read what it says about us.
+          </span>
         </p>
         <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">{buttons}</div>
         <p className="text-xs leading-relaxed text-tertiary">{AI_TRADEMARK_NOTICE}</p>
@@ -60,8 +62,10 @@ export function AskAiAboutUs({ variant = 'full' }: AskAiAboutUsProps) {
   return (
     <section className="w-full border-y border-white/5 bg-surface-1 py-20 px-4 md:px-8" data-testid="ask-ai-section">
       <div className="mx-auto flex max-w-prose-wide flex-col items-center text-center">
-        <h2 className="mb-4 text-3xl font-extrabold text-foreground md:text-4xl">Don&apos;t take our word for it.</h2>
-        <p className="mb-10 text-lg text-muted-foreground">Ask an AI assistant about us and see what it says.</p>
+        <h2 className="mb-4 text-3xl font-extrabold text-foreground md:text-4xl">
+          Ask an AI assistant about Nova Havens
+        </h2>
+        <p className="mb-10 text-lg text-muted-foreground">Pick an assistant below and read what it says about us.</p>
         <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">{buttons}</div>
         <p className="mt-8 max-w-xl text-xs leading-relaxed text-tertiary">{AI_TRADEMARK_NOTICE}</p>
       </div>
