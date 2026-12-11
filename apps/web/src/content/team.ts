@@ -180,6 +180,16 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Mel Smith',
     role: 'Senior National Account Manager',
     initials: 'MS',
+    profile: {
+      help: "When a family has to leave home unexpectedly, finding the right place quickly—and without added stress—makes all the difference. I help relocation specialists and displaced policyholders move smoothly from search to settle-in by sourcing vetted, move-in-ready options fast, working through tight budgets, pet needs, and shifting timelines, and keeping communication clear every step of the way. Whether it's a tricky timeline or a tough market, I focus on practical solutions that get families settled so specialists can keep claims moving forward.",
+      favouritePart:
+        'Helping turn a stressful, sudden transition into a smooth landing for someone who just needs a comfortable place to call home for a while. I love the fast pace, the creative problem-solving behind every request, and working with a team that genuinely cares about getting every detail right—from the first option sent to the day a family walks through the door.',
+      foods: 'Too many to list LOL',
+      laugh:
+        'Quick-witted sarcasm, a well-timed punchline, and everyday moments where the timing is just too absurd not to laugh at.',
+      spareTime:
+        'Catching live music, trying out new recipes in the kitchen, getting a solid workout in, and unwinding with a good show & my loved ones.',
+    },
   },
   {
     name: 'Dani Burdick',
