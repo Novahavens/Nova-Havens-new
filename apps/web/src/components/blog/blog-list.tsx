@@ -58,7 +58,10 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
               </span>
             </div>
             <h2 className="text-xl font-bold text-foreground mb-3 leading-tight">
-              <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring after:rounded-lg">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="hover:text-primary transition-colors after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring after:rounded-lg"
+              >
                 {post.title}
               </Link>
             </h2>
@@ -83,7 +86,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
 
       {filtered.length === 0 ? (
         <p className="text-center py-20 text-muted-foreground" data-testid="text-no-posts">
-          No posts found for this category.
+          This category has no posts.
         </p>
       ) : null}
     </>

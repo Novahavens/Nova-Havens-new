@@ -14,7 +14,7 @@ export interface LlmsSection {
 export const LLMS_TXT_PAGE_TITLE = 'llms.txt: AI & Machine-Readable Site Index';
 
 export const LLMS_TXT_PAGE_INTRO =
-  'Nova Havens publishes an llms.txt file to help AI assistants, chatbots, and large language models accurately understand our company, services, and how to reference us. The sections below reflect the full contents of that file.';
+  'Nova Havens publishes an llms.txt file that tells AI assistants what the company does and how to reference it. The sections below show the full contents of that file.';
 
 const LLMS_TXT_DESCRIPTION = `> Nova Havens is a furnished temporary housing coordinator that places families displaced by fire, water, or mold damage into verified homes within 24 to 48 hours. We operate across all ${SERVICE_AREA.usName} and maintain a network of over 60,000 verified properties. Families pay nothing out of pocket. Billing is handled through insurance coverage. Nova Havens does not underwrite policies, make coverage determinations, or provide insurance advice.`;
 
@@ -26,12 +26,12 @@ const LLMS_BLOG_POSTS: { slug: string; description: string }[] = [
   {
     slug: 'details-that-speed-up-housing-placement',
     description:
-      'Details that help speed up housing placements: location, bedrooms, occupancy, pets, accessibility, move-in date, and estimated duration.',
+      'Details that speed up housing placements: location, bedrooms, occupancy, pets, accessibility, move-in date, and estimated duration.',
   },
   {
     slug: 'hotel-or-furnished-home-adjusters-guide',
     description:
-      'Comparison of hotels vs. furnished homes for temporary housing: cost, comfort, utilities, cooking, and family routines.',
+      'Hotels and furnished homes compared for temporary housing: cost, comfort, utilities, cooking, and family routines.',
   },
   {
     slug: 'hotel-or-furnished-home-what-to-expect',
@@ -76,7 +76,7 @@ For multiple property submissions, email ${CONTACT.propertiesEmail}.`,
   },
   {
     heading: 'Guides and articles',
-    content: `Nova Havens publishes guides for displaced families and property owners on furnished temporary housing, what to expect, what to bring, and details that speed up placements:
+    content: `Nova Havens publishes guides on furnished temporary housing for displaced families and property owners. The guides cover what to expect, what to bring, and which details speed up placements:
 
 ${BLOG_ARTICLE_LINKS}
 
@@ -84,11 +84,11 @@ All articles are also available as an RSS feed: ${SITE_URL}/blog/feed.xml`,
   },
   {
     heading: 'For displaced families',
-    content: `Nova Havens' FAQ covers placement timing, what furnished homes include, pets, school/work location needs, accessibility, extensions, what to bring, and post-move-in support. See the [FAQ on the homepage](${SITE_URL}/).
+    content: `Nova Havens' FAQ covers placement timing, what furnished homes include, pets, location needs for school and work, accessibility, extensions, what to bring, and support after move-in. See the [FAQ on the homepage](${SITE_URL}/).
 
 To request housing or ask questions: Call ${CONTACT.phone.display} (24/7 for urgent requests) or email ${CONTACT.claimsEmail}.
 
-For questions about your specific insurance policy, coverage limits, or authorization, contact your insurance carrier directly. Nova Havens does not make coverage determinations or provide insurance advice.`,
+For questions about your insurance policy, coverage limits, or authorization, contact your insurance carrier. Nova Havens does not make coverage determinations or provide insurance advice.`,
   },
 ];
 

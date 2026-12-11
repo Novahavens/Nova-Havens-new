@@ -51,7 +51,8 @@ export function formatVerifiedPropertyCount(totalProperties: number): string {
 /** A network-record snapshot does not establish current availability. */
 export function propertyCountSnapshotNote(generatedAt?: string): string {
   const date = generatedAt ? new Date(generatedAt) : null;
-  if (!date || Number.isNaN(date.getTime())) return 'Last known network baseline; snapshot date unavailable';
+  if (!date || Number.isNaN(date.getTime()))
+    return 'This is the last known network count. The snapshot date is unavailable.';
   const formatted = date.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',

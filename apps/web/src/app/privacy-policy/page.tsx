@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
   description:
-    'Nova Havens privacy policy — what personal information we collect, how we use and share it, how long we keep it, and the choices and rights you have under US state privacy laws.',
+    'The Nova Havens privacy policy explains what personal information we collect, how we use and share it, how long we keep it, and the choices and rights you have under US state privacy laws.',
   path: '/privacy-policy',
 });
 
@@ -21,10 +21,10 @@ export default function PrivacyPolicyPage() {
       contactEmail={CONTACT.email}
     >
       <p>
-        This Privacy Policy explains how {COMPANY.legalName} (&ldquo;Nova Havens,&rdquo; &ldquo;we,&rdquo;
-        &ldquo;us&rdquo;), based in Nashville, Tennessee, collects, uses, shares, and protects personal information when
-        you visit novahavens.com, contact us, or use our furnished temporary housing coordination services. By using our
-        website or services you acknowledge the practices described here.
+        This Privacy Policy explains how {COMPANY.legalName} (&quot;Nova Havens,&quot; &quot;we,&quot; &quot;us&quot;),
+        based in Nashville, Tennessee, collects, uses, shares, and protects personal information when you visit
+        novahavens.com, contact us, or use our furnished temporary housing coordination services. By using our website
+        or services you acknowledge the practices described here.
       </p>
 
       <h2>1. Who We Are and Our Role</h2>
@@ -53,9 +53,9 @@ export default function PrivacyPolicyPage() {
           availability, pricing, pet and accessibility policies, and related documentation.
         </li>
         <li>
-          <strong>Website visitors:</strong> device and browser type, pages viewed, referring page, approximate
-          location derived from IP address, and interactions such as button clicks, collected through analytics tools
-          described in Section 7.
+          <strong>Website visitors:</strong> device and browser type, pages viewed, referring page, approximate location
+          derived from IP address, and interactions such as button clicks, collected through analytics tools described
+          in Section 7.
         </li>
         <li>
           <strong>Communications:</strong> the content of emails, text messages, form submissions, and notes of calls
@@ -97,9 +97,9 @@ export default function PrivacyPolicyPage() {
           (for example, names, household size, pets, and dates).
         </li>
         <li>
-          <strong>Service providers</strong> that process data for us under confidentiality obligations, including
-          form and intake tools, customer and project management systems, telephone and messaging tools, hosting and
-          database providers, analytics tools, and AI tools used for internal processing.
+          <strong>Service providers</strong> that process data for us under confidentiality obligations, including form
+          and intake tools, customer and project management systems, telephone and messaging tools, hosting and database
+          providers, analytics tools, and AI tools used for internal processing.
         </li>
         <li>
           <strong>Legal and safety recipients</strong> where required by law, subpoena, or legal process, or to protect
@@ -172,10 +172,10 @@ export default function PrivacyPolicyPage() {
         To make a request, email {CONTACT.email} or call {CONTACT.phone.display} and tell us what you are asking for. We
         will verify your identity by matching details you give us to our records, and respond within the time required
         by law (generally 45 days). You may use an authorized agent, and if we deny a request you may ask us to
-        reconsider by replying to our response; you may also contact your state attorney general. In the past 12
-        months we have collected the categories of information listed in Section 2 and disclosed them for business
-        purposes to the recipients listed in Section 5. California residents may also request information about
-        disclosures of personal information to third parties for their direct marketing purposes; we make none.
+        reconsider by replying to our response; you may also contact your state attorney general. In the past 12 months
+        we have collected the categories of information listed in Section 2 and disclosed them for business purposes to
+        the recipients listed in Section 5. California residents may also request information about disclosures of
+        personal information to third parties for their direct marketing purposes; we make none.
       </p>
       <p>
         Where we process information on behalf of an insurance carrier, we may direct your request to that carrier,
@@ -199,13 +199,14 @@ export default function PrivacyPolicyPage() {
       <h2>14. Where We Operate</h2>
       <p>
         Our services are provided in the United States and information is processed in the United States. If you access
-        the site from elsewhere, you understand your information will be transferred to and handled in the United States.
+        the site from elsewhere, you understand your information will be transferred to and handled in the United
+        States.
       </p>
 
       <h2>15. Changes to This Policy</h2>
       <p>
         We may update this policy as our practices or the law change. We will post the updated version with a new
-        &ldquo;Last updated&rdquo; date and, for material changes, give additional notice by email or on the site.
+        &quot;Last updated&quot; date and, for material changes, give additional notice by email or on the site.
         Continuing to use our services after an update means you accept the revised policy.
       </p>
     </LegalPage>

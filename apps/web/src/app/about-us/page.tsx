@@ -17,17 +17,17 @@ const PRINCIPLES = [
   {
     icon: Heart,
     title: 'Human before housing',
-    text: 'A temporary home is more than an address. Nova Havens listens for the details that make a place feel steady, familiar, and safe: school districts, pet needs, accessibility, and routines.',
+    text: 'Nova Havens asks about the details that matter to each family: school districts, pet needs, accessibility, and routines.',
   },
   {
     icon: ShieldCheck,
     title: 'Built for the insurance claim',
-    text: "Nova Havens' coordination is designed around the pace, documentation, and accountability insurance teams need, so claims keep moving and families aren't waiting on paperwork.",
+    text: "Nova Havens works at the pace insurance teams need and supplies the documentation they require, so families aren't waiting on paperwork.",
   },
   {
     icon: Home,
-    title: 'Quality you can feel',
-    text: 'Every property in the Nova Havens network is selected with comfort, cleanliness, location, and real-life household needs in mind. Properties are inspected before they go into inventory.',
+    title: 'Inspected homes',
+    text: 'Nova Havens selects every property in its network for comfort, cleanliness, location, and household needs. The team inspects each property before it goes into inventory.',
   },
   {
     icon: Users,
@@ -74,20 +74,14 @@ export default function AboutPage() {
               data-testid="text-about-intro"
             >
               <p>
-                <strong className="text-foreground font-semibold">Compassionate Care for Every Family.</strong> At Nova
-                Havens, we specialize in providing prompt and compassionate relocation services for families in need. We
-                understand the stress that comes with displacement, so we handle the housing search and move-in
-                coordination for you.
+                <strong className="text-foreground font-semibold">Compassionate Care for Every Family.</strong> Nova
+                Havens relocates displaced families. We handle the housing search and move-in coordination for you.
               </p>
               <p>
-                After water, fire, or mold damage, our team works to make your relocation as stress-free as possible.
-                Our nationwide portfolio accommodates families, traveling professionals, and corporate employees in need
-                of premium housing.
+                After water, fire, or mold damage, our team handles the relocation for you. Our nationwide network
+                houses families, traveling professionals, and corporate employees who need premium housing.
               </p>
-              <p>
-                Every home in our network is carefully selected based on the needs and preferences of the households we
-                serve. Because we believe home should always feel like home, no matter where life takes you.
-              </p>
+              <p>We select every home in our network for the needs and preferences of the households we serve.</p>
             </div>
           </div>
         </div>
@@ -126,14 +120,13 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
-                A fire, flood, or covered property loss disrupts every part of a family&apos;s life at once. Finding
-                somewhere to sleep is only the beginning. Families need a place that works for their routines, their
-                pets, their schools, and their children&apos;s sense of normal.
+                A fire, flood, or covered property loss disrupts every part of a family&apos;s life at once. Families
+                need more than somewhere to sleep. They need a home that works for their routines, their pets, and their
+                children&apos;s schools.
               </p>
               <p>
-                Nova Havens was built to support displaced families through property loss. The team connects displaced
-                households with inspected, fully furnished homes, then stays close to every detail until the placement
-                is complete, the stay is extended, or the family returns home.
+                Nova Havens supports families displaced by property loss. The team places each family in an inspected,
+                furnished home, then manages the stay, including any extension, until the family returns home.
               </p>
             </div>
             <Link
@@ -149,7 +142,7 @@ export default function AboutPage() {
           <div className="bg-card rounded-lg border border-white/[0.08] p-8 md:p-10">
             <p className="text-sm uppercase tracking-widest text-primary font-semibold mb-6">Our promise</p>
             <blockquote className="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-8">
-              &ldquo;Make the next step feel possible.&rdquo;
+              &quot;Make the next step possible.&quot;
             </blockquote>
             <ul className="space-y-4">
               {DIFFERENTIATORS.map((item) => (
@@ -204,12 +197,10 @@ export default function AboutPage() {
       <section className="py-16 px-4 md:px-8 border-t border-white/10">
         <div className="mx-auto max-w-prose w-full">
           <div className="bg-card rounded-lg border border-white/[0.08] p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-              Let&apos;s make the next step easier
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Contact Nova Havens</h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-              Whether you are coordinating an insurance claim, a displaced family searching for a furnished home, or a
-              property owner ready to join the Nova Havens network, contact us to get started.
+              Contact us about an insurance claim, a furnished home for your family, or adding your property to the Nova
+              Havens network.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

@@ -23,7 +23,7 @@ export function PartnersMarquee() {
                 href={partner.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit ${partner.name} website`}
+                aria-label={`Visit the ${partner.name} website`}
                 tabIndex={copy === 1 ? -1 : undefined}
                 data-testid={copy === 0 ? `link-partner-${idx}` : undefined}
                 className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

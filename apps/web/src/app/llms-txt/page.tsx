@@ -93,8 +93,8 @@ export default function LlmsTxtPage() {
           <a href="/llms.txt" className="text-primary hover:underline font-medium" data-testid="link-raw-llms-txt">
             /llms.txt
           </a>{' '}
-          file, a machine-readable document that helps AI assistants understand Nova Havens, what we do, who we serve,
-          and how to reach us. You can access the raw plain-text file directly at{' '}
+          file. The file tells AI assistants what Nova Havens does, who we serve, and how to reach us. You can access
+          the raw plain-text file directly at{' '}
           <a href="/llms.txt" className="text-primary hover:underline font-mono text-xs sm:text-sm">
             /llms.txt
           </a>

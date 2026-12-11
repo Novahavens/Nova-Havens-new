@@ -46,15 +46,14 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     title: 'Living Spaces',
     subtitle: 'Move-In Ready Comfort',
     description:
-      'Bright, open-plan living rooms with modern furnishings. Every home is verified before a family sees it.',
+      'Living rooms are bright and open-plan, with modern furnishings. Nova Havens verifies every home before a family sees it.',
     imageUrl: '/property-1.webp',
     imageAlt: 'Bright furnished living room with modern sofa and open-plan kitchen in a Nova Havens verified property',
   },
   {
-    title: 'Walk in showers',
-    subtitle: 'Rest, Restored',
-    description:
-      'Spacious walk-in showers with a low-threshold entry, a practical detail for families settling into a temporary home.',
+    title: 'Walk-in showers',
+    subtitle: 'Low-threshold entry',
+    description: 'These walk-in showers are spacious and have a low-threshold entry.',
     imageUrl: '/walk-in-shower.webp',
     imageAlt: 'Modern walk-in shower with frameless glass and tiled walls in a Nova Havens furnished home',
   },
@@ -84,31 +83,28 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     title: 'Home Exteriors',
     subtitle: 'Part of Our Verified Network',
-    description: `Comfortable, well-kept homes in real neighborhoods across ${SERVICE_AREA.usName}.`,
+    description: `These well-kept homes are in residential neighborhoods across ${SERVICE_AREA.usName}.`,
     imageUrl: '/property-6.webp',
     imageAlt: 'Comfortable furnished home exterior, part of the Nova Havens verified property network',
   },
   {
     title: 'Fenced-In Yards',
     subtitle: 'Room to Play',
-    description:
-      'Secure fenced-in yards give families and pets a comfortable outdoor space to relax, play, and settle in.',
+    description: 'Secure fenced-in yards give families and pets an outdoor space to play.',
     imageUrl: '/fenced-yard-home.webp',
     imageAlt: 'Well-kept furnished home with a secure fenced-in backyard and outdoor play space',
   },
   {
     title: 'ADA-Compliant Homes',
     subtitle: 'Designed for Access',
-    description:
-      'Accessible homes with step-free entries, ramps, and thoughtful layouts help every family feel at home.',
+    description: 'Accessible homes have step-free entries and ramps.',
     imageUrl: '/ada-compliant-home.webp',
     imageAlt: 'Furnished accessible home with a step-free entry, ramp, and handrails',
   },
   {
     title: 'Pet-Friendly Homes',
     subtitle: 'Pets Are Family',
-    description:
-      'Pet-friendly furnished homes help families stay together with the companions they love during recovery.',
+    description: 'Pet-friendly furnished homes let families keep their pets with them during recovery.',
     imageUrl: '/pet-friendly-family.webp',
     imageAlt: 'Family relaxing with their dog in a bright Nova Havens furnished home',
   },
@@ -159,7 +155,7 @@ const WHY_CARDS = [
   {
     icon: Heart,
     title: 'Care Comes First',
-    text: 'Nova Havens treats every placement as a human moment. Families in crisis get compassion, clear communication, and a home that accounts for their pets, routines, and sense of normal.',
+    text: 'Families in crisis get clear communication and a home that accounts for their pets and routines.',
   },
 ];
 
@@ -167,22 +163,22 @@ const AMENITIES = [
   {
     icon: BedDouble,
     title: 'Cozy Bedding',
-    text: 'Every Nova Havens home is furnished with quality linens and bedding so families can rest from the first night. No shopping required.',
+    text: 'Every Nova Havens home has linens and bedding, so families can sleep there the first night without shopping.',
   },
   {
     icon: Tv,
     title: 'Entertainment & Connectivity',
-    text: 'Streaming-ready TVs, high-speed internet, and fully equipped living spaces keep families connected, comfortable, and productive throughout their stay.',
+    text: 'Homes have streaming-ready TVs, high-speed internet, and equipped living spaces, so families can work and keep in touch during their stay.',
   },
   {
     icon: MoveRight,
     title: 'Coordinated Move-In',
-    text: 'Nova Havens coordinates move-in logistics with the property owner, so families can focus on recovery, not paperwork or scheduling.',
+    text: "Nova Havens coordinates move-in paperwork and scheduling with the property owner, so families don't have to.",
   },
   {
     icon: PawPrint,
     title: 'Pet Friendly',
-    text: "Nova Havens maintains a dedicated pool of pet-friendly verified properties. Tell your coordinator about your pets on the first call and they'll match accordingly.",
+    text: "Nova Havens maintains a network of verified pet-friendly properties. Tell your coordinator about your pets on the first call and they'll match you to a home that accepts them.",
   },
   {
     icon: PhoneCall,
@@ -226,9 +222,7 @@ export default function HomePage() {
             className="text-lg md:text-xl max-w-2xl mb-10 mx-auto text-muted-foreground"
             data-testid="text-hero-subtitle"
           >
-            At Nova Havens, we specialize in providing prompt and compassionate relocation services for families in
-            need. We understand the stress that comes with displacement, so we handle the housing search and move-in
-            coordination for you.
+            Nova Havens relocates displaced families. We handle the housing search and move-in coordination for you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <IntakeCta form="housing" location="home_hero" className="w-full sm:w-auto" data-testid="btn-hero-primary">
@@ -275,8 +269,8 @@ export default function HomePage() {
                     Verified network property records
                   </span>
                   <span className="mt-2 block text-sm leading-relaxed max-w-cta text-tertiary text-left">
-                    Nova Havens coordinates furnished housing across {SERVICE_AREA.usName}; availability is confirmed
-                    for each request.
+                    Nova Havens coordinates furnished housing across {SERVICE_AREA.usName}. We confirm availability for
+                    each request.
                   </span>
                 </div>
               </div>
@@ -394,7 +388,7 @@ export default function HomePage() {
               className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-6 text-foreground leading-tight"
               data-testid="heading-pets"
             >
-              Your furry friends are welcome
+              Your pets are welcome
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-md">
               Nova Havens maintains a growing network of verified pet-friendly furnished homes across{' '}
@@ -439,7 +433,7 @@ export default function HomePage() {
               Verified Network Property Records
             </div>
             <div className="text-sm text-tertiary leading-relaxed">
-              Furnished homes in the network across {SERVICE_AREA.usName}.
+              The network has furnished homes across {SERVICE_AREA.usName}.
             </div>
           </div>
           <div className="bg-card border border-white/5 rounded-lg p-8 text-center">
@@ -471,7 +465,7 @@ export default function HomePage() {
             What Do Nova Havens Properties Look Like?
           </h2>
           <p className="text-lg text-muted-foreground">
-            Every property in the Nova Havens network is verified, fully furnished, and ready for immediate occupancy.
+            Every property in the Nova Havens network is verified, furnished, and move-in ready.
           </p>
         </div>
         <ShowcaseCarousel slides={SHOWCASE_SLIDES} />
@@ -482,10 +476,10 @@ export default function HomePage() {
         <div className="max-w-site mx-auto">
           <div className="mb-12">
             <h2 className="text-3xl font-extrabold mb-3" data-testid="heading-partners">
-              Our trusted network.
+              Our partner network
             </h2>
             <p className="text-muted-foreground">
-              Nova Havens partners with leading housing companies and platforms nationwide.
+              Nova Havens partners with housing companies and platforms nationwide.
             </p>
           </div>
           <PartnersMarquee />

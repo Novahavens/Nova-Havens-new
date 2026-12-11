@@ -10,7 +10,7 @@ import { CONTACT, SERVICE_AREA } from '@/config/site';
 import { pageMetadata, teamSchema } from '@/lib/seo';
 import { getTeamRoster } from '@/lib/team';
 
-const DESCRIPTION = `Nova Havens is staffed by coordinators and family advocates who manage furnished housing placements across all ${SERVICE_AREA.usName}.`;
+const DESCRIPTION = `Nova Havens coordinators and family advocates manage furnished housing placements across all ${SERVICE_AREA.usName}.`;
 
 export const metadata: Metadata = pageMetadata({
   title: 'Meet the Team',
@@ -22,7 +22,7 @@ const VALUES = [
   {
     icon: HeartHandshake,
     title: 'Families first',
-    text: 'Every placement decision at Nova Havens starts with the household: their needs, their pets, their routines, and the details that make a temporary place feel like home.',
+    text: "Every placement decision at Nova Havens starts with the household's needs, pets, and routines.",
   },
   {
     icon: Clock,
@@ -32,7 +32,7 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: 'Reliable documentation',
-    text: 'Nova Havens delivers clean documentation, transparent pricing, and proactive status updates on every placement, so families and property owners have clear information throughout the stay.',
+    text: 'Nova Havens documents every placement, states its pricing, and sends status updates before families and property owners have to ask.',
   },
 ];
 
@@ -53,9 +53,8 @@ export default function TeamPage() {
             Meet the Nova Havens Team
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Nova Havens was founded on the belief that displaced families deserve a coordinated, compassionate team that
-            handles every detail from first call to move-in. Below, meet the coordinators and family advocates
-            you&apos;ll work with directly.
+            The Nova Havens team handles every detail for displaced families from first call to move-in. Below, meet the
+            coordinators and family advocates you&apos;ll work with.
           </p>
         </div>
       </section>
