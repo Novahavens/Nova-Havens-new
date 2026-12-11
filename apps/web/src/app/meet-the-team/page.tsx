@@ -4,6 +4,7 @@ import { Clock, HeartHandshake, Mail, Phone, ShieldCheck } from 'lucide-react';
 
 import { JsonLd } from '@/components/shared/json-ld';
 import { TrackedAnchor } from '@/components/shared/tracked-link';
+import { GiveValues } from '@/components/team/give-values';
 import { TeamGrid } from '@/components/team/team-grid';
 import { CONTACT, SERVICE_AREA } from '@/config/site';
 import { pageMetadata, teamSchema } from '@/lib/seo';
@@ -16,13 +17,6 @@ export const metadata: Metadata = pageMetadata({
   description: DESCRIPTION,
   path: '/meet-the-team',
 });
-
-const GIVE_VALUES = [
-  { letter: 'G', title: 'Give a damn' },
-  { letter: 'I', title: 'Integrity' },
-  { letter: 'V', title: 'Value' },
-  { letter: 'E', title: 'Efficiency' },
-];
 
 const VALUES = [
   {
@@ -70,27 +64,7 @@ export default function TeamPage() {
         <div className="mx-auto max-w-section w-full">
           <TeamGrid members={members} />
 
-          <div
-            className="mt-16 bg-card rounded-lg border border-white/[0.08] p-8 md:p-10"
-            data-testid="block-give-values"
-          >
-            <div className="text-center mb-8">
-              <p className="text-sm uppercase tracking-widest text-primary font-semibold mb-3">Our Values</p>
-              <p className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
-                A home when you need it most.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {GIVE_VALUES.map((value) => (
-                <div key={value.title} className="bg-surface-1 rounded-lg border border-white/[0.08] p-5 text-center">
-                  <span className="block text-sm font-extrabold tracking-widest text-primary mb-2" aria-hidden="true">
-                    {value.letter}
-                  </span>
-                  <span className="block text-base font-bold text-foreground">{value.title}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <GiveValues />
         </div>
       </section>
 
