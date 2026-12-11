@@ -23,7 +23,7 @@ sources:
 
 > To prepare a furnished home for a displaced family, an owner should make it safe, clean and complete, record its condition with dated photographs, and write down the move-in details a household will ask about. Those steps matter because families arrive stressed and in a hurry, and a home that is ready and well described is easier to match and easier to move into. Nova Havens Temporary Housing coordinates furnished temporary housing in the 48 contiguous US states, and owners can start at novahavens.com/contact.
 
-Households are displaced by fire, water damage, mold and natural disasters, and many of them need a furnished home for weeks or months while repairs are made. For an owner, preparing a home well is the single biggest influence on how smooth the stay goes. This guide covers the first steps, the safety checks, the supplies, the logistics and the documentation.
+Fire, water damage, mold and natural disasters displace households, and many of them need a furnished home for weeks or months during repairs. For an owner, preparing a home well is the single biggest influence on how smooth the stay goes. This guide covers the first steps, the safety checks, the supplies, the logistics and the documentation.
 
 Nova Havens Temporary Housing coordinates furnished temporary housing and makes no coverage determinations. Questions about an owner's own insurance or a family's coverage are for their insurers, and local safety, building and accessibility requirements differ by jurisdiction, so check yours.
 
@@ -35,11 +35,11 @@ Then walk through every room and write down what needs fixing, cleaning or repla
 
 ## How do you clean, repair and safety-check the home before move-in?
 
-Clean the home to a deep, move-in standard, then repair and test anything a household depends on. Clean kitchens, bathrooms, floors, windows and inside appliances; replace worn mattresses or stained linens rather than hiding them; and deal with odors at the source.
+Clean the home to a deep, move-in standard, then repair and test anything a household depends on. Clean kitchens, bathrooms, floors, windows and the inside of appliances. Replace worn mattresses or stained linens instead of hiding them. Remove the source of any odor.
 
-Then run the safety checks. Test smoke and carbon monoxide alarms and replace batteries. Check that exits are clear and locks work, that handrails and steps are secure, and that heaters and water heaters operate properly. Ready.gov's home fire safety guidance is a useful reference for alarms and escape routes. Confirm local requirements for your area, since they differ by city and state.
+Then run the safety checks. Test smoke and carbon monoxide alarms and replace batteries. Check that exits are clear and locks work, that handrails and steps are secure, and that heaters and water heaters work. Ready.gov's home fire safety guidance is a useful reference for alarms and escape routes. Confirm local requirements for your area, since they differ by city and state.
 
-If the home had water damage, make sure it was dried and repaired properly and that no mold or musty smell remains. Families coming from a damaged home are especially sensitive to this.
+If the home had water damage, check that the repair is complete, the home is dry and no mold or musty smell remains. Families coming from a damaged home notice this.
 
 ## What furnishings, supplies and accessibility items do displaced families need most?
 
@@ -49,7 +49,7 @@ Think about the household's situation. Children may need a crib, a high chair or
 
 ## How should you handle keys, entry, contact details and move-in logistics?
 
-Decide the logistics ahead of time and put them in one page the household can keep. The page should say how the family gets in (a lockbox code, a smart lock, or an in-person handover), the Wi-Fi name and password, how to use the thermostat and appliances, where the trash and recycling go and when they are collected, and where the water shut-off and breaker panel are.
+Decide the logistics ahead of time and put them in one page the household can keep. The page should say how the family gets in, whether by lockbox code, smart lock or in-person handover. It should give the Wi-Fi name and password, how to use the thermostat and appliances, where the trash and recycling go and when they are collected, and where the water shut-off and breaker panel are.
 
 Include the owner's or manager's contact details and the best way to reach them, plus an emergency number and the name of a nearby person who can help if something breaks. Share the page before arrival so a tired family is not looking for a lockbox code at night.
 
@@ -61,7 +61,7 @@ Write the listing details a household will ask about: bedrooms and bathrooms, fl
 
 ## How do you prepare if the stay extends or a quick turnover is needed?
 
-Plan for both. Stays often run longer than first expected because repairs take time, so agree up front how an extension works and whether the home is available after the first end date. If the stay ends on schedule, a quick turnover is easier when the home is documented: compare it to the move-in photographs, clean, restock the basics and test the alarms again before the next household.
+Plan for both. Stays often run longer than first expected because repairs take time, so agree up front how an extension works and whether the home is available after the first end date. If the stay ends on schedule, a quick turnover is easier when the home is documented. Compare it to the move-in photographs, clean, restock the basics and test the alarms again before the next household arrives.
 
 Keep a short turnover checklist, and keep spare linens, batteries and filters on hand. Check with your local authority about any rules that apply to stays of a certain length.
 
@@ -75,10 +75,10 @@ Owners who want to make a furnished home available for displaced households can 
 Start the same day: confirm the household and the dates, walk the home, and write a short list of repairs and cleaning. A written plan shows early whether the arrival date is realistic.
 
 **What safety checks matter most before a family arrives?**
-Working smoke and carbon monoxide alarms, clear exits, secure locks and handrails, and heating and water systems that operate correctly. Local requirements vary, so confirm what applies in your area.
+The checks that matter most are working smoke and carbon monoxide alarms, clear exits, secure locks and handrails, and heating and water systems that work. Local requirements vary, so confirm what applies in your area.
 
 **What photographs should an owner take?**
-Dated photographs of every room, the exterior, the kitchen, the bathrooms and the yard. They record the home's condition at move-in and help a coordinator match the home to a household.
+Take dated photographs of every room, the exterior, the kitchen, the bathrooms and the yard. They record the home's condition at move-in and help a coordinator match the home to a household.
 
 **Do owners need to provide linens and kitchen supplies?**
 Most furnished temporary homes include them, because a household arriving after a loss often brings only a few bags. Agree in writing what is included.

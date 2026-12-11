@@ -142,7 +142,7 @@ export default function AboutPage() {
           <div className="bg-card rounded-lg border border-white/[0.08] p-8 md:p-10">
             <p className="text-sm uppercase tracking-widest text-primary font-semibold mb-6">Our promise</p>
             <blockquote className="text-2xl md:text-3xl font-bold text-foreground leading-tight mb-8">
-              &quot;Make the next step possible.&quot;
+              &quot;Make the next step feel possible.&quot;
             </blockquote>
             <ul className="space-y-4">
               {DIFFERENTIATORS.map((item) => (

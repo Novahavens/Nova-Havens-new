@@ -3,7 +3,7 @@
 Every fact below is published on the site and defined in exactly one place:
 `apps/web/src/config/site.ts` (plus the content files noted). Change it there
 and every page, JSON-LD block, `llms.txt` and the sitemap update together.
-Items marked **TBC** are not yet confirmed and are intentionally not published.
+Items marked **TBC** are not confirmed, so the site does not publish them.
 
 ## Identity
 
@@ -22,16 +22,16 @@ Items marked **TBC** are not yet confirmed and are intentionally not published.
 
 ## Contact
 
-| Channel                     | Value                                                                    | Notes                                                                | Defined in                |
-| --------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------- |
-| Main phone                  | (629) 401-0054 · `+16294010054`                                          | 24/7 for emergency claims and placements                             | `CONTACT.phone`           |
-| After-hours specialty line  | (629) 206-2360 · `+16292062360`                                          | Shown on home emergency band and Contact page                        | `CONTACT.afterHoursPhone` |
-| General email               | info@novahavens.com                                                      |                                                                      | `CONTACT.email`           |
-| Housing requests (bulk)     | claims@novahavens.com                                                    | Published in llms.txt                                                | `CONTACT.claimsEmail`     |
-| Property submissions (bulk) | properties@novahavens.com                                                | Published in llms.txt                                                | `CONTACT.propertiesEmail` |
-| Contact-form fallback       | william@novahavens.com                                                   | Shown only if the embedded form fails to load                        | `CONTACT.fallbackEmail`   |
-| Headquarters                | Nashville, Tennessee, United States                                      | Street address and ZIP **TBC** — add to `CONTACT.address` to publish | `CONTACT.address`         |
-| Hours                       | Urgent requests 24/7; general enquiries answered within one business day |                                                                      | `COMPANY.hoursNote`       |
+| Channel                     | Value                                                                    | Notes                                                                              | Defined in                |
+| --------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------- |
+| Main phone                  | (629) 401-0054 · `+16294010054`                                          | 24/7 for emergency claims and placements                                           | `CONTACT.phone`           |
+| After-hours specialty line  | (629) 206-2360 · `+16292062360`                                          | Shown on home emergency band and Contact page                                      | `CONTACT.afterHoursPhone` |
+| General email               | info@novahavens.com                                                      |                                                                                    | `CONTACT.email`           |
+| Housing requests (bulk)     | claims@novahavens.com                                                    | Published in llms.txt                                                              | `CONTACT.claimsEmail`     |
+| Property submissions (bulk) | properties@novahavens.com                                                | Published in llms.txt                                                              | `CONTACT.propertiesEmail` |
+| Contact-form fallback       | william@novahavens.com                                                   | Shown only if the embedded form fails to load                                      | `CONTACT.fallbackEmail`   |
+| Headquarters                | Nashville, Tennessee, United States                                      | Street address and ZIP are **TBC**. Add them to `CONTACT.address` to publish them. | `CONTACT.address`         |
+| Hours                       | Urgent requests 24/7; general enquiries answered within one business day |                                                                                    | `COMPANY.hoursNote`       |
 
 ## Intake forms (Jotform)
 
@@ -57,7 +57,7 @@ Defined in `SOCIAL`; emitted as `sameAs` in JSON-LD.
 
 | Fact                      | Value                                                                    | Source / rule                                                                                                                                                      | Defined in                         |
 | ------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| Service area              | All 48 contiguous US states                                              | Authoritative claim; every surface derives from this                                                                                                               | `SERVICE_AREA`                     |
+| Service area              | All 48 contiguous US states                                              | Authoritative claim. Every page and data file takes the service area from this constant.                                                                           | `SERVICE_AREA`                     |
 | Verified property records | 60,000+                                                                  | `PUBLISHED_PROPERTY_COUNT` in `config/site.ts`. The Monday.com snapshot in `data/property-stats.json` is kept for reference but is no longer the published figure. | `lib/property-stats.ts`            |
 | Families assisted         | 531+ in 2025                                                             | Year-end figure; update annually                                                                                                                                   | `PUBLIC_STATS.familiesAssisted`    |
 | Average days to place     | < 5 days (2025)                                                          |                                                                                                                                                                    | `PUBLIC_STATS.averageDaysToPlace`  |
@@ -72,9 +72,10 @@ trademarks of their owners.
 
 ## Team
 
-Roster, roles and profile answers: `apps/web/src/content/team.ts` (fallback)
-and `apps/web/data/team.json` (synced from the Google Form). Roles are
-maintained in `scripts/sync-team.mjs` because the form does not collect them.
+The roster, roles and profile answers are in `apps/web/data/team.json`, which
+is synced from the Google Form, with `apps/web/src/content/team.ts` as the
+fallback. `scripts/sync-team.mjs` holds the roles because the form does not
+collect them.
 
 | Name               | Role                            | Profile on the page |
 | ------------------ | ------------------------------- | ------------------- |
@@ -120,4 +121,4 @@ confirmed by the company.
 
 Privacy Policy and Terms of Service are **drafts pending attorney review**
 and carry a visible draft banner (`components/shared/legal-page.tsx`).
-Governing law stated: State of Tennessee.
+They state the governing law as the State of Tennessee.

@@ -33,11 +33,11 @@ A mid-term rental is a furnished, ready-to-live-in home rented for a defined sta
 
 The people who use them are varied: families whose home is being repaired after a fire, water event or other loss, traveling professionals on a work assignment, people between a sale and a purchase, and relocating households house-hunting in a new city. What they share is that the stay is too long for a hotel and too short or too uncertain for a standard lease.
 
-Because the term is not defined by law, always confirm the actual minimum and maximum stay in the written agreement rather than relying on the label.
+Because the law does not define the term, confirm the minimum and maximum stay in the written agreement instead of relying on the label.
 
 ## How does a mid-term rental differ from short-term and long-term stays?
 
-The difference is mainly the length of stay and what comes included. A short-term stay, such as a vacation rental or hotel, is measured in nights. A long-term rental is a standard lease, often twelve months, usually unfurnished. A mid-term rental sits between them: furnished, with utilities set up, for a stay measured in weeks or months.
+The difference is mainly the length of stay and what comes included. A short-term stay, such as a vacation rental or hotel, is measured in nights. A long-term rental is a standard lease, often twelve months, usually unfurnished. A mid-term rental falls between them. It is furnished, has utilities set up, and lasts weeks or months.
 
 Three practical differences follow. The paperwork is usually a fixed-term agreement rather than a nightly booking. The household usually gets a kitchen, laundry and room to live normally, which a hotel room rarely offers. And the end date is agreed at the start, with an option to extend where the home is available. For how this compares with a hotel in a displacement, see novahavens.com/blog/hotel-or-furnished-home-what-to-expect.
 
@@ -51,7 +51,7 @@ A mid-term rental is often a good fit for displaced families because it matches 
 4. The deposit, fees and payment schedule, in writing.
 5. Who to call if something in the home breaks.
 
-Questions about whether any of the cost is something your insurer will address are for your insurer; a housing coordinator does not make coverage decisions. Giving household details up front, as set out at novahavens.com/blog/details-that-speed-up-housing-placement, makes the match more accurate.
+Ask your insurer whether it will address any of the cost. A housing coordinator does not make coverage decisions. Giving household details up front, as set out at novahavens.com/blog/details-that-speed-up-housing-placement, makes the match more accurate.
 
 ## How can property owners prepare a home for mid-term stays?
 
@@ -69,12 +69,12 @@ On move-in day, compare the home to the photographs and note any existing damage
 
 ## What should you do next?
 
-Families who need furnished temporary housing can call Nova Havens Temporary Housing at (629) 401-0054 or use novahavens.com/contact. Owners who would like to make a furnished home available can use the same contact page to start the conversation.
+Families who need furnished temporary housing can call Nova Havens Temporary Housing at (629) 401-0054 or use novahavens.com/contact. Owners who would like to make a furnished home available can use the same contact page.
 
 ## Frequently Asked Questions
 
 **What is a mid-term rental in simple terms?**
-It is a furnished home rented for roughly one to several months. It sits between a short vacation stay and a standard annual lease, and the exact minimum length varies by market and by local rules.
+It is a furnished home rented for roughly one to several months. It is longer than a short vacation stay and shorter than a standard annual lease, and the minimum length varies by market and by local rules.
 
 **How long is a mid-term rental?**
 Most run from about 30 days to a few months, but there is no single legal definition. Some markets use 28 days as the minimum and others use 30 or 90, so always confirm the dates in the written agreement.
@@ -83,4 +83,4 @@ Most run from about 30 days to a few months, but there is no single legal defini
 Not exactly. Extended-stay housing is usually a hotel-style room with a kitchenette, while a mid-term rental is usually a full house or apartment with its own kitchen, laundry and living space.
 
 **Can a displaced family use a mid-term rental while a home is repaired?**
-Yes, this is one of the most common uses. The stay length can be matched to the repair timeline, and a household can ask for a term that is easy to extend.
+Yes, this is one of the most common uses. A household can match the stay length to the repair timeline and ask for a term that is easy to extend.

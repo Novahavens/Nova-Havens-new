@@ -52,7 +52,7 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   },
   {
     title: 'Walk-in showers',
-    subtitle: 'Low-threshold entry',
+    subtitle: 'Rest, Restored',
     description: 'These walk-in showers are spacious and have a low-threshold entry.',
     imageUrl: '/walk-in-shower.webp',
     imageAlt: 'Modern walk-in shower with frameless glass and tiled walls in a Nova Havens furnished home',

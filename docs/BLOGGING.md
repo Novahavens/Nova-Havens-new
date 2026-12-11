@@ -39,7 +39,7 @@ At the bottom are two buttons, **Approve all** and **Decline**.
   There is no partial approval; if one of the four is wrong, approve, then
   delete that file from the PR (section 3) or decline and let next week's run
   propose again.
-- **Decline** — nothing is written. The proposals are marked `declined` in
+- **Decline.** Nothing is written. The proposals are marked `declined` in
   the Sheet, Fazal gets a note, and the next proposals arrive the following
   Friday.
 - **No click within 7 days** — same as Decline. The proposals expire. If the
@@ -47,17 +47,19 @@ At the bottom are two buttons, **Approve all** and **Decline**.
   a reminder with the same two buttons; any of the emails' buttons works until
   the 7 days are up. If the week's signal collection was weak, the subject and
   top of the email start with **LOW SIGNAL WEEK** and list the empty sources;
-  read each "Why now" line more carefully before approving.
+  read each "Why now" line more carefully before approving. The reminders
+  and the LOW SIGNAL WEEK flag exist only in
+  `automation/blog/n8n/friday-synthesizer.proposed.json` and are not live yet.
 
-**The pull request.** It is opened as a _draft_ on
+**The pull request.** n8n opens it as a _draft_ on
 `Novahavens/Nova-Havens-new`, on a branch named `blog/<year>-w<week>`. It
 contains exactly four new files under `apps/web/content/posts/`. The PR
 description repeats the four briefs and the result of the automatic checks.
 Nothing on the live site changes until the PR is merged.
 
-**Merging.** Merging the PR into `main` publishes the posts: Vercel builds
-the site, the posts appear on `/blog`, in the sitemap, with their social
-images and FAQ schema. The same path every other site change takes.
+**Merging.** Merging the PR into `main` publishes the posts. Vercel builds
+the site, and the posts appear on `/blog` and in the sitemap with their social
+images and FAQ schema. Every other site change is published the same way.
 
 **Indexing.** Google finds new posts on its own within a few days. Requesting
 indexing in Search Console (step 5 of the checklist) shortens that to hours.
@@ -75,8 +77,9 @@ Under ten minutes.
    read each of the four posts. Look for:
    - **Facts.** Every number, date and place name must come from a named
      source (NWS, FEMA, Census, HUD). If a figure has no source, delete it.
-   - **Tone.** Written for families and property owners, calm and practical,
-     not an advert. Nova Havens is mentioned as the next step, not sold.
+   - **Tone.** The post is written for families and property owners, and it
+     is calm and practical. It mentions Nova Havens as the next step and does
+     not advertise it.
    - **The FAQ section.** Each post ends with `## Frequently Asked Questions`
      and three to five bold questions with one-paragraph answers. This is what
      Google uses for the FAQ rich result; do not remove it.
@@ -85,7 +88,7 @@ Under ten minutes.
      If a sentence does this, delete it; the validator will also block it.
    - The automatic check at the bottom of the PR (**CI / verify**) is green.
 4. **Merge.** Click **Ready for review** (it is a draft), then **Merge pull
-   request** → **Confirm merge**. Vercel deploys in about three minutes;
+   request**, then **Confirm merge**. Vercel deploys in about three minutes;
    check `https://www.novahavens.com/blog`.
 5. **Request indexing.** In Google Search Console paste each new post URL into
    the top search bar, click **Request indexing**. Four URLs fits in one day's
@@ -96,10 +99,10 @@ Under ten minutes.
 
 Edit it in the pull request. Nothing is live until you merge.
 
-1. In the PR, **Files changed** → find the post → click the pencil icon
+1. In the PR, open **Files changed**, find the post, then click the pencil icon
    (**Edit file**) at the top right of the file.
-2. Make the change, then **Commit changes…** → keep _Commit directly to the
-   `blog/…` branch_ → **Commit changes**.
+2. Make the change, then **Commit changes…**, then keep _Commit directly to the
+   `blog/…` branch_, then **Commit changes**.
 3. The checks run again automatically. When they are green, merge.
 
 To drop one post from the week, open the file, click the **…** menu →
@@ -150,8 +153,8 @@ by at least three `**Question?**` blocks.
 
 ## 4. Writing a post by hand (no automation)
 
-The automation is optional. A post written by hand goes through the same
-file, the same checks and the same PR.
+The automation is optional. A post written by hand uses the same file
+format and passes the same checks in a PR.
 
 1. Copy `automation/blog/examples/example-post.md` to
    `apps/web/content/posts/<slug>.md`, where `<slug>` is lowercase words
@@ -162,7 +165,8 @@ file, the same checks and the same PR.
    ```bash
    pnpm --filter @nova-havens/web validate:posts
    ```
-   It prints one line per post, `ok` or the list of problems. Fix until clean.
+   It prints one line per post, `ok` or the list of problems. Fix the problems
+   until every post prints `ok`.
 4. Open a pull request and merge it as in section 2. The same validator runs
    in CI, so a post that fails cannot be merged by accident.
 
@@ -181,14 +185,15 @@ row here; it is the audit trail.
 
 | Tab       | What is in it                                                                                                                                          | Written by         |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| `Config`  | `key`, `value` — search queries per category, keyword rules, recipients, site URL, repo                                                                | humans             |
+| `Config`  | `key` and `value` columns that hold the search queries per category, keyword rules, recipients, site URL and repo                                      | humans             |
 | `Signals` | `signal_id`, `collected_at`, `category`, `source`, `title`, `url`, `summary`, `region`, `score`, `raw_json`                                            | daily collector    |
 | `Briefs`  | `brief_id`, `week`, `category`, `blog_category`, `proposed_title`, `angle`, `target_keywords`, `outline`, `evidence_ids`, `status`, `decided_at`       | Friday synthesizer |
 | `Posts`   | `post_id`, `week`, `brief_id`, `slug`, `title`, `blog_category`, `excerpt`, `keywords`, `motif`, `cta`, `word_count`, `validation`, `pr_url`, `status` | Friday synthesizer |
 | `Runs`    | `run_at`, `workflow`, `status`, `items`, `notes`                                                                                                       | both               |
 
-Status values. Briefs: `pending` → `approved` / `declined` / `expired`.
-Posts: `generated` → `pr_opened` → `published` (set by hand or a later sync).
+Status values. Briefs start as `pending` and become `approved`, `declined` or
+`expired`. Posts start as `generated`, become `pr_opened`, then `published`
+(set by hand or a later sync).
 
 ### 5.2 The n8n workflows
 
@@ -199,7 +204,7 @@ Posts: `generated` → `pr_opened` → `published` (set by hand or a later sync)
 | **Blog · Setup (run once)**       | manual               | <https://novahavensai.app.n8n.cloud/workflow/C1vJ8PFpjud8Ke43> | With an empty `existingSpreadsheetId`: creates the Sheet with the five tabs, headers and `Config`. With an ID: refreshes `Config` by key and leaves the data tabs alone. Keep it so the Sheet can be rebuilt.                                                                                                                                                                                                                                                                                                                                                                      |
 | **Blog · Error alert**            | on failure           | <https://novahavensai.app.n8n.cloud/workflow/IXnMBhGgS4nkS4gy> | Error workflow for the two scheduled ones: emails fazal@novahavens.com the execution link, last node and error message.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
-Exports live in `automation/blog/n8n/*.json` for review and
+Exports are in `automation/blog/n8n/*.json` for review and
 disaster recovery. `friday-synthesizer.json` mirrors the live workflow;
 `friday-synthesizer.proposed.json` is an untested variant (reminders, low-signal
 gate, internal-link checks) that must be ported onto the live version, not
@@ -242,9 +247,9 @@ written. Two ways forward:
    (any timestamp). Click **Test workflow** (manual execution). The run
    reads the current `Signals`, writes fresh briefs, skips the wait because
    the node is pinned, then writes the posts and opens the PR as usual.
-   Notes: it generates _new_ briefs rather than the ones William saw, and the
-   week label comes from the day you run it, so if you run it the following
-   week the branch is `blog/<that week>`. If William wants the originally
+   The run generates _new_ briefs, not the ones William saw. The week label
+   comes from the day you run it, so a run in the following week creates the
+   branch `blog/<that week>`. If William wants the originally
    emailed topics, hand them to the writer by hand (option 2). **Unpin the
    node afterwards**, or next Friday's scheduled run will auto-approve.
    If a branch of the same name already exists on GitHub, delete it first.
@@ -272,8 +277,9 @@ Everything tunable is a row in the `Config` tab (`key`, `value`, `notes`);
 no workflow edit is needed. Lists are pipe-separated inside one cell.
 
 - **Search queries.** `queries.furnished_housing_trends`,
-  `queries.furnished_housing_guides`, `queries.furnished_finder_weekly` —
-  e.g. `furnished housing | furnished apartments for rent | …`. Each query is
+  `queries.furnished_housing_guides`, `queries.furnished_finder_weekly`.
+  An example value is `furnished housing | furnished apartments for rent | …`.
+  Each query is
   one Brave Search call per day (past-week results); keep the total around a
   dozen. The next 07:00 run picks changes up.
 - **Keyword rules.** `keywords.disaster_alerts`,
@@ -325,23 +331,24 @@ GitHub as `Novahavens`:
    date one year out and put that date in the calendar. **Generate token**,
    copy it once.
    Stricter alternative: a fine-grained token at
-   <https://github.com/settings/personal-access-tokens/new> → Resource owner
-   `Novahavens` → _Only select repositories_ → `Nova-Havens-new` →
-   **Contents: Read and write**, **Pull requests: Read and write**.
-2. n8n → <https://novahavensai.app.n8n.cloud/home/credentials> → open
-   **GitHub account** → replace **Access Token** with the new value → Save.
+   <https://github.com/settings/personal-access-tokens/new>, then Resource owner
+   `Novahavens`, then _Only select repositories_, then `Nova-Havens-new`, then
+   **Contents: Read and write** and **Pull requests: Read and write**.
+2. In n8n, open <https://novahavensai.app.n8n.cloud/home/credentials>, then open
+   **GitHub account**, replace **Access Token** with the new value, then Save.
    Nothing in the workflow changes.
-3. Optional check: GitHub → Settings → Developer settings → Personal access
-   tokens → delete the old token.
+3. Optional check: in GitHub, open Settings, then Developer settings, then
+   Personal access tokens, and delete the old token.
 
-The token currently carries every classic scope; only `repo` is needed. When
+The token currently has every classic scope, and only `repo` is needed. When
 renewing, tick `repo` alone.
 
 **Optional: Google Search Console** (adds the site's own top queries to the
 daily signals):
 
-1. Google Cloud console → the project behind the existing Google OAuth client
-   → **APIs & Services → Library** → enable **Google Search Console API**.
+1. In the Google Cloud console, open the project behind the existing Google
+   OAuth client, then **APIs & Services**, then **Library**, and enable
+   **Google Search Console API**.
 2. n8n → **Credentials** → **Add credential** → **Google OAuth2 API** (generic),
    scope `https://www.googleapis.com/auth/webmasters.readonly`, sign in with
    an account that has at least _Restricted_ access to the
@@ -366,18 +373,18 @@ both scheduled workflows are published.
 
 ## 6. Troubleshooting
 
-| Symptom                                          | Likely cause                                                                             | What to do                                                                                                                                                                                                                                                         |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| No Friday email                                  | Workflow inactive, the run failed before the email, or no signals                        | n8n → _Friday Synthesizer_ → **Executions**: is there a run at 09:00 UTC? None → activate the workflow. Failed → the error email has the link; open the failed node. Check the `Runs` tab and that `Signals` has rows from this week. Check spam for the email.    |
-| Email arrived but Approve did nothing            | More than 7 days passed (or the live `Config` tab still says `limits.approval_hours` 48) | The briefs are `expired` in the Sheet. Follow section 5.2.1 (re-run with a pinned approval), or wait for next Friday.                                                                                                                                              |
-| Error email with last node _Alert: degraded run_ | A data source errored or returned 0 items (e.g. Brave key expired or over quota)         | `Runs` tab → that day's row → `notes` after `FAILED SOURCES`. The Google News fallback keeps signals flowing, but fix the named source (for Brave: key and quota in the Brave node credential).                                                                    |
-| Friday email starts with LOW SIGNAL WEEK         | Fewer than 25 signals in the last 7 days                                                 | Read the listed empty sources, check the `Runs` notes for the daily collector, fix the source, and approve only briefs whose evidence looks real.                                                                                                                  |
-| Approved, but no PR                              | GitHub credential missing or expired                                                     | William and Fazal receive _posts written, GitHub step failed_ with each post as a complete `.md` file; the `Posts` tab logs them as `generated`. Create the files by hand (section 4), and renew the token in the `GitHub account` credential (5.4) for next week. |
-| PR opened, but CI check **verify** is red        | A post fails `validate:posts`                                                            | Open the failed check → **Details** → the _Validate posts_ step. The report lists each file and the rule it broke (`excerpt too long (171 > 160)`, `forbidden pattern: coverage claim`, `missing FAQ section`…). Edit the file in the PR (section 3) until green.  |
-| A source returned 0 items                        | Feed moved, rate-limited, or blocked (Furnished Finder returns 403 direct)               | `Runs` tab → the day's row → `notes` names the source. One empty source does not stop the run. If it stays empty for three days, open the branch in the collector and test the node; update the URL or query in `Config`.                                          |
-| LLM node fails with a credit or quota error      | n8n free OpenAI credits exhausted                                                        | On the _Brief writer_ and _Post writer_ nodes switch the model/credential to Anthropic via the n8n gateway, or add an OpenAI/Anthropic API key credential. Cost is roughly $1–2 a month. Re-run the failed execution.                                              |
-| Post looks wrong on the live site                | Formatting outside the supported subset (section 3)                                      | Fix the file on `main` through a normal PR. The URL must not change.                                                                                                                                                                                               |
-| Post published that should not have been         | —                                                                                        | Revert the merge commit on GitHub (**Revert** button on the merged PR) and merge the revert; Vercel redeploys. The URL will 404; if it had been indexed, add a redirect in `next.config.ts` to `/blog`.                                                            |
+| Symptom                                          | Likely cause                                                                             | What to do                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No Friday email                                  | Workflow inactive, the run failed before the email, or no signals                        | n8n → _Friday Synthesizer_ → **Executions**: is there a run at 09:00 UTC? If there is none, activate the workflow. If it failed, the error email has the link; open the failed node. Check the `Runs` tab and that `Signals` has rows from this week. Check spam for the email. |
+| Email arrived but Approve did nothing            | More than 7 days passed (or the live `Config` tab still says `limits.approval_hours` 48) | The briefs are `expired` in the Sheet. Follow section 5.2.1 (re-run with a pinned approval), or wait for next Friday.                                                                                                                                                           |
+| Error email with last node _Alert: degraded run_ | A data source errored or returned 0 items (e.g. Brave key expired or over quota)         | `Runs` tab → that day's row → `notes` after `FAILED SOURCES`. The Google News fallback still supplies signals, but fix the named source (for Brave: key and quota in the Brave node credential).                                                                                |
+| Friday email starts with LOW SIGNAL WEEK         | Fewer than 25 signals in the last 7 days                                                 | Read the listed empty sources, check the `Runs` notes for the daily collector, fix the source, and approve only briefs whose evidence looks real.                                                                                                                               |
+| Approved, but no PR                              | GitHub credential missing or expired                                                     | William and Fazal receive _posts written, GitHub step failed_ with each post as a complete `.md` file; the `Posts` tab logs them as `generated`. Create the files by hand (section 4), and renew the token in the `GitHub account` credential (5.4) for next week.              |
+| PR opened, but CI check **verify** is red        | A post fails `validate:posts`                                                            | Open the failed check, then **Details**, then the _Validate posts_ step. The report lists each file and the rule it broke (`excerpt too long (171 > 160)`, `forbidden pattern: coverage claim`, `missing FAQ section`…). Edit the file in the PR (section 3) until green.       |
+| A source returned 0 items                        | Feed moved, rate-limited, or blocked (Furnished Finder returns 403 direct)               | `Runs` tab → the day's row → `notes` names the source. One empty source does not stop the run. If it stays empty for three days, open the branch in the collector and test the node; update the URL or query in `Config`.                                                       |
+| LLM node fails with a credit or quota error      | n8n free OpenAI credits exhausted                                                        | On the _Brief writer_ and _Post writer_ nodes switch the model/credential to Anthropic via the n8n gateway, or add an OpenAI/Anthropic API key credential. Cost is roughly $1–2 a month. Re-run the failed execution.                                                           |
+| Post looks wrong on the live site                | Formatting outside the supported subset (section 3)                                      | Fix the file on `main` through a normal PR. The URL must not change.                                                                                                                                                                                                            |
+| Post published that should not have been         | —                                                                                        | Revert the merge commit on GitHub (**Revert** button on the merged PR) and merge the revert; Vercel redeploys. The URL will 404; if it had been indexed, add a redirect in `next.config.ts` to `/blog`.                                                                         |
 
 ## 7. Costs and limits
 
@@ -404,8 +411,8 @@ hand-written posts:
 - Never copy competitor text. Synthesise, attribute generically ("industry
   sources this week"), and link only allow-listed domains: novahavens.com,
   weather.gov, fema.gov, census.gov, hud.gov, ready.gov, redcross.org.
-- No invented numbers or quotes. Every figure carries its source and date.
-- Written for families and property owners, not carriers or adjusters.
+- Do not invent numbers or quotes. Give the source and date for every figure.
+- Write for families and property owners, not for carriers or adjusters.
 - Structure: `> ` quick summary first, at least three `## ` question
   headings, a closing `## Frequently Asked Questions` with at least three
   `**Question?**` blocks, 800–1,700 words, Nova Havens named at least twice,
