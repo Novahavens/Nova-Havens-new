@@ -10,6 +10,7 @@ Last updated 11 December 2026. This file lists what has shipped and what is open
 - The four week 48 blog posts.
 - Blog SEO work: category hubs, RSS, related posts, table of contents, schema, validator rules and IndexNow. The audit scores the blog 84 out of 100 ([BLOG-SEO-AUDIT.md](BLOG-SEO-AUDIT.md)).
 - A 168-hour approval window on the live Friday workflow, set on 7 December 2026.
+- The canonical host is `https://www.novahavens.com`, matching the live redirect. The code default and `.env.example` were changed to match.
 - A copy pass on the main pages and the published blog posts using the `unslop` writing rules.
 - Team profiles for Gabriela Sidoli and Mel Smith, from their questionnaire replies.
 - A rebuilt values block on the team page (`GiveValues`), which sets the four values beside the letters of GIVE.
@@ -25,7 +26,6 @@ Last updated 11 December 2026. This file lists what has shipped and what is open
 - Open the team profile Google Form to responders in the company and add a job title question. Then `scripts/sync-team.mjs` can read titles from the form.
 - Reauthorize the Gmail connector. It has refused every call since 7 December.
 - Decide which copy audit findings to apply. The audit of 11 December proposes rewrites for pages, components, shared content, blog posts and docs.
-- Decide whether the site URL has `www`. The live site serves and declares `www.novahavens.com`; the repo rule says no `www`.
 - Claim third-party profiles (Google Business Profile, Better Business Bureau, Crunchbase) and ask for reviews. The company appears in search only for its own name.
 - Port the reminder loop and the low-signal gate from `automation/blog/n8n/friday-synthesizer.proposed.json` onto the live workflow, then test them.
 - Compare the other three workflow files with the live workflows before importing any of them.

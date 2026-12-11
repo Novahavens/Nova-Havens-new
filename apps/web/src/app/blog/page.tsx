@@ -33,10 +33,11 @@ export default async function BlogPage() {
             className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground mb-6"
             data-testid="heading-blog-hero"
           >
-            Insights &amp; Resources
+            Blog &amp; Resources
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
-            Practical guides on furnished temporary housing for displaced families and the property owners who host them.
+            Practical guides on furnished temporary housing for displaced families and the property owners who host
+            them.
           </p>
           <nav aria-label="Browse by topic" className="mt-6 flex flex-wrap gap-3" data-testid="blog-topic-links">
             {categories.map((category) => (

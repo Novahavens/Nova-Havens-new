@@ -7,7 +7,7 @@
 - Monorepo pnpm, Next.js 16 in apps/web; read node_modules/next/dist/docs before Next code
 - GitHub only via gh api REST; draft PR then ccr/ready_for_review then squash merge; no force-push
 - Posts: Markdown subset, question H2s, FAQ last, no coverage claims, allow-listed domains only, no property counts
-- SITE_URL is https://novahavens.com (no www)
+- SITE_URL is https://www.novahavens.com (the apex novahavens.com 308-redirects to www)
 - Live n8n Config tab holds approval_hours=48 and overrides new default
 
 ### Key Decisions

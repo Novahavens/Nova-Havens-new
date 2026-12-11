@@ -11,7 +11,11 @@ import { faqPageSchema, graph, pageMetadata, webPageSchema } from '@/lib/seo';
 const DESCRIPTION =
   'Nova Havens coordinates furnished temporary housing for insurance-displaced families and places them in verified homes within 24 to 48 hours.';
 
-export const metadata: Metadata = pageMetadata({ title: 'About Us', description: DESCRIPTION, path: '/about-us' });
+export const metadata: Metadata = pageMetadata({
+  title: 'About Furnished Temporary Housing',
+  description: DESCRIPTION,
+  path: '/about-us',
+});
 
 const PRINCIPLES = [
   {

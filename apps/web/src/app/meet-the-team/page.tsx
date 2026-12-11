@@ -13,7 +13,7 @@ import { getTeamRoster } from '@/lib/team';
 const DESCRIPTION = `Nova Havens coordinators and family advocates manage furnished housing placements across all ${SERVICE_AREA.usName}.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Meet the Team',
+  title: 'Meet Our Housing Coordinators',
   description: DESCRIPTION,
   path: '/meet-the-team',
 });
